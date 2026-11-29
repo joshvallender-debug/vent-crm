@@ -1,0 +1,138 @@
+/* Tailwind CSS v3 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    /* Auto Care CRM - Light mode (shop floor) */
+    color-scheme: light;
+    --background: 40 15% 98%;
+    --foreground: 30 8% 15%;
+    --muted: 40 10% 93%;
+    --muted-foreground: 30 5% 45%;
+    --popover: 40 15% 98%;
+    --popover-foreground: 30 8% 15%;
+    --border: 35 12% 88%;
+    --input: 35 12% 88%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 8% 15%;
+    --primary: 25 85% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 20% 93%;
+    --secondary-foreground: 30 8% 20%;
+    --accent: 25 85% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 25 85% 48%;
+    --radius: 0.5rem;
+    --chart-1: 25 85% 48%;
+    --chart-2: 142 60% 40%;
+    --chart-3: 217 75% 55%;
+    --chart-4: 45 90% 45%;
+    --chart-5: 340 70% 50%;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 30 8% 6%;
+    --foreground: 40 15% 90%;
+    --muted: 30 8% 12%;
+    --muted-foreground: 35 8% 55%;
+    --accent: 25 85% 48%;
+    --accent-foreground: 0 0% 100%;
+    --popover: 30 8% 8%;
+    --popover-foreground: 40 15% 90%;
+    --border: 30 8% 18%;
+    --input: 30 8% 18%;
+    --card: 30 8% 10%;
+    --card-foreground: 40 15% 90%;
+    --primary: 25 85% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 8% 16%;
+    --secondary-foreground: 40 15% 90%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 25 85% 48%;
+    --chart-1: 25 85% 48%;
+    --chart-2: 142 60% 40%;
+    --chart-3: 217 75% 55%;
+    --chart-4: 45 90% 45%;
+    --chart-5: 340 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+:root {
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Full screen spinner styles */
+.genesis__spinner-container {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.genesis__spinner-ring {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid transparent;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: genesis__spin 1s linear infinite;
+}
+
+@keyframes genesis__spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .genesis__spinner-ring {
+    animation: none;
+    border-top-color: rgba(255, 255, 255, 0.9);
+  }
+}
+

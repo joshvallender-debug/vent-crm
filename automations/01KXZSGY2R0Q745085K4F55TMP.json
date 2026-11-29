@@ -1,0 +1,57 @@
+{
+  "version": "2",
+  "flowTitle": "New Vendor → Google Contact",
+  "trigger": {
+    "valid": false,
+    "displayName": "When a vendor is added",
+    "type": "PIECE_TRIGGER",
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-taskade",
+      "pieceVersion": "1.0.0",
+      "triggerName": "task.added",
+      "input": {
+        "projectId": {
+          "type": "flow-template-variable-input-type",
+          "id": "3DGHBcJzG6hNH1pq"
+        }
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "a1b2c3d4-e5f6-4a7b-8901-c2d3e4f5a6b7",
+      "valid": false,
+      "displayName": "Create Google Contact",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-piece-http",
+        "pieceVersion": "1.0.0",
+        "actionName": "http.sendRequest",
+        "input": {
+          "url": "https://script.google.com/macros/s/AKfycbyE6cSDmJJRemoH9BpFvKGSl9I-muoTLKe_jrQP0pRsBGVvkjbp1JIXU21upU4cDa1PrA/exec",
+          "body": "",
+          "method": "POST",
+          "headers": [
+            {
+              "Content-Type": "application/json"
+            }
+          ],
+          "bodyType": "json",
+          "responseType": "none",
+          "followRedirects": "true"
+        },
+        "scrubbedSecretInputKeys": [
+          "body"
+        ]
+      }
+    }
+  ],
+  "variables": {
+    "3DGHBcJzG6hNH1pq": {
+      "id": "3DGHBcJzG6hNH1pq",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "version": "2",
+  "flowTitle": "Save Work Order Attachment",
+  "trigger": {
+    "type": "FORM",
+    "displayName": "Form Trigger",
+    "settings": {
+      "description": "Attach a file to the selected Work Order without running processing or AI review.",
+      "inputs": [
+        {
+          "id": "workOrderId",
+          "title": "Work Order ID",
+          "description": "",
+          "required": true,
+          "type": "short_text"
+        },
+        {
+          "id": "file",
+          "title": "Attachment",
+          "description": "",
+          "required": true,
+          "type": "file"
+        }
+      ]
+    }
+  },
+  "actions": [
+    {
+      "name": "a34a4992-a9f2-490e-8e06-19676bc706de",
+      "valid": false,
+      "displayName": "Attach a file",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "BLANK",
+        "actionName": "task.attachFile",
+        "input": {
+          "nodeId": {
+            "expr": "{{ trigger[\"workOrderId\"] }}",
+            "type": "liquid_expr"
+          },
+          "fileUrl": {
+            "expr": "{{ trigger[\"file\"] }}",
+            "type": "liquid_expr"
+          },
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "1ZCUiJzLRkch2TbW"
+          }
+        }
+      }
+    }
+  ],
+  "variables": {
+    "1ZCUiJzLRkch2TbW": {
+      "id": "1ZCUiJzLRkch2TbW",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

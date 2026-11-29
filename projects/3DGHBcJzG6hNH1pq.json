@@ -1,0 +1,1282 @@
+{
+  "root": {
+    "type": "root",
+    "children": [
+      {
+        "type": "text",
+        "id": "d5c6e7f8-9a0b-4c1d-9e2f-345678901abc",
+        "text": {
+          "ops": [
+            {
+              "insert": "Vendors"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "format": null,
+        "collapsed": false,
+        "completed": false,
+        "children": [
+          {
+            "type": "text",
+            "id": "5cf1fb7c-bca5-4025-9531-324deec477c1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Bill",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vphone": "(248) 636-7260",
+              "@vaddr": "6377 Elizabeth Lake Road",
+              "@vnotes": "Moved from Customers"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "cfceba62-7b8f-4918-a451-b2b6bee1730d",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Mike",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vphone": "(253) 861-5652",
+              "@vaddr": "2310 Maplecrest Dr, Waterford Township, MI 48327",
+              "@vnotes": "Moved from Customers"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "64a48cc4-abaa-431a-bea6-82c0979e33af",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Brian Hydraulic Place",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vphone": "(248) 444-7010",
+              "@vaddr": "30690 Eight Mile W, Farmington Hills, MI 48336",
+              "@vnotes": "Moved from Customers"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "1e3ccd5d-efc4-4278-ae7e-8131904c4823",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Renter at Hydraulic Place",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vphone": "(248) 974-1000",
+              "@vnotes": "Moved from Customers"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "e9ea7c2a-59cf-4b3d-83b1-16c45d6f35bb",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Ryans Dispatch",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vphone": "(313) 272-2600",
+              "@vnotes": "Moved from Customers"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "9e97d967-9548-4f3e-b721-0153d3ef35a3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Locksmith Dearborn",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vphone": "313-258-2222",
+              "@vnotes": "Moved from Customers"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "c6239e19-c75a-4548-b731-79cd85222632",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Metal Supplier",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "parts"
+              },
+              "@vphone": "5868551287",
+              "@vnotes": "Moved from Customers"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "abf66562-50bd-4fa4-bcbb-aabf2511e387",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Autozone Grand River"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "parts"
+              },
+              "@vemail": "",
+              "@vphone": "12486992961",
+              "@vaddr": "35322 Grand River Ave, Farmington, MI 48335",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "98c3d74c-d900-48f3-a4b1-e1bf1329c8c7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Auto Value Farmington"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "parts"
+              },
+              "@vemail": "",
+              "@vphone": "2484768400",
+              "@vaddr": "23281 Orchard Lake Rd, Farmington, MI 48336",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "71ec935f-985a-4636-be29-1cf4f9de1dae",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Advance Auto Orchard Lake"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "parts"
+              },
+              "@vemail": "",
+              "@vphone": "2485395212",
+              "@vaddr": "29563 Orchard Lake Rd, Farmington Hills, MI 48334",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "c656093a-b9db-4708-92ce-4d73ded58da1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Mid5 Auto Parts"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "parts"
+              },
+              "@vemail": "",
+              "@vphone": "7344271470",
+              "@vaddr": "15600 Middlebelt Rd, Livonia, MI 48154",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "5ea347b5-8d2a-41d7-aa07-93cbe20570b4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Mick Mechanic"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vemail": "",
+              "@vphone": "‪(810) 222-9726‬",
+              "@vaddr": "",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "0560a1e6-bb5b-4d4f-903a-cfd971250f45",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Kaden Mechanic"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "parts"
+              },
+              "@vemail": "",
+              "@vphone": "‪(248) 326-8180‬",
+              "@vaddr": "",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "aae3129a-02a1-4d79-9e0d-80e97e9ab0a9",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Jason Mechanic - Gen Elec"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vemail": "",
+              "@vphone": "‪(947) 223-6524‬",
+              "@vaddr": "",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "48ef9dd4-a86c-4543-890c-002af6698b53",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Chris Paint"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "service"
+              },
+              "@vemail": "",
+              "@vphone": "",
+              "@vaddr": "",
+              "@vnotes": "",
+              "@vlink": "https://www.facebook.com/messages/t/1711873063337246"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "86e42aa2-b8f5-43e5-a70f-fe9985598e1c",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Brothers Towing (Sam)"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@vtype": {
+                "type": "Select",
+                "optionId": "parts"
+              },
+              "@vemail": "",
+              "@vphone": "‪(313) 266-6504‬",
+              "@vaddr": "",
+              "@vnotes": "",
+              "@vlink": ""
+            },
+            "children": []
+          }
+        ]
+      }
+    ],
+    "views": {
+      "list": {
+        "id": "list",
+        "type": "list",
+        "rank": "A",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@vtype": {
+            "id": "/attributes/@vtype",
+            "fieldPath": "/attributes/@vtype",
+            "rank": "z"
+          },
+          "/attributes/@vemail": {
+            "id": "/attributes/@vemail",
+            "fieldPath": "/attributes/@vemail",
+            "rank": "zV"
+          },
+          "/attributes/@vphone": {
+            "id": "/attributes/@vphone",
+            "fieldPath": "/attributes/@vphone",
+            "rank": "zk"
+          },
+          "/attributes/@vaddr": {
+            "id": "/attributes/@vaddr",
+            "fieldPath": "/attributes/@vaddr",
+            "rank": "zs"
+          },
+          "/attributes/@vnotes": {
+            "id": "/attributes/@vnotes",
+            "fieldPath": "/attributes/@vnotes",
+            "rank": "zw"
+          },
+          "/attributes/@vlink": {
+            "id": "/attributes/@vlink",
+            "fieldPath": "/attributes/@vlink",
+            "rank": "zy"
+          }
+        }
+      },
+      "board": {
+        "id": "board",
+        "type": "board",
+        "rank": "B",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@vtype": {
+            "id": "/attributes/@vtype",
+            "fieldPath": "/attributes/@vtype",
+            "rank": "z"
+          },
+          "/attributes/@vemail": {
+            "id": "/attributes/@vemail",
+            "fieldPath": "/attributes/@vemail",
+            "rank": "zV"
+          },
+          "/attributes/@vphone": {
+            "id": "/attributes/@vphone",
+            "fieldPath": "/attributes/@vphone",
+            "rank": "zk"
+          },
+          "/attributes/@vaddr": {
+            "id": "/attributes/@vaddr",
+            "fieldPath": "/attributes/@vaddr",
+            "rank": "zs"
+          },
+          "/attributes/@vnotes": {
+            "id": "/attributes/@vnotes",
+            "fieldPath": "/attributes/@vnotes",
+            "rank": "zw"
+          },
+          "/attributes/@vlink": {
+            "id": "/attributes/@vlink",
+            "fieldPath": "/attributes/@vlink",
+            "rank": "zy"
+          }
+        }
+      },
+      "mindmap": {
+        "id": "mindmap",
+        "type": "mindmap",
+        "rank": "D",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@vtype": {
+            "id": "/attributes/@vtype",
+            "fieldPath": "/attributes/@vtype",
+            "rank": "z"
+          },
+          "/attributes/@vemail": {
+            "id": "/attributes/@vemail",
+            "fieldPath": "/attributes/@vemail",
+            "rank": "zV"
+          },
+          "/attributes/@vphone": {
+            "id": "/attributes/@vphone",
+            "fieldPath": "/attributes/@vphone",
+            "rank": "zk"
+          },
+          "/attributes/@vaddr": {
+            "id": "/attributes/@vaddr",
+            "fieldPath": "/attributes/@vaddr",
+            "rank": "zs"
+          },
+          "/attributes/@vnotes": {
+            "id": "/attributes/@vnotes",
+            "fieldPath": "/attributes/@vnotes",
+            "rank": "zw"
+          },
+          "/attributes/@vlink": {
+            "id": "/attributes/@vlink",
+            "fieldPath": "/attributes/@vlink",
+            "rank": "zy"
+          }
+        }
+      },
+      "orgchart": {
+        "id": "orgchart",
+        "type": "orgchart",
+        "rank": "E",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@vtype": {
+            "id": "/attributes/@vtype",
+            "fieldPath": "/attributes/@vtype",
+            "rank": "z"
+          },
+          "/attributes/@vemail": {
+            "id": "/attributes/@vemail",
+            "fieldPath": "/attributes/@vemail",
+            "rank": "zV"
+          },
+          "/attributes/@vphone": {
+            "id": "/attributes/@vphone",
+            "fieldPath": "/attributes/@vphone",
+            "rank": "zk"
+          },
+          "/attributes/@vaddr": {
+            "id": "/attributes/@vaddr",
+            "fieldPath": "/attributes/@vaddr",
+            "rank": "zs"
+          },
+          "/attributes/@vnotes": {
+            "id": "/attributes/@vnotes",
+            "fieldPath": "/attributes/@vnotes",
+            "rank": "zw"
+          },
+          "/attributes/@vlink": {
+            "id": "/attributes/@vlink",
+            "fieldPath": "/attributes/@vlink",
+            "rank": "zy"
+          }
+        }
+      },
+      "gantt": {
+        "id": "gantt",
+        "type": "gantt",
+        "rank": "F",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7",
+            "width": 480
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A",
+            "hidden": true
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F",
+            "hidden": true
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N",
+            "hidden": true
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V",
+            "hidden": true
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c",
+            "hidden": true
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k",
+            "hidden": true
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s",
+            "hidden": true
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t",
+            "hidden": true
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u",
+            "hidden": true
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF",
+            "hidden": true
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF",
+            "hidden": true
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x",
+            "hidden": true
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y",
+            "hidden": true
+          },
+          "/attributes/@vtype": {
+            "id": "/attributes/@vtype",
+            "fieldPath": "/attributes/@vtype",
+            "rank": "z",
+            "hidden": false
+          },
+          "/attributes/@vemail": {
+            "id": "/attributes/@vemail",
+            "fieldPath": "/attributes/@vemail",
+            "rank": "zV",
+            "hidden": false
+          },
+          "/attributes/@vphone": {
+            "id": "/attributes/@vphone",
+            "fieldPath": "/attributes/@vphone",
+            "rank": "zk",
+            "hidden": false
+          },
+          "/attributes/@vaddr": {
+            "id": "/attributes/@vaddr",
+            "fieldPath": "/attributes/@vaddr",
+            "rank": "zs",
+            "hidden": false
+          },
+          "/attributes/@vnotes": {
+            "id": "/attributes/@vnotes",
+            "fieldPath": "/attributes/@vnotes",
+            "rank": "zw",
+            "hidden": false
+          },
+          "/attributes/@vlink": {
+            "id": "/attributes/@vlink",
+            "fieldPath": "/attributes/@vlink",
+            "rank": "zy",
+            "hidden": false
+          }
+        }
+      },
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "V",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7",
+            "width": 480
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A",
+            "hidden": true
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F",
+            "hidden": true
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N",
+            "hidden": true
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V",
+            "hidden": true
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c",
+            "hidden": true
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k",
+            "hidden": true
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s",
+            "hidden": true
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t",
+            "hidden": true
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u",
+            "hidden": true
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF",
+            "hidden": true
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF",
+            "hidden": true
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x",
+            "hidden": true
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y",
+            "hidden": true
+          },
+          "/attributes/@vtype": {
+            "id": "/attributes/@vtype",
+            "fieldPath": "/attributes/@vtype",
+            "rank": "z",
+            "hidden": false
+          },
+          "/attributes/@vemail": {
+            "id": "/attributes/@vemail",
+            "fieldPath": "/attributes/@vemail",
+            "rank": "zV",
+            "hidden": false
+          },
+          "/attributes/@vphone": {
+            "id": "/attributes/@vphone",
+            "fieldPath": "/attributes/@vphone",
+            "rank": "zk",
+            "hidden": false
+          },
+          "/attributes/@vaddr": {
+            "id": "/attributes/@vaddr",
+            "fieldPath": "/attributes/@vaddr",
+            "rank": "zs",
+            "hidden": false
+          },
+          "/attributes/@vnotes": {
+            "id": "/attributes/@vnotes",
+            "fieldPath": "/attributes/@vnotes",
+            "rank": "zw",
+            "hidden": false
+          },
+          "/attributes/@vlink": {
+            "id": "/attributes/@vlink",
+            "fieldPath": "/attributes/@vlink",
+            "rank": "zy",
+            "hidden": false
+          }
+        }
+      }
+    },
+    "fields": {
+      "@vtype": {
+        "type": "Select",
+        "displayName": "Type",
+        "options": {
+          "parts": {
+            "id": "parts",
+            "name": "Parts Vendor",
+            "color": "#3B82F6",
+            "rank": "0"
+          },
+          "service": {
+            "id": "service",
+            "name": "Service Vendor",
+            "color": "#10B981",
+            "rank": "1"
+          }
+        }
+      },
+      "@vemail": {
+        "type": "string",
+        "displayName": "Email"
+      },
+      "@vphone": {
+        "type": "string",
+        "displayName": "Phone"
+      },
+      "@vaddr": {
+        "type": "string",
+        "displayName": "Address"
+      },
+      "@vnotes": {
+        "type": "string",
+        "displayName": "Notes"
+      },
+      "@vlink": {
+        "type": "string",
+        "displayName": "Link"
+      }
+    }
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "📎"
+    }
+  }
+}

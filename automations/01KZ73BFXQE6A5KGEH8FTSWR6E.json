@@ -1,0 +1,184 @@
+{
+  "version": "2",
+  "flowTitle": "Process Service Procedure for Work Order",
+  "trigger": {
+    "type": "FORM",
+    "displayName": "Procedure Upload",
+    "settings": {
+      "description": "",
+      "inputs": [
+        {
+          "id": "vehicle",
+          "title": "Vehicle",
+          "description": "Year, make, model, and engine",
+          "type": "short_text"
+        },
+        {
+          "id": "workOrderId",
+          "title": "Work Order ID",
+          "description": "The selected work order row",
+          "type": "short_text"
+        },
+        {
+          "id": "procedureFile",
+          "title": "Service Procedure",
+          "description": "Upload the service procedure document",
+          "type": "file"
+        },
+        {
+          "id": "procedureName",
+          "title": "Procedure Name",
+          "description": "The uploaded file name",
+          "type": "short_text"
+        }
+      ],
+      "isEndPageEnabled": false
+    }
+  },
+  "actions": [
+    {
+      "name": "4494804f-aa3c-4532-acae-ab1f582247b7",
+      "valid": true,
+      "displayName": "Extract Procedure Text",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-media",
+        "pieceVersion": "1.0.0",
+        "actionName": "pdf.convertToText",
+        "input": {
+          "pdfUrl": "{{ trigger[\"procedureFile\"] }}"
+        }
+      }
+    },
+    {
+      "name": "a885fc6e-048f-47d4-93d9-88b73dea78ea",
+      "valid": true,
+      "displayName": "Research Required Parts",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-media",
+        "pieceVersion": "1.0.0",
+        "actionName": "web.search",
+        "input": {
+          "query": "{{ trigger[\"vehicle\"] }} service procedure parts required gaskets fluids fasteners"
+        }
+      }
+    },
+    {
+      "name": "2dc2dd31-9e31-433c-9e2a-6bb7a088695d",
+      "valid": true,
+      "displayName": "Build Required Parts List",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-openai",
+        "pieceVersion": "1.0.0",
+        "actionName": "ai.ask",
+        "input": {
+          "input": "Procedure text: {{ 4494804f-aa3c-4532-acae-ab1f582247b7[\"content\"] }} Web research: {{ a885fc6e-048f-47d4-93d9-88b73dea78ea[\"summary\"] }} Vehicle: {{ trigger[\"vehicle\"] }}",
+          "model": "openai/gpt-5.4",
+          "output": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "desc",
+                "pn",
+                "cost"
+              ],
+              "properties": {
+                "pn": {
+                  "type": "string"
+                },
+                "cost": {
+                  "type": "number"
+                },
+                "desc": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "$schema": "https://json-schema.org/draft/2020-12/schema"
+          },
+          "prompt": "You are an expert automotive service parts analyst. Review the uploaded service procedure and web research for the exact vehicle. Return ONLY a valid JSON array, with no markdown or explanation. Each item must contain desc, pn, and cost. Include the primary serviced part plus every required gasket, seal, O-ring, fluid, lubricant, one-time-use fastener, clip, hardware, filter, and shop supply explicitly required by the procedure. Deduplicate items. Do not invent part numbers or prices. Procedure text: {{ 4494804f-aa3c-4532-acae-ab1f582247b7[\"content\"] }} Web research: {{ a885fc6e-048f-47d4-93d9-88b73dea78ea[\"summary\"] }} Vehicle: {{ trigger[\"vehicle\"] }}",
+          "outputType": "structuredoutput"
+        }
+      }
+    },
+    {
+      "name": "01a0db5b-189b-495a-bdee-ede18035b17d",
+      "valid": false,
+      "displayName": "Attach Procedure to Work Order",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "task.attachFile",
+        "input": {
+          "nodeId": "{{ trigger[\"workOrderId\"] }}",
+          "fileUrl": "{{ trigger[\"procedureFile\"] }}",
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "1ZCUiJzLRkch2TbW"
+          }
+        }
+      }
+    },
+    {
+      "name": "c4d3e2f1-a9b8-47c6-d5e4-f3a2b1c0d9e8",
+      "valid": false,
+      "displayName": "Save Procedure Review",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "updateCustomFields",
+        "input": {
+          "fields": {
+            "@woai": {
+              "data": {
+                "value": "{{ 2dc2dd31-9e31-433c-9e2a-6bb7a088695d[\"result\"] }}"
+              },
+              "rank": "0",
+              "fieldId": "@woai"
+            },
+            "@woext": {
+              "data": {
+                "value": "{{ 4494804f-aa3c-4532-acae-ab1f582247b7[\"content\"] }}"
+              },
+              "rank": "1",
+              "fieldId": "@woext"
+            },
+            "@woproc": {
+              "data": {
+                "value": "{{ trigger[\"procedureName\"] }}"
+              },
+              "rank": "2",
+              "fieldId": "@woproc"
+            },
+            "@woparts": {
+              "data": {
+                "value": "{{ 2dc2dd31-9e31-433c-9e2a-6bb7a088695d[\"result\"] }}"
+              },
+              "rank": "3",
+              "fieldId": "@woparts"
+            }
+          },
+          "nodeId": "{{ trigger[\"workOrderId\"] }}",
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "1ZCUiJzLRkch2TbW"
+          }
+        }
+      }
+    }
+  ],
+  "variables": {
+    "1ZCUiJzLRkch2TbW": {
+      "id": "1ZCUiJzLRkch2TbW",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

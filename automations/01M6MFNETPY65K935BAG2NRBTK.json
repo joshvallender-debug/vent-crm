@@ -1,0 +1,169 @@
+{
+  "version": "2",
+  "flowTitle": "Read Client Message Screenshot",
+  "trigger": {
+    "valid": true,
+    "type": "WEBHOOK",
+    "settings": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "screenshot": {
+            "type": "string",
+            "format": "file-uri"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "b3850a69-9caf-4e8c-960f-d0ed3735b375",
+      "valid": true,
+      "displayName": "Read screenshot text",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-media",
+        "pieceVersion": "1.0.0",
+        "actionName": "pdf.convertToText",
+        "input": {
+          "pdfUrl": "{{ trigger[\"body\"][\"screenshot\"] }}"
+        }
+      }
+    },
+    {
+      "name": "77c14284-a551-44a5-918b-5b53178c1ee2",
+      "valid": true,
+      "displayName": "Extract customer, vehicle and job details",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-openai",
+        "pieceVersion": "1.0.0",
+        "actionName": "ai.ask",
+        "input": {
+          "input": "{{ b3850a69-9caf-4e8c-960f-d0ed3735b375[\"content\"] }}",
+          "output": {
+            "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "required": [
+              "customer_name",
+              "customer_phone",
+              "customer_email",
+              "vehicle_year",
+              "vehicle_make",
+              "vehicle_model",
+              "vehicle_trim",
+              "vehicle_vin",
+              "vehicle_license_plate",
+              "vehicle_color",
+              "job_title",
+              "job_description",
+              "preferred_date"
+            ],
+            "properties": {
+              "job_title": {
+                "type": "string"
+              },
+              "vehicle_vin": {
+                "type": "string"
+              },
+              "vehicle_make": {
+                "type": "string"
+              },
+              "vehicle_trim": {
+                "type": "string"
+              },
+              "vehicle_year": {
+                "type": "string"
+              },
+              "customer_name": {
+                "type": "string"
+              },
+              "vehicle_color": {
+                "type": "string"
+              },
+              "vehicle_model": {
+                "type": "string"
+              },
+              "customer_email": {
+                "type": "string"
+              },
+              "customer_phone": {
+                "type": "string"
+              },
+              "preferred_date": {
+                "type": "string"
+              },
+              "job_description": {
+                "type": "string"
+              },
+              "vehicle_license_plate": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "prompt": "Extract facts from this transcribed screenshot of a customer message for an auto repair shop. Return only details explicitly stated or clearly supported by the message. Do not infer a vehicle year, make, model, VIN, license plate, contact detail, or appointment date. Use an empty string for missing details. Keep job_title short. Preserve the customer's requested work in job_description, including symptoms and timing. The operator will review and correct every value before saving.",
+          "outputType": "structuredoutput"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "type": "http_response",
+      "body": {
+        "type": "json",
+        "data": {
+          "type": "basic",
+          "payload": [
+            {
+              "customer_name": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"customer_name\"] }}"
+            },
+            {
+              "customer_phone": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"customer_phone\"] }}"
+            },
+            {
+              "customer_email": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"customer_email\"] }}"
+            },
+            {
+              "vehicle_year": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"vehicle_year\"] }}"
+            },
+            {
+              "vehicle_make": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"vehicle_make\"] }}"
+            },
+            {
+              "vehicle_model": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"vehicle_model\"] }}"
+            },
+            {
+              "vehicle_trim": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"vehicle_trim\"] }}"
+            },
+            {
+              "vehicle_vin": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"vehicle_vin\"] }}"
+            },
+            {
+              "vehicle_license_plate": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"vehicle_license_plate\"] }}"
+            },
+            {
+              "vehicle_color": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"vehicle_color\"] }}"
+            },
+            {
+              "job_title": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"job_title\"] }}"
+            },
+            {
+              "job_description": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"job_description\"] }}"
+            },
+            {
+              "preferred_date": "{{ 77c14284-a551-44a5-918b-5b53178c1ee2[\"preferred_date\"] }}"
+            },
+            {
+              "screenshot_url": "{{ trigger[\"body\"][\"screenshot\"] }}"
+            }
+          ]
+        }
+      },
+      "key": "trigger"
+    }
+  ]
+}

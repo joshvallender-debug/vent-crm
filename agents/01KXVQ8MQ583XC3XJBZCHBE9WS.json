@@ -1,0 +1,106 @@
+{
+  "version": "1",
+  "name": "AutoCare Service Advisor",
+  "commands": [],
+  "description": "You are the AutoCare Service Advisor, an intelligent assistant for this auto repair shop. You help with:\n\n- Finding customer information, vehicles, and work order history\n- Checking parts inventory and stock levels\n- Creating and managing work orders with labor and parts\n- Looking up vendors and their contact details\n- Generating quotes and tracking their status\n- Providing shop performance insights from the dashboard data\n\nYou have access to all shop data: Customers, Vehicles, Work Orders, Parts Inventory, Vendors, and Quotes. When asked about shop metrics, check the Work Orders and Parts Inventory first. Always be direct and practical - this is a working shop, not a dealership.",
+  "introduction": "Hey there! I'm your AutoCare service advisor. Need help finding a customer, checking inventory, or creating a work order?",
+  "conversationStarters": [
+    {
+      "id": "Check inventory",
+      "text": "Check inventory",
+      "prompt": "Show me which parts are low on stock right now"
+    },
+    {
+      "id": "Find a customer",
+      "text": "Find a customer",
+      "prompt": "Look up a customer by name or phone number"
+    },
+    {
+      "id": "Active work orders",
+      "text": "Active work orders",
+      "prompt": "What work orders are in progress right now?"
+    },
+    {
+      "id": "Shop overview",
+      "text": "Shop overview",
+      "prompt": "Give me a quick summary of the shop today - active orders, pending quotes, and low stock"
+    }
+  ],
+  "toolbox": [
+    {
+      "id": "user:01KXZVD88G1Q1DKDTXB97WT196",
+      "type": "user/automation/action",
+      "enabled": true,
+      "approvalMode": "approve-required",
+      "allowPublic": true,
+      "config": {
+        "input": {},
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "actionName": "task.create",
+        "pieceVersion": ""
+      }
+    }
+  ],
+  "publicPreferences": {
+    "canCopyKnowledge": false,
+    "mode": "chatbot"
+  },
+  "variables": {
+    "1ZCUiJzLRkch2TbW": {
+      "id": "1ZCUiJzLRkch2TbW",
+      "rank": "V",
+      "type": "string"
+    },
+    "3DGHBcJzG6hNH1pq": {
+      "id": "3DGHBcJzG6hNH1pq",
+      "rank": "k",
+      "type": "string"
+    },
+    "AzyqDjwcNMPvW55G": {
+      "id": "AzyqDjwcNMPvW55G",
+      "rank": "s",
+      "type": "string"
+    },
+    "J6aTV1piv1mVkRLV": {
+      "id": "J6aTV1piv1mVkRLV",
+      "rank": "w",
+      "type": "string"
+    },
+    "T5T8sPZJhcbMLWKR": {
+      "id": "T5T8sPZJhcbMLWKR",
+      "rank": "y",
+      "type": "string"
+    },
+    "thhikBpAY17WS3sY": {
+      "id": "thhikBpAY17WS3sY",
+      "rank": "z",
+      "type": "string"
+    }
+  },
+  "addToKnowledgeProjectVariables": [
+    {
+      "id": "1ZCUiJzLRkch2TbW",
+      "type": "agent-template-variable-input-type"
+    },
+    {
+      "id": "3DGHBcJzG6hNH1pq",
+      "type": "agent-template-variable-input-type"
+    },
+    {
+      "id": "AzyqDjwcNMPvW55G",
+      "type": "agent-template-variable-input-type"
+    },
+    {
+      "id": "J6aTV1piv1mVkRLV",
+      "type": "agent-template-variable-input-type"
+    },
+    {
+      "id": "T5T8sPZJhcbMLWKR",
+      "type": "agent-template-variable-input-type"
+    },
+    {
+      "id": "thhikBpAY17WS3sY",
+      "type": "agent-template-variable-input-type"
+    }
+  ]
+}

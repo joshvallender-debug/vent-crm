@@ -1,0 +1,3914 @@
+{
+  "root": {
+    "type": "root",
+    "children": [
+      {
+        "type": "text",
+        "id": "7175232d-9c1e-469a-bbbc-686c03b8693d",
+        "text": {
+          "ops": [
+            {
+              "insert": "Quotes"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "format": null,
+        "collapsed": false,
+        "completed": false,
+        "children": [
+          {
+            "type": "text",
+            "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Test Quote - Brake Job for Honda Civic",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 350,
+              "@qwo": "test-wo-id",
+              "@vehicle": "2018 Honda Civic",
+              "@qlhrs": 2,
+              "@qpm": 0.3,
+              "@qparts": 130,
+              "@qitems": "{\"labor\":[],\"parts\":[]}",
+              "@desc": "Brake pad replacement",
+              "@cust": "John's Auto",
+              "@qlrate": 100,
+              "@qlabor": 200,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28T00:00:00.000Z"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "b66abf65-2175-4960-84ef-94c4dab89595",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Brake pad replacement - Civic",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@cust": "Maria Rodriguez",
+              "@vehicle": "2019 Honda Civic LX",
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "accepted"
+              },
+              "@total": 385.5,
+              "@desc": "Sample data - Front and rear brake pad replacement with rotor resurfacing"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "cbf78a69-7ab7-4ef1-8dc3-cf9821c5883f",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Oil change + tire rotation - Camry",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@cust": "James Chen",
+              "@vehicle": "2020 Toyota Camry SE",
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "sent"
+              },
+              "@total": 129.99,
+              "@desc": "Sample data - Full synthetic oil change, tire rotation, multi-point inspection"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "4c475bf5-c401-4d07-a995-b59136a04a35",
+            "text": {
+              "ops": [
+                {
+                  "insert": "AC compressor replacement - F-150",
+                  "attributes": {}
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@cust": "David Patel",
+              "@vehicle": "2021 Ford F-150 XLT",
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 890,
+              "@desc": "Sample data - AC compressor replacement, refrigerant recharge, system test"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "f3c98249-7152-4128-8972-d179c82536f4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Engine Mount"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 400,
+              "@qwo": "aa615130-aedd-4e9a-a8cf-0ac27b672de2",
+              "@vehicle": "2014 Cruze",
+              "@qlhrs": 4.5,
+              "@qpm": 25,
+              "@qparts": 40,
+              "@qitems": "{\"labor\":[{\"desc\":\"Mount\",\"hours\":4.5}],\"parts\":[{\"desc\":\"Mount\",\"pn\":\"13377274\",\"cost\":32}]}",
+              "@desc": "",
+              "@cust": "Pramod Friend",
+              "@qlrate": 80,
+              "@qlabor": 360,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "00:00:00"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "7ff54649-a129-4b48-8711-a674cb5e3408",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Engine Mount"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 400,
+              "@qwo": "aa615130-aedd-4e9a-a8cf-0ac27b672de2",
+              "@vehicle": "2014 Cruze",
+              "@qlhrs": 4.5,
+              "@qpm": 25,
+              "@qparts": 40,
+              "@qitems": "{\"labor\":[{\"desc\":\"Mount\",\"hours\":4.5}],\"parts\":[{\"desc\":\"Mount\",\"pn\":\"13377274\",\"cost\":32}]}",
+              "@desc": "",
+              "@cust": "Pramod Friend",
+              "@qlrate": 80,
+              "@qlabor": 360,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "00:00:00"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "7c27246b-6f13-4219-abe0-a8bc7abe46ea",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Engine Mount"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 400,
+              "@qwo": "aa615130-aedd-4e9a-a8cf-0ac27b672de2",
+              "@vehicle": "2014 Cruze",
+              "@qlhrs": 4.5,
+              "@qpm": 25,
+              "@qparts": 40,
+              "@qitems": "{\"labor\":[{\"desc\":\"Mount\",\"hours\":4.5}],\"parts\":[{\"desc\":\"Mount\",\"pn\":\"13377274\",\"cost\":32}]}",
+              "@desc": "",
+              "@cust": "Pramod Friend",
+              "@qlrate": 80,
+              "@qlabor": 360,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "00:00:00"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "8274d4f1-6ee9-40f8-be9d-1a6e146568aa",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "00:00:00"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "99fea6dd-18da-4e08-b02e-67b390ec8dcc",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "00:00:00"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "c670732c-c878-408a-9668-a547b185838f",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "00:00:00"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "a7e3bda1-11e4-4f34-a11b-c3c72019fef7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Several Cars"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 0,
+              "@qwo": "71eaed10-d435-41e6-8fcf-d4ac48da306f",
+              "@vehicle": "White Volt",
+              "@qlhrs": 0,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[],\"parts\":[]}",
+              "@desc": "",
+              "@cust": "Gopi",
+              "@qlrate": 80,
+              "@qlabor": 0,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "00:00:00"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "e4c02092-9196-4383-a44d-31f51fe50515",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Engine Mount"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 400,
+              "@qwo": "aa615130-aedd-4e9a-a8cf-0ac27b672de2",
+              "@vehicle": "2014 Cruze",
+              "@qlhrs": 4.5,
+              "@qpm": 25,
+              "@qparts": 40,
+              "@qitems": "{\"labor\":[{\"desc\":\"Mount\",\"hours\":4.5}],\"parts\":[{\"desc\":\"Mount\",\"pn\":\"13377274\",\"cost\":32}]}",
+              "@desc": "",
+              "@cust": "Pramod Friend",
+              "@qlrate": 80,
+              "@qlabor": 360,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:15:05",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "6e47c02f-510b-40cb-9db9-d27989f360f6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Timing and Heads"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 0,
+              "@qwo": "39e5af80-9fd4-4469-8c15-2f095d8ac0b7",
+              "@vehicle": "2014 TERRAIN AWD",
+              "@qlhrs": 0,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[],\"parts\":[]}",
+              "@desc": "6.5 Labor=450, Parts 754*1.2=900, Quoted 1350, paid 500 owes 950",
+              "@cust": "Amir On Time Auto",
+              "@qlrate": 80,
+              "@qlabor": 0,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:15:16",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "71ca6fc3-d962-4ce5-b3a0-58b0fbc25b53",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:15:19",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "1362670b-948e-4c83-b71a-ad431c161b81",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:24:09",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "7709432e-2758-4863-b356-b2f9a4058179",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:31:39",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "caed1aba-7117-41f7-972e-4cf0bc75c972",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:32:21",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "e9c46a3f-f661-4f7d-8d23-fd980f3f2094",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:34:27",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "3af4fa20-7450-469c-bfee-42e89467150a",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:35:26",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "cf58ac3c-d5ba-46d2-85b8-0acac92a2906",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:35:28",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "96c31fd6-d05c-45e4-83ba-1b542a732b42",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:35:30",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "41f82fcd-f475-4a0c-89e3-58235df749a1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:37:06",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "b7a72a78-97da-456d-9a44-c66bb92f66a7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}]}",
+              "@desc": "Quoted 250 originally, accepted\nAccepted another 125 for tensioner, total 375",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:38:02",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "6d45e11d-4dac-4b15-870f-1c270ff4a161",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:42:40",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "260dc616-6718-4a6d-b63b-1f992731fb45",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:42:51",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "34dcac59-30f3-46fc-a811-d9ff38abd8e1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:46:51",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "3f18bb08-7336-43be-8414-2d4fcb89cbd9",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:47:35",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "5ed0f9bc-b9cf-4352-b8db-cc7bafc41ba7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quote for Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:48:36",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "ec69fc02-1eb8-48eb-b4d2-30c44acfd597",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Engine Mount"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 400,
+              "@qwo": "aa615130-aedd-4e9a-a8cf-0ac27b672de2",
+              "@vehicle": "2014 Cruze",
+              "@qlhrs": 4.5,
+              "@qpm": 25,
+              "@qparts": 40,
+              "@qitems": "{\"labor\":[{\"desc\":\"Mount\",\"hours\":4.5}],\"parts\":[{\"desc\":\"Mount\",\"pn\":\"13377274\",\"cost\":32}],\"adjustments\":[]}",
+              "@cust": "Pramod Friend",
+              "@qlrate": 80,
+              "@qlabor": 360,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:48:55",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "114b4874-987d-47e9-be9d-485a516d80f4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Engine Mount"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 400,
+              "@qwo": "aa615130-aedd-4e9a-a8cf-0ac27b672de2",
+              "@vehicle": "2014 Cruze",
+              "@qlhrs": 4.5,
+              "@qpm": 25,
+              "@qparts": 40,
+              "@qitems": "{\"labor\":[{\"desc\":\"Mount\",\"hours\":4.5}],\"parts\":[{\"desc\":\"Mount\",\"pn\":\"13377274\",\"cost\":32}],\"adjustments\":[]}",
+              "@cust": "Pramod Friend",
+              "@qlrate": 80,
+              "@qlabor": 360,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:49:05",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "2c393eee-205e-4c12-aa47-febc4586cf68",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 382.5,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:49:10",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "c654a7bb-b2f2-41d3-afbb-f9325d6a33a0",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:49:35",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "7d345a76-4d7a-4e2f-9f04-2ceed412d964",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:49:44",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "fe5c2a0d-9e71-47e9-8987-20688a525cdc",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:52:50",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "40db1d31-d14a-41b0-a8e0-ea7aca23769d",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "11:57:38",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "a465e780-7987-4773-8eac-c96245996a33",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "12:00:24",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "d03ad257-c8f9-4427-8f7d-c135e84bf175",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "12:04:59",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "7d328577-091c-4dde-ada8-5ff9916b2677",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "12:06:36",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "8dbbf2d6-5787-45c2-ab13-85975187b963",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "12:17:23",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "dc310815-0e8f-48a8-a6e7-a5eafe02f3c7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "15:20:54",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "4987a4b1-198b-4175-8796-dcd10bdafb98",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "15:49:18",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "c68b8840-8392-4f60-983f-a5be90707c83",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Timing and Heads"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1450,
+              "@qwo": "39e5af80-9fd4-4469-8c15-2f095d8ac0b7",
+              "@vehicle": "2014 TERRAIN AWD",
+              "@qlhrs": 0,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[],\"parts\":[],\"adjustments\":[{\"desc\":\"Head Estimate\",\"cost\":1350},{\"desc\":\"Rockers and Lifters\",\"cost\":100}]}",
+              "@cust": "Amir On Time Auto",
+              "@qlrate": 80,
+              "@qlabor": 0,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "15:53:30",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "b6ffb878-fc13-4183-be53-6b531258b69b",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "16:09:38",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "0e56a80d-8453-466e-9b24-bc3619cb9bbb",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Timing and Heads"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1450,
+              "@qwo": "39e5af80-9fd4-4469-8c15-2f095d8ac0b7",
+              "@vehicle": "2014 TERRAIN AWD",
+              "@qlhrs": 0,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[],\"parts\":[],\"adjustments\":[{\"desc\":\"Head Estimate\",\"cost\":1350},{\"desc\":\"Rockers and Lifters\",\"cost\":100}]}",
+              "@cust": "Amir On Time Auto",
+              "@qlrate": 80,
+              "@qlabor": 0,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "16:09:50",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "84ab1a9d-e261-4313-9288-6a2acb7cc502",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Belt, Oil Leak, Inspection"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 380,
+              "@qwo": "a0efd05a-be51-45ac-afd5-5b764c436456",
+              "@vehicle": "2017 Trax 1.4L",
+              "@qlhrs": 2.7,
+              "@qpm": 25,
+              "@qparts": 166.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Belt\",\"hours\":1.4},{\"desc\":\"Valve Cover Gasket\",\"hours\":1.3}],\"parts\":[{\"desc\":\"Valve Cover Gasket\",\"pn\":\"\",\"cost\":19},{\"desc\":\"Cam Seals\",\"pn\":\"55592715\",\"cost\":14.2},{\"desc\":\"Tensioner\",\"pn\":\"\",\"cost\":100}],\"adjustments\":[{\"desc\":\"Rounding\",\"cost\":-2.5}]}",
+              "@cust": "Pramod",
+              "@qlrate": 80,
+              "@qlabor": 216,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-28",
+                  "time": "17:01:28",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "cc4c0ae4-c2a7-4842-b748-752e1e9357f3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Timing"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1800,
+              "@qwo": "3e0a7cf1-dcee-49d1-b835-2e951d3caaa4",
+              "@vehicle": "2016 CANYON TERRAIN 3.6",
+              "@qlhrs": 12.9,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\"Labor\",\"hours\":12.9}],\"parts\":[],\"adjustments\":[{\"desc\":\"Parts\",\"cost\":768}]}",
+              "@cust": "Raul Chaidez ((810) 627-9630)",
+              "@qlrate": 80,
+              "@qlabor": 1032,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-29",
+                  "time": "03:47:33",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "7801fb34-33f3-4856-9bed-e96260110694",
+            "text": {
+              "ops": [
+                {
+                  "insert": "DSC Module"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 443.5,
+              "@qwo": "402d2827-34d4-4d12-b5ce-cca44bed7145",
+              "@vehicle": "2023 MAZDA CX-50 2.5 S Preferred Plus",
+              "@qlhrs": 3.2,
+              "@qpm": 25,
+              "@qparts": 187.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Swap\",\"hours\":3.2}],\"parts\":[{\"desc\":\"Brake Module\",\"pn\":\"VAY0-42-7A0A\",\"cost\":150}],\"adjustments\":[]}",
+              "@cust": "Dmitrii (2488972584)",
+              "@qlrate": 80,
+              "@qlabor": 256,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-29",
+                  "time": "04:09:38",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "235281ef-82f7-4d8a-8108-29c881095826",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Front Brakes"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 198,
+              "@qwo": "e36f3350-451d-4f71-80ab-0d52df016be6",
+              "@vehicle": "2009 Ford Focus 2.0L SES",
+              "@qlhrs": 1,
+              "@qpm": 20,
+              "@qparts": 138,
+              "@qitems": "{\"labor\":[{\"desc\":\"Labor\",\"hours\":1}],\"parts\":[{\"desc\":\"Kit\",\"pn\":\"\",\"cost\":115}],\"adjustments\":[]}",
+              "@cust": "Will",
+              "@qlrate": 60,
+              "@qlabor": 60,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-29",
+                  "time": "13:14:13",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "e45cc0c9-3edd-4e12-a697-fde626eba7b9",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Clunking (copy)"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 288.75,
+              "@qwo": "86fcc642-152e-4bff-b816-3237d0291fe3",
+              "@vehicle": "2014 Cruze",
+              "@qlhrs": 1.5,
+              "@qpm": 25,
+              "@qparts": 168.75,
+              "@qitems": "{\"labor\":[{\"desc\":\"Passenger CV Axle\",\"hours\":1.5}],\"parts\":[{\"desc\":\"Axle\",\"pn\":\"\",\"cost\":135}],\"adjustments\":[]}",
+              "@cust": "Sai",
+              "@qlrate": 80,
+              "@qlabor": 120,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-07-29",
+                  "time": "21:45:17",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "99ed4894-9176-4861-88cf-d449122b3875",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Timing"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1800,
+              "@qwo": "3e0a7cf1-dcee-49d1-b835-2e951d3caaa4",
+              "@vehicle": "2016 CANYON TERRAIN 3.6",
+              "@qlhrs": 12.9,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\"Labor\",\"hours\":12.9}],\"parts\":[],\"adjustments\":[{\"desc\":\"Parts\",\"cost\":768}]}",
+              "@cust": "Raul Chaidez ((810) 627-9630)",
+              "@qlrate": 80,
+              "@qlabor": 1032,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-08-01",
+                  "time": "04:09:32",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "63552bdb-0303-46f6-8d20-68a587325f9d",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Timing"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1800,
+              "@qwo": "3e0a7cf1-dcee-49d1-b835-2e951d3caaa4",
+              "@vehicle": "2016 CANYON TERRAIN 3.6",
+              "@qlhrs": 12.899999999999999,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\"Timing Chains\",\"hours\":1.2},{\"desc\":\"Front Cover\",\"hours\":11.7}],\"parts\":[],\"adjustments\":[{\"desc\":\"Parts\",\"cost\":768}]}",
+              "@cust": "Raul Chaidez ((810) 627-9630)",
+              "@qlrate": 80,
+              "@qlabor": 1032,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-08-04",
+                  "time": "19:12:24",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "43dc413d-7697-4bd8-b476-a104cf394f31",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Strange Noise"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1800,
+              "@qwo": "3e0a7cf1-dcee-49d1-b835-2e951d3caaa4",
+              "@vehicle": "2016 CANYON TERRAIN 3.6",
+              "@qlhrs": 12.899999999999999,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\"Timing Chains\",\"hours\":1.2},{\"desc\":\"Front Cover\",\"hours\":11.7}],\"parts\":[],\"adjustments\":[{\"desc\":\"Parts\",\"cost\":768}]}",
+              "@cust": "Raul Chaidez ((810) 627-9630)",
+              "@qlrate": 80,
+              "@qlabor": 1032,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-08-11",
+                  "time": "16:21:13",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "d77afa3a-20d8-4ea2-8531-1f8052b060e3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "3.6 Timing"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1800,
+              "@qwo": "3e0a7cf1-dcee-49d1-b835-2e951d3caaa4",
+              "@vehicle": "2016 CANYON TERRAIN 3.6",
+              "@qlhrs": 12.899999999999999,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\"Timing Chains\",\"hours\":1.2},{\"desc\":\"Front Cover\",\"hours\":11.7}],\"parts\":[],\"adjustments\":[{\"desc\":\"Parts\",\"cost\":768}]}",
+              "@cust": "Raul Chaidez ((810) 627-9630)",
+              "@qlrate": 80,
+              "@qlabor": 1032,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-08-21",
+                  "time": "19:16:40",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "afc82df1-8dac-40c5-87f7-ef8db3bf314b",
+            "text": {
+              "ops": [
+                {
+                  "insert": "3.6 Timing"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 1800,
+              "@qwo": "3e0a7cf1-dcee-49d1-b835-2e951d3caaa4",
+              "@vehicle": "2016 CANYON TERRAIN 3.6",
+              "@qlhrs": 12.899999999999999,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\"Timing Chains\",\"hours\":1.2},{\"desc\":\"Front Cover\",\"hours\":11.7}],\"parts\":[],\"adjustments\":[{\"desc\":\"Parts\",\"cost\":768}]}",
+              "@cust": "Raul Chaidez ((810) 627-9630)",
+              "@qlrate": 80,
+              "@qlabor": 1032,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-08-21",
+                  "time": "19:20:00",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "b16bcb11-5d73-4666-996f-6caefd97f935",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Blank Radio"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 40,
+              "@qwo": "a5bb98f2-2950-4882-86e0-13b2dc42fc60",
+              "@vehicle": "2014 Ford escape",
+              "@qlhrs": 0.5,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\"Diag\",\"hours\":0.5}],\"parts\":[],\"adjustments\":[]}",
+              "@cust": "Jon Zawacki",
+              "@qlrate": 80,
+              "@qlabor": 40,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-08-22",
+                  "time": "16:19:35",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "c0c8595f-29f2-4fb8-9e28-88ab0791c0ec",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Diag reels and hose"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 56,
+              "@qwo": "f01170eb-e14b-4a95-a9a5-0e9eab6810cb",
+              "@vehicle": "Building",
+              "@qlhrs": 0.7,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\".\",\"hours\":0.7}],\"parts\":[],\"adjustments\":[]}",
+              "@cust": "Mustafa ((313) 645-4182)",
+              "@qlrate": 80,
+              "@qlabor": 56,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-09-05",
+                  "time": "17:58:06",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "75b20a08-d816-4a1c-a03c-3fbc9c7d2951",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Small Garage Door Cable"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 35,
+              "@qwo": "01af2980-358b-44f8-8ac8-8a46d5e5635c",
+              "@vehicle": "Building",
+              "@qlhrs": 0.5,
+              "@qpm": 20,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[{\"desc\":\".5\",\"hours\":0.5}],\"parts\":[],\"adjustments\":[]}",
+              "@cust": "Mustafa ((313) 645-4182)",
+              "@qlrate": 70,
+              "@qlabor": 35,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-09-27",
+                  "time": "20:35:44",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "7fb1b6c8-4571-4c3e-9b35-944f37abd062",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Timing"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 0,
+              "@qwo": "99051e2f-8005-439f-bd82-665c2e6093e5",
+              "@vehicle": "2009 Pontiac Vibe",
+              "@qlhrs": 0,
+              "@qpm": 25,
+              "@qparts": 0,
+              "@qitems": "{\"labor\":[],\"parts\":[],\"adjustments\":[]}",
+              "@cust": "Sunil",
+              "@qlrate": 80,
+              "@qlabor": 0,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-10-18",
+                  "time": "02:47:08",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "93e9922c-888b-41e8-83d2-08d35ad9ee02",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Brakes"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 620,
+              "@qwo": "af2e0ceb-6612-4263-a892-7afc6d30f626",
+              "@vehicle": "2018 RAM ProMaster 3500 3.6L Base",
+              "@qlhrs": 3,
+              "@qpm": 30,
+              "@qparts": 370.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Brakes\",\"hours\":3}],\"parts\":[{\"desc\":\"Pads Rotors\",\"pn\":\"\",\"cost\":285}],\"adjustments\":[{\"desc\":\"Adder\",\"cost\":39.5}]}",
+              "@cust": "Mustafa ((313) 645-4182)",
+              "@qlrate": 70,
+              "@qlabor": 210,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-07",
+                  "time": "23:17:51",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "e9f5af13-4b66-4959-97a3-d9a896de6a87",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Low Oil Re-Do"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 562.5,
+              "@qwo": "31fc249c-1b8c-4def-bdf3-b6bb265fe61d",
+              "@vehicle": "2010 LACROSSE CXS",
+              "@qlhrs": 5,
+              "@qpm": 25,
+              "@qparts": 162.5,
+              "@qitems": "{\"labor\":[{\"desc\":\"Labor\",\"hours\":5}],\"parts\":[{\"desc\":\"Parts\",\"pn\":\"\",\"cost\":100},{\"desc\":\"Oil Change\",\"pn\":\"\",\"cost\":30}],\"adjustments\":[]}",
+              "@cust": "Jason",
+              "@qlrate": 80,
+              "@qlabor": 400,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-27",
+                  "time": "23:31:05",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    ],
+    "views": {
+      "list": {
+        "id": "list",
+        "type": "list",
+        "rank": "A",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@cust": {
+            "id": "/attributes/@cust",
+            "fieldPath": "/attributes/@cust",
+            "rank": "z"
+          },
+          "/attributes/@vehicle": {
+            "id": "/attributes/@vehicle",
+            "fieldPath": "/attributes/@vehicle",
+            "rank": "zV"
+          },
+          "/attributes/@qstatus": {
+            "id": "/attributes/@qstatus",
+            "fieldPath": "/attributes/@qstatus",
+            "rank": "zk"
+          },
+          "/attributes/@total": {
+            "id": "/attributes/@total",
+            "fieldPath": "/attributes/@total",
+            "rank": "zs"
+          },
+          "/attributes/@qdate": {
+            "id": "/attributes/@qdate",
+            "fieldPath": "/attributes/@qdate",
+            "rank": "zw"
+          },
+          "/attributes/@desc": {
+            "id": "/attributes/@desc",
+            "fieldPath": "/attributes/@desc",
+            "rank": "zy"
+          },
+          "064ccdda-57ce-441d-b52e-71faed0a6b0c": {
+            "id": "064ccdda-57ce-441d-b52e-71faed0a6b0c",
+            "fieldPath": "/attributes/@qlabor",
+            "rank": "zz"
+          },
+          "6eab7137-f01e-4d3b-8e80-864df4279e6c": {
+            "id": "6eab7137-f01e-4d3b-8e80-864df4279e6c",
+            "fieldPath": "/attributes/@qparts",
+            "rank": "zzV"
+          },
+          "95659757-c233-41de-9c6b-ab9b0e85ca7d": {
+            "id": "95659757-c233-41de-9c6b-ab9b0e85ca7d",
+            "fieldPath": "/attributes/@qlrate",
+            "rank": "zzk"
+          },
+          "060e19a6-9de5-4193-a9d5-9b906235b96c": {
+            "id": "060e19a6-9de5-4193-a9d5-9b906235b96c",
+            "fieldPath": "/attributes/@qpm",
+            "rank": "zzs"
+          },
+          "a95586af-6027-420d-934e-260b24774ee0": {
+            "id": "a95586af-6027-420d-934e-260b24774ee0",
+            "fieldPath": "/attributes/@qwo",
+            "rank": "zzw"
+          },
+          "fbf9369d-9f5b-4991-9fae-70914de11099": {
+            "id": "fbf9369d-9f5b-4991-9fae-70914de11099",
+            "fieldPath": "/attributes/@qitems",
+            "rank": "zzy"
+          },
+          "c46480cf-6390-41c8-a31c-79903609883b": {
+            "id": "c46480cf-6390-41c8-a31c-79903609883b",
+            "fieldPath": "/attributes/@qlink",
+            "rank": "zzz"
+          },
+          "b2de1f4c-38c6-450d-83d5-60d489de2357": {
+            "id": "b2de1f4c-38c6-450d-83d5-60d489de2357",
+            "fieldPath": "/attributes/@qlhrs",
+            "rank": "zzzV"
+          }
+        }
+      },
+      "board": {
+        "id": "board",
+        "type": "board",
+        "rank": "B",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@cust": {
+            "id": "/attributes/@cust",
+            "fieldPath": "/attributes/@cust",
+            "rank": "z"
+          },
+          "/attributes/@vehicle": {
+            "id": "/attributes/@vehicle",
+            "fieldPath": "/attributes/@vehicle",
+            "rank": "zV"
+          },
+          "/attributes/@qstatus": {
+            "id": "/attributes/@qstatus",
+            "fieldPath": "/attributes/@qstatus",
+            "rank": "zk"
+          },
+          "/attributes/@total": {
+            "id": "/attributes/@total",
+            "fieldPath": "/attributes/@total",
+            "rank": "zs"
+          },
+          "/attributes/@qdate": {
+            "id": "/attributes/@qdate",
+            "fieldPath": "/attributes/@qdate",
+            "rank": "zw"
+          },
+          "/attributes/@desc": {
+            "id": "/attributes/@desc",
+            "fieldPath": "/attributes/@desc",
+            "rank": "zy"
+          },
+          "9b15c93b-0cd3-4324-8f0a-2c7cfcd3a0f5": {
+            "id": "9b15c93b-0cd3-4324-8f0a-2c7cfcd3a0f5",
+            "fieldPath": "/attributes/@qlabor",
+            "rank": "zz"
+          },
+          "2e2efbc2-dcae-4498-ba6c-ea84d6aea7d4": {
+            "id": "2e2efbc2-dcae-4498-ba6c-ea84d6aea7d4",
+            "fieldPath": "/attributes/@qparts",
+            "rank": "zzV"
+          },
+          "c4f17cbd-dc6d-495c-8f09-39a32ee1c981": {
+            "id": "c4f17cbd-dc6d-495c-8f09-39a32ee1c981",
+            "fieldPath": "/attributes/@qlrate",
+            "rank": "zzk"
+          },
+          "6d89178c-27a2-469e-9493-c58644aaf6fa": {
+            "id": "6d89178c-27a2-469e-9493-c58644aaf6fa",
+            "fieldPath": "/attributes/@qpm",
+            "rank": "zzs"
+          },
+          "4eed05ed-8e73-4ad5-8133-ef8390c7c655": {
+            "id": "4eed05ed-8e73-4ad5-8133-ef8390c7c655",
+            "fieldPath": "/attributes/@qwo",
+            "rank": "zzw"
+          },
+          "dc4b90ab-b224-4a38-9ffc-82643de5a3b2": {
+            "id": "dc4b90ab-b224-4a38-9ffc-82643de5a3b2",
+            "fieldPath": "/attributes/@qitems",
+            "rank": "zzy"
+          },
+          "bc0dd72b-ff49-441a-b9e3-cb0524bb834b": {
+            "id": "bc0dd72b-ff49-441a-b9e3-cb0524bb834b",
+            "fieldPath": "/attributes/@qlink",
+            "rank": "zzz"
+          },
+          "12b76a0f-fde2-4d48-a47a-d432977b20b6": {
+            "id": "12b76a0f-fde2-4d48-a47a-d432977b20b6",
+            "fieldPath": "/attributes/@qlhrs",
+            "rank": "zzzV"
+          }
+        }
+      },
+      "mindmap": {
+        "id": "mindmap",
+        "type": "mindmap",
+        "rank": "D",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@cust": {
+            "id": "/attributes/@cust",
+            "fieldPath": "/attributes/@cust",
+            "rank": "z"
+          },
+          "/attributes/@vehicle": {
+            "id": "/attributes/@vehicle",
+            "fieldPath": "/attributes/@vehicle",
+            "rank": "zV"
+          },
+          "/attributes/@qstatus": {
+            "id": "/attributes/@qstatus",
+            "fieldPath": "/attributes/@qstatus",
+            "rank": "zk"
+          },
+          "/attributes/@total": {
+            "id": "/attributes/@total",
+            "fieldPath": "/attributes/@total",
+            "rank": "zs"
+          },
+          "/attributes/@qdate": {
+            "id": "/attributes/@qdate",
+            "fieldPath": "/attributes/@qdate",
+            "rank": "zw"
+          },
+          "/attributes/@desc": {
+            "id": "/attributes/@desc",
+            "fieldPath": "/attributes/@desc",
+            "rank": "zy"
+          },
+          "55589af0-cb10-42bd-9b71-e9335d93f614": {
+            "id": "55589af0-cb10-42bd-9b71-e9335d93f614",
+            "fieldPath": "/attributes/@qlabor",
+            "rank": "zz"
+          },
+          "e69cfb4e-eac4-423b-bfeb-b3e9c5ee30fd": {
+            "id": "e69cfb4e-eac4-423b-bfeb-b3e9c5ee30fd",
+            "fieldPath": "/attributes/@qparts",
+            "rank": "zzV"
+          },
+          "c32b31a3-a23d-48bf-935f-eb15b97922d8": {
+            "id": "c32b31a3-a23d-48bf-935f-eb15b97922d8",
+            "fieldPath": "/attributes/@qlrate",
+            "rank": "zzk"
+          },
+          "d82233ad-6978-4d21-8785-0109a71facf0": {
+            "id": "d82233ad-6978-4d21-8785-0109a71facf0",
+            "fieldPath": "/attributes/@qpm",
+            "rank": "zzs"
+          },
+          "de461e37-1b59-42a4-a9b8-07260c12c8f6": {
+            "id": "de461e37-1b59-42a4-a9b8-07260c12c8f6",
+            "fieldPath": "/attributes/@qwo",
+            "rank": "zzw"
+          },
+          "739f3293-5912-4f8b-bfbd-a94a28196464": {
+            "id": "739f3293-5912-4f8b-bfbd-a94a28196464",
+            "fieldPath": "/attributes/@qitems",
+            "rank": "zzy"
+          },
+          "4f688922-55c2-4595-ac02-2b8f4def5a76": {
+            "id": "4f688922-55c2-4595-ac02-2b8f4def5a76",
+            "fieldPath": "/attributes/@qlink",
+            "rank": "zzz"
+          },
+          "31b1fc1d-ca81-4a48-b615-b65898d62cf0": {
+            "id": "31b1fc1d-ca81-4a48-b615-b65898d62cf0",
+            "fieldPath": "/attributes/@qlhrs",
+            "rank": "zzzV"
+          }
+        }
+      },
+      "orgchart": {
+        "id": "orgchart",
+        "type": "orgchart",
+        "rank": "E",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A"
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V"
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c"
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k"
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s"
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t"
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u"
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF"
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF"
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x"
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y"
+          },
+          "/attributes/@cust": {
+            "id": "/attributes/@cust",
+            "fieldPath": "/attributes/@cust",
+            "rank": "z"
+          },
+          "/attributes/@vehicle": {
+            "id": "/attributes/@vehicle",
+            "fieldPath": "/attributes/@vehicle",
+            "rank": "zV"
+          },
+          "/attributes/@qstatus": {
+            "id": "/attributes/@qstatus",
+            "fieldPath": "/attributes/@qstatus",
+            "rank": "zk"
+          },
+          "/attributes/@total": {
+            "id": "/attributes/@total",
+            "fieldPath": "/attributes/@total",
+            "rank": "zs"
+          },
+          "/attributes/@qdate": {
+            "id": "/attributes/@qdate",
+            "fieldPath": "/attributes/@qdate",
+            "rank": "zw"
+          },
+          "/attributes/@desc": {
+            "id": "/attributes/@desc",
+            "fieldPath": "/attributes/@desc",
+            "rank": "zy"
+          },
+          "16b4f61b-fda1-4363-9699-fffa1734b58a": {
+            "id": "16b4f61b-fda1-4363-9699-fffa1734b58a",
+            "fieldPath": "/attributes/@qlabor",
+            "rank": "zz"
+          },
+          "de61b0ce-6995-4ae3-b485-db3e2c05e4da": {
+            "id": "de61b0ce-6995-4ae3-b485-db3e2c05e4da",
+            "fieldPath": "/attributes/@qparts",
+            "rank": "zzV"
+          },
+          "1ed1a5f4-1849-459c-a57d-8792c00d3833": {
+            "id": "1ed1a5f4-1849-459c-a57d-8792c00d3833",
+            "fieldPath": "/attributes/@qlrate",
+            "rank": "zzk"
+          },
+          "25690892-937b-43c0-8645-b559a1d7118a": {
+            "id": "25690892-937b-43c0-8645-b559a1d7118a",
+            "fieldPath": "/attributes/@qpm",
+            "rank": "zzs"
+          },
+          "b8b9a0ac-b686-4ae2-a4db-74ed9706d5d5": {
+            "id": "b8b9a0ac-b686-4ae2-a4db-74ed9706d5d5",
+            "fieldPath": "/attributes/@qwo",
+            "rank": "zzw"
+          },
+          "6bf9d8c3-5a6c-4462-8371-bae0daf9a672": {
+            "id": "6bf9d8c3-5a6c-4462-8371-bae0daf9a672",
+            "fieldPath": "/attributes/@qitems",
+            "rank": "zzy"
+          },
+          "33185349-6bbf-4bc3-96c9-948d8d2c02ec": {
+            "id": "33185349-6bbf-4bc3-96c9-948d8d2c02ec",
+            "fieldPath": "/attributes/@qlink",
+            "rank": "zzz"
+          },
+          "d120ea1d-634c-4ee3-89d5-22a1ee313646": {
+            "id": "d120ea1d-634c-4ee3-89d5-22a1ee313646",
+            "fieldPath": "/attributes/@qlhrs",
+            "rank": "zzzV"
+          }
+        }
+      },
+      "gantt": {
+        "id": "gantt",
+        "type": "gantt",
+        "rank": "F",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7",
+            "width": 480
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A",
+            "hidden": true
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F",
+            "hidden": true
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N",
+            "hidden": true
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V",
+            "hidden": true
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c",
+            "hidden": true
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k",
+            "hidden": true
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s",
+            "hidden": true
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t",
+            "hidden": true
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u",
+            "hidden": true
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF",
+            "hidden": true
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF",
+            "hidden": true
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x",
+            "hidden": true
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y",
+            "hidden": true
+          },
+          "/attributes/@cust": {
+            "id": "/attributes/@cust",
+            "fieldPath": "/attributes/@cust",
+            "rank": "z",
+            "hidden": false
+          },
+          "/attributes/@vehicle": {
+            "id": "/attributes/@vehicle",
+            "fieldPath": "/attributes/@vehicle",
+            "rank": "zV",
+            "hidden": false
+          },
+          "/attributes/@qstatus": {
+            "id": "/attributes/@qstatus",
+            "fieldPath": "/attributes/@qstatus",
+            "rank": "zk",
+            "hidden": false
+          },
+          "/attributes/@total": {
+            "id": "/attributes/@total",
+            "fieldPath": "/attributes/@total",
+            "rank": "zs",
+            "hidden": false
+          },
+          "/attributes/@qdate": {
+            "id": "/attributes/@qdate",
+            "fieldPath": "/attributes/@qdate",
+            "rank": "zw",
+            "hidden": false
+          },
+          "/attributes/@desc": {
+            "id": "/attributes/@desc",
+            "fieldPath": "/attributes/@desc",
+            "rank": "zy",
+            "hidden": false
+          },
+          "3b666268-73ec-4f28-804d-8086ca28047f": {
+            "id": "3b666268-73ec-4f28-804d-8086ca28047f",
+            "fieldPath": "/attributes/@qlabor",
+            "rank": "zz"
+          },
+          "b0f264e2-751b-4ef2-8b54-1abef6298e3e": {
+            "id": "b0f264e2-751b-4ef2-8b54-1abef6298e3e",
+            "fieldPath": "/attributes/@qparts",
+            "rank": "zzV"
+          },
+          "0e78c419-3cef-4d54-96c5-5e05edef26be": {
+            "id": "0e78c419-3cef-4d54-96c5-5e05edef26be",
+            "fieldPath": "/attributes/@qlrate",
+            "rank": "zzk"
+          },
+          "2533db3f-7062-40b9-a120-5872f9c5a39e": {
+            "id": "2533db3f-7062-40b9-a120-5872f9c5a39e",
+            "fieldPath": "/attributes/@qpm",
+            "rank": "zzs"
+          },
+          "b954d201-0acf-4bce-8f8e-bf1ae5f69f4b": {
+            "id": "b954d201-0acf-4bce-8f8e-bf1ae5f69f4b",
+            "fieldPath": "/attributes/@qwo",
+            "rank": "zzw"
+          },
+          "6d55bbd9-ca53-4603-9505-7f859987a08e": {
+            "id": "6d55bbd9-ca53-4603-9505-7f859987a08e",
+            "fieldPath": "/attributes/@qitems",
+            "rank": "zzy"
+          },
+          "ef4e351d-e39e-4b31-a2bd-12fdea106651": {
+            "id": "ef4e351d-e39e-4b31-a2bd-12fdea106651",
+            "fieldPath": "/attributes/@qlink",
+            "rank": "zzz"
+          },
+          "a04e11d2-1d42-41c3-84fa-f452eb9975cc": {
+            "id": "a04e11d2-1d42-41c3-84fa-f452eb9975cc",
+            "fieldPath": "/attributes/@qlhrs",
+            "rank": "zzzV"
+          }
+        }
+      },
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "V",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7",
+            "width": 480
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A",
+            "hidden": true
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F",
+            "hidden": true
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N",
+            "hidden": true
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V",
+            "hidden": true
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c",
+            "hidden": true
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k",
+            "hidden": true
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s",
+            "hidden": true
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t",
+            "hidden": true
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u",
+            "hidden": true
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF",
+            "hidden": true
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF",
+            "hidden": true
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x",
+            "hidden": true
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y",
+            "hidden": true
+          },
+          "/attributes/@cust": {
+            "id": "/attributes/@cust",
+            "fieldPath": "/attributes/@cust",
+            "rank": "z",
+            "hidden": false
+          },
+          "/attributes/@vehicle": {
+            "id": "/attributes/@vehicle",
+            "fieldPath": "/attributes/@vehicle",
+            "rank": "zV",
+            "hidden": false
+          },
+          "/attributes/@qstatus": {
+            "id": "/attributes/@qstatus",
+            "fieldPath": "/attributes/@qstatus",
+            "rank": "zk",
+            "hidden": false
+          },
+          "/attributes/@total": {
+            "id": "/attributes/@total",
+            "fieldPath": "/attributes/@total",
+            "rank": "zs",
+            "hidden": false
+          },
+          "/attributes/@qdate": {
+            "id": "/attributes/@qdate",
+            "fieldPath": "/attributes/@qdate",
+            "rank": "zw",
+            "hidden": false
+          },
+          "/attributes/@desc": {
+            "id": "/attributes/@desc",
+            "fieldPath": "/attributes/@desc",
+            "rank": "zy",
+            "hidden": false
+          },
+          "7a4b8229-b775-4281-be17-93bcb0807404": {
+            "id": "7a4b8229-b775-4281-be17-93bcb0807404",
+            "fieldPath": "/attributes/@qlabor",
+            "rank": "zz"
+          },
+          "c8783129-1dad-4134-bdec-9f392c28bd84": {
+            "id": "c8783129-1dad-4134-bdec-9f392c28bd84",
+            "fieldPath": "/attributes/@qparts",
+            "rank": "zzV"
+          },
+          "8beefd7f-96c8-4808-a318-c67d5f13ec7f": {
+            "id": "8beefd7f-96c8-4808-a318-c67d5f13ec7f",
+            "fieldPath": "/attributes/@qlrate",
+            "rank": "zzk"
+          },
+          "cf25747f-c643-4c3e-b3b3-a3764cf85c95": {
+            "id": "cf25747f-c643-4c3e-b3b3-a3764cf85c95",
+            "fieldPath": "/attributes/@qpm",
+            "rank": "zzs"
+          },
+          "72f38c7d-9492-480e-8654-3db859ced4e2": {
+            "id": "72f38c7d-9492-480e-8654-3db859ced4e2",
+            "fieldPath": "/attributes/@qwo",
+            "rank": "zzw"
+          },
+          "f6070440-a453-48e1-b0ee-35c6c2b1cd9e": {
+            "id": "f6070440-a453-48e1-b0ee-35c6c2b1cd9e",
+            "fieldPath": "/attributes/@qitems",
+            "rank": "zzy"
+          },
+          "f88146fc-fa18-4471-a4a5-05161c8f68bd": {
+            "id": "f88146fc-fa18-4471-a4a5-05161c8f68bd",
+            "fieldPath": "/attributes/@qlink",
+            "rank": "zzz"
+          },
+          "584ba407-cb28-4308-8eb0-331f5c2a0b82": {
+            "id": "584ba407-cb28-4308-8eb0-331f5c2a0b82",
+            "fieldPath": "/attributes/@qlhrs",
+            "rank": "zzzV"
+          }
+        }
+      },
+      "actionsheet": {
+        "id": "actionsheet",
+        "type": "actionsheet",
+        "rank": "F",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "7",
+            "width": 480
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "A",
+            "hidden": true
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "F"
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "N"
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "V",
+            "hidden": true
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "c",
+            "hidden": true
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k",
+            "hidden": true
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "s",
+            "hidden": true
+          },
+          "/attributes/created/at": {
+            "id": "/attributes/created/at",
+            "fieldPath": "/attributes/created/at",
+            "rank": "t",
+            "hidden": true
+          },
+          "/attributes/created/by": {
+            "id": "/attributes/created/by",
+            "fieldPath": "/attributes/created/by",
+            "rank": "u",
+            "hidden": true
+          },
+          "/attributes/updated/at": {
+            "id": "/attributes/updated/at",
+            "fieldPath": "/attributes/updated/at",
+            "rank": "vF",
+            "hidden": true
+          },
+          "/attributes/updated/by": {
+            "id": "/attributes/updated/by",
+            "fieldPath": "/attributes/updated/by",
+            "rank": "wF",
+            "hidden": true
+          },
+          "/attributes/completed/at": {
+            "id": "/attributes/completed/at",
+            "fieldPath": "/attributes/completed/at",
+            "rank": "x",
+            "hidden": true
+          },
+          "/attributes/completed/by": {
+            "id": "/attributes/completed/by",
+            "fieldPath": "/attributes/completed/by",
+            "rank": "y",
+            "hidden": true
+          },
+          "182314d0-f768-4df9-be40-3cd3963ad1f5": {
+            "id": "182314d0-f768-4df9-be40-3cd3963ad1f5",
+            "fieldPath": "/attributes/@qlabor",
+            "rank": "z"
+          },
+          "98214fa9-05ac-4bce-8a33-e2066c8df49e": {
+            "id": "98214fa9-05ac-4bce-8a33-e2066c8df49e",
+            "fieldPath": "/attributes/@qparts",
+            "rank": "zV"
+          },
+          "3d0567ec-e8b2-4ab1-a09a-9420b2c4a911": {
+            "id": "3d0567ec-e8b2-4ab1-a09a-9420b2c4a911",
+            "fieldPath": "/attributes/@qlrate",
+            "rank": "zk"
+          },
+          "3e0c3bba-b5c9-49d7-92b8-cfac0b03f3ab": {
+            "id": "3e0c3bba-b5c9-49d7-92b8-cfac0b03f3ab",
+            "fieldPath": "/attributes/@qpm",
+            "rank": "zs"
+          },
+          "1bdc0233-8090-4cdd-a68d-a11006263f02": {
+            "id": "1bdc0233-8090-4cdd-a68d-a11006263f02",
+            "fieldPath": "/attributes/@qwo",
+            "rank": "zw"
+          },
+          "4911e4d5-a4bf-489d-95ee-a8acb4b8401c": {
+            "id": "4911e4d5-a4bf-489d-95ee-a8acb4b8401c",
+            "fieldPath": "/attributes/@qitems",
+            "rank": "zy"
+          },
+          "13590dff-2c6a-417f-9c39-df0f13190937": {
+            "id": "13590dff-2c6a-417f-9c39-df0f13190937",
+            "fieldPath": "/attributes/@qlink",
+            "rank": "zz"
+          },
+          "f5dd5349-f82f-4861-a257-ba62147ecd40": {
+            "id": "f5dd5349-f82f-4861-a257-ba62147ecd40",
+            "fieldPath": "/attributes/@qlhrs",
+            "rank": "zzV"
+          }
+        }
+      }
+    },
+    "fields": {
+      "@qstatus": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "draft": {
+            "id": "draft",
+            "name": "Draft",
+            "color": "#6b7280",
+            "rank": "0"
+          },
+          "sent": {
+            "id": "sent",
+            "name": "Sent",
+            "color": "#3b82f6",
+            "rank": "1"
+          },
+          "accepted": {
+            "id": "accepted",
+            "name": "Accepted",
+            "color": "#22c55e",
+            "rank": "2"
+          },
+          "declined": {
+            "id": "declined",
+            "name": "Declined",
+            "color": "#ef4444",
+            "rank": "3"
+          }
+        }
+      },
+      "@total": {
+        "type": "number",
+        "displayName": "Total",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "currency",
+          "config": {
+            "type": "standard",
+            "code": "USD"
+          }
+        }
+      },
+      "@qwo": {
+        "type": "string",
+        "displayName": "Work Order"
+      },
+      "@qlink": {
+        "type": "string",
+        "displayName": "Quote Link"
+      },
+      "@vehicle": {
+        "type": "string",
+        "displayName": "Vehicle"
+      },
+      "@qlhrs": {
+        "type": "number",
+        "displayName": "Labor Hours",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@qpm": {
+        "type": "number",
+        "displayName": "Part Markup",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "unit",
+          "config": {
+            "type": "standard",
+            "unit": "percent"
+          }
+        }
+      },
+      "@qparts": {
+        "type": "number",
+        "displayName": "Parts",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "currency",
+          "config": {
+            "type": "standard",
+            "code": "USD"
+          }
+        }
+      },
+      "@qitems": {
+        "type": "string",
+        "displayName": "Line Items"
+      },
+      "@desc": {
+        "type": "string",
+        "displayName": "Description"
+      },
+      "@cust": {
+        "type": "string",
+        "displayName": "Customer"
+      },
+      "@qlrate": {
+        "type": "number",
+        "displayName": "Labor Rate",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "currency",
+          "config": {
+            "type": "standard",
+            "code": "USD"
+          }
+        }
+      },
+      "@qlabor": {
+        "type": "number",
+        "displayName": "Labor",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "currency",
+          "config": {
+            "type": "standard",
+            "code": "USD"
+          }
+        }
+      },
+      "@qdate": {
+        "type": "DateTime",
+        "title": "Date"
+      }
+    }
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "⚗️"
+    }
+  }
+}

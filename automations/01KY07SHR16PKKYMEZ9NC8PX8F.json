@@ -1,0 +1,67 @@
+{
+  "version": "2",
+  "flowTitle": "Sync Vendor to Google",
+  "trigger": {
+    "type": "FORM",
+    "displayName": "Form Trigger",
+    "settings": {
+      "description": "",
+      "inputs": [
+        {
+          "id": "name",
+          "title": "Name",
+          "description": "",
+          "type": "short_text"
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "description": "",
+          "type": "short_text"
+        },
+        {
+          "id": "phone",
+          "title": "Phone",
+          "description": "",
+          "type": "short_text"
+        },
+        {
+          "id": "address",
+          "title": "Address",
+          "description": "",
+          "type": "short_text"
+        }
+      ],
+      "isEndPageEnabled": false
+    }
+  },
+  "actions": [
+    {
+      "name": "15f720ac-ab90-4bf7-8642-3ceac78b7858",
+      "valid": false,
+      "displayName": "Send HTTP Request",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-piece-http",
+        "pieceVersion": "1.0.0",
+        "actionName": "http.sendRequest",
+        "input": {
+          "url": "https://script.google.com/macros/s/AKfycbyE6cSDmJJRemoH9BpFvKGSl9I-muoTLKe_jrQP0pRsBGVvkjbp1JIXU21upU4cDa1PrA/exec",
+          "body": "",
+          "method": "POST",
+          "headers": [
+            {
+              "Content-Type": "application/json"
+            }
+          ],
+          "bodyType": "raw",
+          "responseType": "json",
+          "followRedirects": "true"
+        },
+        "scrubbedSecretInputKeys": [
+          "body"
+        ]
+      }
+    }
+  ]
+}

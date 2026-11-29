@@ -1,0 +1,49 @@
+{
+  "version": "2",
+  "flowTitle": "Sync Planned Date to Google Calendar",
+  "trigger": {
+    "valid": false,
+    "displayName": "Planned Start Date Set",
+    "type": "PIECE_TRIGGER",
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-taskade",
+      "pieceVersion": "1.0.0",
+      "triggerName": "task.custom_attribute_updated",
+      "input": {
+        "fieldId": "@start",
+        "projectId": {
+          "type": "flow-template-variable-input-type",
+          "id": "1ZCUiJzLRkch2TbW"
+        }
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "d5b6c7d8-e9f0-1234-5678-90abcdef1234",
+      "valid": false,
+      "displayName": "Create Calendar Event",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-piece-google-calendar",
+        "pieceVersion": "1.0.0",
+        "actionName": "googlecalendar.createEvent",
+        "input": {
+          "title": "{{ trigger[\"nodeText\"] }}",
+          "description": "",
+          "endDateTime": "{{ trigger[\"1ZCUiJzLRkch2TbW/fields/@due\"] }}",
+          "sendUpdates": "none",
+          "startDateTime": "{{ trigger[\"1ZCUiJzLRkch2TbW/fields/@start\"] }}"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "1ZCUiJzLRkch2TbW": {
+      "id": "1ZCUiJzLRkch2TbW",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}
