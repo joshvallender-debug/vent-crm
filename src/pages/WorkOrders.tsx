@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   Plus, Search, DollarSign, ChevronDown, ChevronUp, Pencil,
   ArrowUpDown, ArrowUp, ArrowDown, X, ListChecks, Loader2, Copy, FileText,
-  ExternalLink, Paperclip, Sparkles, FileUp, PackageSearch, Star,
+  ExternalLink, Paperclip, Sparkles, FileUp, PackageSearch, Star, RotateCcw,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { getNodes, getFieldValue, getFieldNumber, createNode, updateNode } from '@/lib/genesis-data';
@@ -1344,7 +1344,16 @@ export default function WorkOrders() {
     }
     prevStatusMapRef.current = STATUS_MAP;
   }, [STATUS_MAP]);
+  const defaultStatusFilter = Object.keys(STATUS_MAP).filter(
+    (k) => k !== 'completed' && k !== 'cancelled' && k !== 'awaiting_payment',
+  );
   const activeFilters = statusFilter.length + (customerFilter !== 'all' ? 1 : 0);
+  const isDefaultFilters =
+    search.trim() === '' &&
+    customerFilter === 'all' &&
+    !showStarredOnly &&
+    statusFilter.length === defaultStatusFilter.length &&
+    defaultStatusFilter.every((k) => statusFilter.includes(k));
 
   const toggleStatusFilter = (status: string) => {
     setStatusFilter((prev) => {
@@ -1355,6 +1364,12 @@ export default function WorkOrders() {
     });
   };
   const clearFilters = () => { setStatusFilter([]); setCustomerFilter('all'); };
+  const resetFilters = () => {
+    setSearch('');
+    setCustomerFilter('all');
+    setShowStarredOnly(false);
+    setStatusFilter(defaultStatusFilter);
+  };
 
   useEffect(() => { fetchSettings(); }, [fetchSettings]);
 
@@ -1932,6 +1947,16 @@ export default function WorkOrders() {
             className="pl-9"
           />
         </div>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={resetFilters}
+          disabled={isDefaultFilters}
+          className="shrink-0"
+        >
+          <RotateCcw className="mr-2 h-4 w-4" />
+          Filter Reset
+        </Button>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
         <select value={customerFilter} onChange={(event) => setCustomerFilter(event.target.value)} aria-label="Filter by customer" className="h-11 w-full rounded-full border-0 bg-muted px-3 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-ring sm:w-56">
