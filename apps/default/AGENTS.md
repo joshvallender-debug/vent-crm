@@ -33,9 +33,11 @@ stop and say so.
 6. Read and write data only through `@/lib/genesis-data` (`getNodes`,
    `createNode`, `updateNode`, `deleteNode`, `uploadFile`, and `useLiveNodes`
    from `@/hooks/use-live-nodes`) and `@/lib/genesis-flows` (`submitForm`,
-   `runFlow`, `getFlowRuns`). Rows arrive flat, so never filter on
-   `parentId`. Read fields with `getFieldValue`, `getFieldNumber`,
-   `getFieldLabel` and `getTitle`. Filter or count a Select with
+   `runFlow`, `getFlowRuns`, `getFlowApprovals`). `getFlowApprovals` is read
+   only, and today it gives every caller an empty list or an error: only a
+   listed approver with a linked Taskade account gets entries. Rows arrive
+   flat, so never filter on `parentId`. Read fields with `getFieldValue`,
+   `getFieldNumber`, `getFieldLabel` and `getTitle`. Filter or count a Select with
    `isFieldOption(row, '@key', 'Open')`. Never compare a Select from
    `getFieldValue` with a literal. An intake form saves with `createNode`
    only: one submit, one writer. Call `runFlow` and `submitForm` on a click,
@@ -95,6 +97,7 @@ Worked page with all of the above: `docs/examples/polished-list-page.md`.
 | Router, pages, navigation                           | `docs/03_routing_pages.md`            |
 | Agent chat, the two ids, past chats                 | `docs/04_agent_chat.md`               |
 | Preview vs published, `public/` files               | `docs/05_deployment_publish.md`       |
+| A button that starts a flow that decides and acts   | `docs/06_decide_and_act.md`           |
 | Sign-in, roles, installed packages                  | `docs/HOW_TO_USE.md`                  |
 | A finished page to copy from                        | `docs/examples/polished-list-page.md` |
 | Block props and adapters                            | `src/components/blocks/README.md`     |
