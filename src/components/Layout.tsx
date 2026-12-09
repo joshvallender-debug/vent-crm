@@ -44,11 +44,11 @@ export default function Layout({ children }: { children: ReactNode }) {
   const isDark = theme === 'dark';
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="flex h-screen overflow-hidden bg-background print:block print:h-auto print:overflow-visible print:bg-white">
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-black/50 md:hidden print:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -56,7 +56,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-60 flex-col border-r border-border bg-card transition-transform md:relative md:flex md:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 w-60 flex-col border-r border-border bg-card transition-transform md:relative md:flex md:translate-x-0 print:hidden',
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -99,8 +99,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Main */}
-      <main className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-14 items-center gap-3 border-b border-border px-4 md:hidden">
+      <main className="flex flex-1 flex-col overflow-hidden print:block print:overflow-visible">
+        <header className="flex h-14 items-center gap-3 border-b border-border px-4 md:hidden print:hidden">
           <button
             onClick={() => setMobileOpen(true)}
             className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted"
@@ -111,11 +111,13 @@ export default function Layout({ children }: { children: ReactNode }) {
           <span className="font-semibold">vEnt Auto</span>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-4 md:p-6">{children}</div>
+        <div className="flex-1 overflow-y-auto p-4 md:p-6 print:overflow-visible print:p-0">{children}</div>
       </main>
 
-      <FloatingAgentChat agentId={AGENT_ID} publicAgentId={PUBLIC_AGENT_ID} />
-      <Toaster />
+      <div className="print:hidden">
+        <FloatingAgentChat agentId={AGENT_ID} publicAgentId={PUBLIC_AGENT_ID} />
+        <Toaster />
+      </div>
     </div>
   );
 }

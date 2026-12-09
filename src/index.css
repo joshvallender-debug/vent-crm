@@ -136,3 +136,44 @@
   }
 }
 
+/* Clean multi-page PDF / print output (forces light paper colors even in Dark Mode) */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .dark {
+    color-scheme: light !important;
+    --background: 0 0% 100%;
+    --foreground: 30 8% 12%;
+    --muted: 40 12% 95%;
+    --muted-foreground: 30 6% 40%;
+    --border: 35 12% 86%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 8% 12%;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  .invoice-print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

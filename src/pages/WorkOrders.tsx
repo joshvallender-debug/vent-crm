@@ -1890,6 +1890,10 @@ export default function WorkOrders() {
                                   </DropdownMenuItem>
                                 ))}
                                 <Separator />
+                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); navigate(`/invoices?orders=${encodeURIComponent(o.id)}`); }}>
+                                  <FileText className="mr-2 h-3.5 w-3.5" />
+                                  Create invoice
+                                </DropdownMenuItem>
                                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setFilesDialogOrderId(o.id); }}>
                                   <Paperclip className="mr-2 h-3.5 w-3.5" />
                                   Manage files
