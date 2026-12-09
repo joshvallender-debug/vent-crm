@@ -8,8 +8,6 @@ const LEGACY_FLOW_ID_TO_SLUG: Record<string, string> = {
   '01KXZTM9VM0VHYZS0DJD0AQRVW': 'delete-customer-google',
   '01KXZTM9BZSMMME78MJFFBTJM0': 'delete-vendor-google',
   '01KYJRJXGD5201AD567YRA934J': 'create-wo-google-task',
-  '01KZ73BFXQE6A5KGEH8FTSWR6E': 'process-service-procedure',
-  '01M6YV44YWGCZ42P8BGTC611Q4': 'email-wo-analysis',
   '01M6MFNETPY65K935BAG2NRBTK': 'read-client-message',
 };
 

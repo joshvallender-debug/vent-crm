@@ -4,7 +4,6 @@ import { toast } from 'sonner';
 import { useSettingsStore, type StatusDef } from '@/stores/settings';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import {
   Select,
@@ -42,8 +41,6 @@ export default function Settings() {
   const [laborRate, setLaborRate] = useState(125);
   const [statuses, setStatuses] = useState<StatusDef[]>([]);
   const [proDemandUrl, setProDemandUrl] = useState('');
-  const [partsListPrompt, setPartsListPrompt] = useState('');
-  const [serviceInstructionsPrompt, setServiceInstructionsPrompt] = useState('');
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -56,8 +53,6 @@ export default function Settings() {
       setLaborRate(settings.defaultLaborRate);
       setStatuses(settings.statuses.map((s) => ({ ...s })));
       setProDemandUrl(settings.proDemandUrl ?? '');
-      setPartsListPrompt(settings.partsListPrompt ?? '');
-      setServiceInstructionsPrompt(settings.serviceInstructionsPrompt ?? '');
     }
   }, [settings]);
 
@@ -102,8 +97,6 @@ export default function Settings() {
         defaultLaborRate: laborRate,
         statuses,
         proDemandUrl: proDemandUrl.trim(),
-        partsListPrompt,
-        serviceInstructionsPrompt,
       });
       toast.success('Settings saved');
     } catch {
@@ -304,41 +297,6 @@ export default function Settings() {
           placeholder="https://www.prodemand.com/..."
           className="max-w-lg"
         />
-      </section>
-
-      <Separator />
-
-      <section className="space-y-5">
-        <div>
-          <h2 className="font-medium">Work Order Analysis Prompts</h2>
-          <p className="text-sm text-muted-foreground">
-            Add your own instructions for either analysis. Each one is combined with the matching work order's details and emailed when you choose it.
-          </p>
-        </div>
-        <div className="space-y-2">
-          <label className="text-sm font-medium" htmlFor="parts-list-prompt">Parts List Prompt</label>
-          <Textarea
-            id="parts-list-prompt"
-            aria-label="Parts List Prompt"
-            value={partsListPrompt}
-            onChange={(event) => setPartsListPrompt(event.target.value)}
-            rows={5}
-            placeholder="Add instructions for generating a parts list..."
-            className="min-h-32 resize-y"
-          />
-        </div>
-        <div className="space-y-2">
-          <label className="text-sm font-medium" htmlFor="service-instructions-prompt">Service Instructions Prompt</label>
-          <Textarea
-            id="service-instructions-prompt"
-            aria-label="Service Instructions Prompt"
-            value={serviceInstructionsPrompt}
-            onChange={(event) => setServiceInstructionsPrompt(event.target.value)}
-            rows={5}
-            placeholder="Add instructions for generating service instructions..."
-            className="min-h-32 resize-y"
-          />
-        </div>
       </section>
 
       <Separator />

@@ -161,6 +161,61 @@ export async function uploadMediaHandler(c: Context<AppBindings>) {
   }
 }
 
+export async function listMediaHandler(c: Context<AppBindings>) {
+  const result = await c.env.DB.prepare(
+    'SELECT id, r2_key, filename, content_type, size_bytes, legacy_s3_key, created_at FROM media_objects ORDER BY created_at DESC',
+  ).all<MediaObjectRow>();
+  const rows = result.results ?? [];
+  const items = rows.map((row) => ({
+    id: row.id,
+    url: `/api/media/${row.id}`,
+    filename: row.filename,
+    contentType: row.content_type,
+    size: row.size_bytes,
+    createdAt: row.created_at,
+  }));
+  return c.json({ ok: true, count: items.length, items });
+}
+
+export async function updateMediaHandler(c: Context<AppBindings>) {
+  const id = c.req.param('id') ?? '';
+  const meta = await c.env.DB.prepare(
+    'SELECT id, r2_key, filename, content_type, size_bytes, legacy_s3_key, created_at FROM media_objects WHERE id = ?',
+  )
+    .bind(id)
+    .first<MediaObjectRow>();
+
+  if (!meta) {
+    return c.json({ ok: false, error: 'Media object not found' }, 404);
+  }
+
+  let body: { filename?: unknown };
+  try {
+    body = (await c.req.json()) as { filename?: unknown };
+  } catch {
+    return c.json({ ok: false, error: 'Invalid JSON request body' }, 400);
+  }
+
+  const nextFilename = typeof body.filename === 'string' ? body.filename.trim() : '';
+  if (!nextFilename) {
+    return c.json({ ok: false, error: 'Filename is required' }, 400);
+  }
+
+  await c.env.DB.prepare('UPDATE media_objects SET filename = ? WHERE id = ?')
+    .bind(nextFilename, id)
+    .run();
+
+  return c.json({
+    ok: true,
+    id: meta.id,
+    url: `/api/media/${meta.id}`,
+    filename: nextFilename,
+    contentType: meta.content_type,
+    size: meta.size_bytes,
+    createdAt: meta.created_at,
+  });
+}
+
 export async function getMediaHandler(c: Context<AppBindings>) {
   const id = c.req.param('id');
   const meta = await c.env.DB.prepare(
@@ -179,10 +234,12 @@ export async function getMediaHandler(c: Context<AppBindings>) {
   }
 
   const safeDispositionName = meta.filename.replace(/["\\\r\n]/g, '_');
+  const forceDownload = c.req.query('download') === '1' || c.req.query('download') === 'true';
+  const disposition = forceDownload ? 'attachment' : 'inline';
   const headers = new Headers();
   headers.set('Content-Type', meta.content_type || r2Object.httpMetadata?.contentType || 'application/octet-stream');
   headers.set('Content-Length', String(r2Object.size ?? meta.size_bytes));
-  headers.set('Content-Disposition', `inline; filename="${safeDispositionName}"`);
+  headers.set('Content-Disposition', `${disposition}; filename="${safeDispositionName}"`);
   headers.set('Cache-Control', 'private, max-age=3600');
   if (r2Object.httpEtag) {
     headers.set('ETag', r2Object.httpEtag);

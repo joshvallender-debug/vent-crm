@@ -13,8 +13,6 @@ export interface AppSettings {
   defaultLaborRate: number;
   statuses: StatusDef[];
   proDemandUrl: string;
-  partsListPrompt: string;
-  serviceInstructionsPrompt: string;
 }
 
 interface SettingsState {
@@ -76,11 +74,9 @@ export const useSettingsStore = create<SettingsState>()(
         const defaultLaborRate = getFieldNumber(node, 'Default Labor Rate') ?? 125;
         const statuses = parseStatuses(getFieldValue(node, 'Statuses'));
         const proDemandUrl = getFieldValue(node, 'ProDemand URL') ?? '';
-        const partsListPrompt = getFieldValue(node, 'Parts List Prompt') ?? '';
-        const serviceInstructionsPrompt = getFieldValue(node, 'Service Instructions Prompt') ?? '';
 
         set({
-          settings: { taskTypes, defaultLaborRate, statuses, proDemandUrl, partsListPrompt, serviceInstructionsPrompt },
+          settings: { taskTypes, defaultLaborRate, statuses, proDemandUrl },
           settingsNodeId: node.id,
           loading: false,
         });
@@ -107,12 +103,6 @@ export const useSettingsStore = create<SettingsState>()(
       }
       if (updates.proDemandUrl !== undefined) {
         next['ProDemand URL'] = merged.proDemandUrl;
-      }
-      if (updates.partsListPrompt !== undefined) {
-        next['Parts List Prompt'] = merged.partsListPrompt;
-      }
-      if (updates.serviceInstructionsPrompt !== undefined) {
-        next['Service Instructions Prompt'] = merged.serviceInstructionsPrompt;
       }
 
       await updateNode(PROJECTS.settings, settingsNodeId, next);

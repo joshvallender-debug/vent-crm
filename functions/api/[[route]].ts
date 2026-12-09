@@ -4,7 +4,13 @@ import { aiChatHandler, getAgentProfileHandler } from '../lib/ai-chat';
 import { authMiddleware } from '../lib/auth';
 import type { AppBindings } from '../lib/env';
 import { runFlowHandler } from '../lib/flows';
-import { deleteMediaHandler, getMediaHandler, uploadMediaHandler } from '../lib/media';
+import {
+  deleteMediaHandler,
+  getMediaHandler,
+  listMediaHandler,
+  updateMediaHandler,
+  uploadMediaHandler,
+} from '../lib/media';
 import {
   createRecordHandler,
   deleteRecordHandler,
@@ -39,8 +45,10 @@ app.patch('/records/:projectOrTable/:id', updateRecordHandler);
 app.delete('/records/:projectOrTable/:id', deleteRecordHandler);
 
 // R2 Media API
+app.get('/media', listMediaHandler);
 app.post('/media', uploadMediaHandler);
 app.get('/media/:id', getMediaHandler);
+app.patch('/media/:id', updateMediaHandler);
 app.delete('/media/:id', deleteMediaHandler);
 
 // n8n Flow Proxy & Native Vision Handler

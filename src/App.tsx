@@ -13,6 +13,7 @@ const Settings = lazy(() => import('./pages/Settings'));
 const CustomerBalanceReport = lazy(() => import('./pages/CustomerBalanceReport'));
 const CustomerInvoice = lazy(() => import('./pages/CustomerInvoice'));
 const NewJob = lazy(() => import('./pages/NewJob'));
+const Files = lazy(() => import('./pages/Files'));
 
 function Section({ name, children }: { name: string; children: React.ReactNode }) {
   return <GenesisSection name={name}>{children}</GenesisSection>;
@@ -37,6 +38,7 @@ const App: React.FC = () => {
           <Route path="/balances" element={<Section name="Customer balance report"><CustomerBalanceReport /></Section>} />
           <Route path="/invoices" element={<Section name="Invoice preview"><CustomerInvoice /></Section>} />
           <Route path="/new-job" element={<Section name="New job"><NewJob /></Section>} />
+          <Route path="/files" element={<Section name="Files"><Files /></Section>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

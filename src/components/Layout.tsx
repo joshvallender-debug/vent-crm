@@ -15,6 +15,7 @@ import {
   ReceiptText,
   FileText,
   FilePlus2,
+  FolderOpen,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useState } from 'react';
@@ -28,6 +29,7 @@ const navItems = [
   { to: '/customers', icon: Users, label: 'Customers' },
   { to: '/vehicles', icon: Car, label: 'Vehicles' },
   { to: '/work-orders', icon: Wrench, label: 'Work Orders' },
+  { to: '/files', icon: FolderOpen, label: 'Files' },
   { to: '/parts', icon: Package, label: 'Inventory' },
   { to: '/vendors', icon: Store, label: 'Vendors' },
   { to: '/settings', icon: Settings2, label: 'Settings' },

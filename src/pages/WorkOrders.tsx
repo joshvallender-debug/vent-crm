@@ -3,13 +3,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   Plus, Search, DollarSign, ChevronDown, ChevronUp, Pencil,
   ArrowUpDown, ArrowUp, ArrowDown, X, ListChecks, Loader2, Copy, FileText,
-  ExternalLink, Paperclip, Sparkles, FileUp, PackageSearch, Star, RotateCcw,
+  ExternalLink, Paperclip, PackageSearch, Star, RotateCcw,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { getNodes, getFieldValue, getFieldNumber, createNode, updateNode } from '@/lib/genesis-data';
-import { gatewayRequest } from '@/lib/api-client';
-import { runFlow, submitForm } from '@/lib/genesis-flows';
+import { runFlow } from '@/lib/genesis-flows';
 import { PROJECTS, FLOWS } from '@/config';
+import { safeParseWorkOrderAttachments } from '@/lib/work-order-files';
+import { WorkOrderFileManager } from '@/components/files/WorkOrderFileManager';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -64,49 +65,6 @@ interface PartLine {
   desc: string;
   pn: string;
   cost: number | null;
-}
-
-function formatPastedResponse(raw: string): string {
-  return raw
-    .replace(/```[\w-]*\s*/g, '')
-    .replace(/```/g, '')
-    .replace(/\r\n?/g, '\n')
-    .split('\n')
-    .map((line) => line.trim())
-    .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-}
-
-function parsePastedParts(raw: string): PartLine[] {
-  const formatted = formatPastedResponse(raw);
-  if (!formatted) return [];
-  if (formatted.startsWith('[')) {
-    const value: unknown = JSON.parse(formatted);
-    if (!Array.isArray(value)) throw new Error('Paste a parts list, not a JSON object.');
-    return value.map((item) => {
-      if (typeof item !== 'object' || item === null) throw new Error('Each imported part needs a description.');
-      const record = item as Record<string, unknown>;
-      if (typeof record.desc !== 'string' || !record.desc.trim()) throw new Error('Each imported part needs a description.');
-      const cost = record.cost == null || record.cost === '' ? null : Number(record.cost);
-      if (cost !== null && !Number.isFinite(cost)) throw new Error(`Invalid cost for ${record.desc}.`);
-      return { desc: record.desc.trim(), pn: typeof record.pn === 'string' ? record.pn.trim() : '', cost };
-    });
-  }
-  return formatted.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
-    const clean = line.replace(/^(?:[-*•]\s*|\d+[.)]\s*)/, '');
-    const columns = clean.split(/\s*[|\t]\s*/).map((column) => column.trim());
-    if (columns.length >= 3) {
-      const costText = columns[2].replace(/[$,]/g, '');
-      const cost = costText ? Number(costText) : null;
-      if (cost !== null && !Number.isFinite(cost)) throw new Error(`Invalid cost in: ${line}`);
-      return { desc: columns[0], pn: columns[1], cost };
-    }
-    if (columns.length === 2 && /^\$?\d[\d,]*(?:\.\d{1,2})?$/.test(columns[1])) {
-      return { desc: columns[0], pn: '', cost: Number(columns[1].replace(/[$,]/g, '')) };
-    }
-    return { desc: clean, pn: '', cost: null };
-  }).filter((part) => part.desc);
 }
 
 interface PartRowForm {
@@ -301,13 +259,6 @@ function parseAdjustments(raw: string): AdjustmentLine[] {
   }
 }
 
-interface WorkOrderAttachment {
-  name: string;
-  url: string;
-  mimeType: string;
-  size: number;
-}
-
 interface WorkOrder {
   id: string;
   title: string;
@@ -326,8 +277,6 @@ interface WorkOrder {
   targetDate: string;
   procedure: string;
   attachments: string;
-  procedureExtract: string;
-  aiPartsReview: string;
   starred: boolean;
 }
 
@@ -353,83 +302,6 @@ function normalizeCustomerName(value: string): string {
     .replace(/\s+\(\s*\+?[\d\s().-]{7,}\s*\)\s*$/, '')
     .replace(/\s+/g, ' ')
     .trim();
-}
-
-function buildWorkOrderPrompt(basePrompt: string, order: WorkOrder, vehicleInfo?: VehicleInfo): string {
-  const vehicleDetails = [
-    ['Vehicle', order.vehicle],
-    ['Year', vehicleInfo?.year],
-    ['Make', vehicleInfo?.make],
-    ['Model', vehicleInfo?.model],
-    ['Color', vehicleInfo?.color],
-    ['License plate', vehicleInfo?.licensePlate],
-    ['VIN', order.vin || vehicleInfo?.vin],
-  ].filter(([, value]) => value?.trim()).map(([label, value]) => `${label}: ${value}`);
-  const laborLines = parseLabor(order.labor).map((line) => `${line.desc}${line.hours ? ` (${line.hours} hrs)` : ''}`);
-  const parts = parseParts(order.parts).map((part) => {
-    const details = [part.desc, part.pn && `Part number: ${part.pn}`, part.cost != null && Number.isFinite(part.cost) && `Cost: $${part.cost.toFixed(2)}`].filter(Boolean);
-    return `- ${details.join(' | ')}`;
-  });
-  const jobDetails = [
-    ['Work order', order.title],
-    ['Customer', order.customer],
-    ['Description', order.description],
-    ['Labor', laborLines.length ? laborLines.join('; ') : ''],
-    ['Service procedures', order.procedure],
-  ].filter(([, value]) => value?.trim()).map(([label, value]) => `${label}: ${value}`);
-  return [
-    'Prompt:',
-    basePrompt.trim() || '(blank)',
-    '',
-    'Vehicle information:',
-    ...(vehicleDetails.length ? vehicleDetails : ['Not provided']),
-    '',
-    'Job information:',
-    ...(jobDetails.length ? jobDetails : ['Not provided']),
-    '',
-    'Parts information:',
-    ...(parts.length ? parts : ['No parts listed']),
-  ].filter((line, index, lines) => line !== '' || (index > 0 && lines[index - 1] !== '')).join('\n');
-}
-
-const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
-const SUPPORTED_ATTACHMENT_EXTENSIONS = new Set([
-  'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'heic', 'pdf', 'docx', 'xlsx', 'pptx',
-]);
-
-function parseWorkOrderAttachments(raw: string): WorkOrderAttachment[] {
-  if (!raw.trim()) return [];
-  const parsed: unknown = JSON.parse(raw);
-  if (!Array.isArray(parsed) || parsed.some((item) => {
-    if (typeof item !== 'object' || item === null) return true;
-    const attachment = item as Partial<WorkOrderAttachment>;
-    return typeof attachment.name !== 'string' || typeof attachment.url !== 'string';
-  })) {
-    throw new Error('The saved attachment list is unreadable. No files were added.');
-  }
-  return parsed as WorkOrderAttachment[];
-}
-
-function validateAttachment(file: File): string | null {
-  const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
-  if (!SUPPORTED_ATTACHMENT_EXTENSIONS.has(extension)) {
-    return 'Use an image, PDF, DOCX, XLSX, or PPTX file.';
-  }
-  if (file.size > MAX_ATTACHMENT_BYTES) return 'Files must be 10 MB or smaller.';
-  return null;
-}
-
-async function uploadWorkOrderAttachment(file: File): Promise<WorkOrderAttachment> {
-  const body = new FormData();
-  body.append('file', file);
-  const response = await gatewayRequest<{
-    ok: boolean;
-    payload?: { url?: string };
-  }>('/media', { method: 'POST', body });
-  if (!response.ok || !response.payload?.url) {
-    throw new Error('The file upload did not return a saved link.');
-  }
-  return { name: file.name, url: response.payload.url, mimeType: file.type, size: file.size };
 }
 
 function ComboBox({ options, secondaryMap, value, onChange, placeholder }: { options: string[]; secondaryMap?: Record<string, string>; value: string; onChange: (v: string) => void; placeholder: string }) {
@@ -769,108 +641,6 @@ function AdjustmentsTable({ rows, onChange }: { rows: AdjustmentLineForm[]; onCh
         </tbody>
       </table>
     </div>
-  );
-}
-
-function ImportResponseDialog({ order, open, onOpenChange, onImport }: {
-  order: WorkOrder | null;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onImport: (order: WorkOrder, target: 'parts' | 'procedures', text: string, append: boolean) => Promise<void>;
-}) {
-  const [target, setTarget] = useState<'parts' | 'procedures'>('parts');
-  const [text, setText] = useState('');
-  const [append, setAppend] = useState(true);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (open) {
-      setTarget('parts');
-      setText('');
-      setAppend(true);
-    }
-  }, [open, order?.id]);
-
-  const formatted = formatPastedResponse(text);
-  let partPreview: PartLine[] = [];
-  let parseError = '';
-  if (target === 'parts' && formatted) {
-    try {
-      partPreview = parsePastedParts(formatted);
-    } catch (error) {
-      parseError = error instanceof Error ? error.message : 'This parts list could not be read.';
-    }
-  }
-
-  const handleSave = async () => {
-    if (!order || !formatted || parseError || (target === 'parts' && partPreview.length === 0)) return;
-    setSaving(true);
-    try {
-      await onImport(order, target, formatted, append);
-      onOpenChange(false);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[600px]">
-        <DialogHeader>
-          <DialogTitle>Import response into Work Order</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">{order?.title || order?.vehicle || 'Selected Work Order'}</p>
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium">Put this response in</label>
-            <Select value={target} onValueChange={(value) => setTarget(value as 'parts' | 'procedures')}>
-              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="parts">Parts list</SelectItem>
-                <SelectItem value="procedures">Service procedures</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium" htmlFor="work-order-response">Paste the response</label>
-            <Textarea
-              id="work-order-response"
-              rows={10}
-              value={text}
-              onChange={(event) => setText(event.target.value)}
-              placeholder={target === 'parts' ? 'One part per line, or Description | Part number | Cost' : 'Paste the service steps or instructions'}
-              className="font-mono text-sm"
-            />
-          </div>
-          {target === 'parts' && (
-            <div className="rounded-lg border border-border bg-muted/30 p-3 text-sm">
-              <p className="font-medium">Parts preview</p>
-              {parseError ? <p className="mt-1 text-destructive">{parseError}</p> : partPreview.length ? (
-                <ul className="mt-2 max-h-32 space-y-1 overflow-y-auto text-muted-foreground">
-                  {partPreview.slice(0, 8).map((part, index) => (
-                    <li key={`${part.desc}-${index}`} className="truncate">{part.desc}{part.pn ? ` · ${part.pn}` : ''}{part.cost != null ? ` · $${part.cost.toFixed(2)}` : ' · cost not set'}</li>
-                  ))}
-                  {partPreview.length > 8 && <li>Plus {partPreview.length - 8} more</li>}
-                </ul>
-              ) : <p className="mt-1 text-muted-foreground">Each non-empty line becomes a part. Costs are optional and stay unset when not provided.</p>}
-            </div>
-          )}
-          {target === 'procedures' && formatted && (
-            <div className="rounded-lg border border-border bg-muted/30 p-3">
-              <p className="text-sm font-medium">Formatted preview</p>
-              <pre className="mt-2 max-h-32 overflow-y-auto whitespace-pre-wrap break-words font-sans text-xs text-muted-foreground">{formatted}</pre>
-            </div>
-          )}
-          <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input type="checkbox" checked={append} onChange={(event) => setAppend(event.target.checked)} className="h-4 w-4 accent-primary" />
-            Add to existing content instead of replacing it
-          </label>
-          <Button onClick={handleSave} disabled={!order || !formatted || saving || Boolean(parseError) || (target === 'parts' && partPreview.length === 0)} className="w-full min-h-11">
-            {saving ? 'Saving response...' : 'Save to Work Order'}
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
   );
 }
 
@@ -1304,19 +1074,12 @@ export default function WorkOrders() {
   const [editOpen, setEditOpen] = useState(false);
   const [editing, setEditing] = useState<WorkOrder | null>(null);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
-  const [attachments, setAttachments] = useState<Record<string, File[]>>({});
-  const [processingAttachmentId, setProcessingAttachmentId] = useState<string | null>(null);
-  const [attachmentAction, setAttachmentAction] = useState<'process' | 'save' | null>(null);
+  const [filesDialogOrderId, setFilesDialogOrderId] = useState<string | null>(null);
   const [vehicleList, setVehicleList] = useState<string[]>([]);
   const [vehicleInfoMap, setVehicleInfoMap] = useState<Record<string, VehicleInfo>>({});
   const [editingTitleId, setEditingTitleId] = useState<string | null>(null);
   const [editTitleValue, setEditTitleValue] = useState('');
   const [showStarredOnly, setShowStarredOnly] = useState(false);
-  const [analysisLoading, setAnalysisLoading] = useState<string | null>(null);
-  const analysisAttemptRef = useRef<Record<string, number>>({});
-  const analysisInFlightRef = useRef<Set<string>>(new Set());
-  const [importDialogOpen, setImportDialogOpen] = useState(false);
-  const [importOrder, setImportOrder] = useState<WorkOrder | null>(null);
 
   const { sortColumn, sortDirection, setSort } = useWorkOrdersTable();
   const { settings: appSettings, fetch: fetchSettings } = useSettingsStore();
@@ -1454,8 +1217,6 @@ export default function WorkOrders() {
             targetDate: getFieldValue(r, 'Target Date') ?? '',
             procedure: getFieldValue(r, 'Service Procedures') ?? '',
             attachments: getFieldValue(r, 'Attachments') ?? '',
-            procedureExtract: getFieldValue(r, 'Procedure Extract') ?? '',
-            aiPartsReview: getFieldValue(r, 'AI Parts Review') ?? '',
           };
         }),
       );
@@ -1503,89 +1264,18 @@ export default function WorkOrders() {
     }
   };
 
-  const removeSelectedAttachment = (orderId: string, file: File) => {
-    setAttachments((previous) => ({
-      ...previous,
-      [orderId]: (previous[orderId] ?? []).filter((selected) => selected !== file),
-    }));
+  const handleAttachmentsUpdated = (orderId: string, nextRaw: string) => {
+    setOrders((current) =>
+      current.map((item) => (item.id === orderId ? { ...item, attachments: nextRaw } : item)),
+    );
   };
 
-  const handleAttachmentsProcess = async (order: WorkOrder) => {
-    const files = attachments[order.id] ?? [];
-    if (files.length === 0) {
-      toast.error('Choose at least one attachment first');
-      return;
-    }
-    const invalid = files.find((file) => validateAttachment(file));
-    if (invalid) {
-      toast.error(`${invalid.name}: ${validateAttachment(invalid)}`);
-      return;
-    }
-    setProcessingAttachmentId(order.id);
-    setAttachmentAction('process');
-    let submitted = 0;
-    try {
-      for (const file of files) {
-        await submitForm(FLOWS.processServiceProcedure, {
-          workOrderId: order.id,
-          vehicle: `${order.vehicle}${order.vin ? ` VIN ${order.vin}` : ''}`,
-          procedureName: file.name,
-          procedureFile: file,
-        });
-        submitted += 1;
-        removeSelectedAttachment(order.id, file);
-      }
-      toast.success(`${submitted} file${submitted === 1 ? '' : 's'} submitted; review and Work Order attachment run in the background`);
-    } catch (err) {
-      const detail = err instanceof Error ? err.message : 'try again';
-      toast.error(`${submitted} submitted; processing stopped on the next file: ${detail}`);
-    } finally {
-      setProcessingAttachmentId(null);
-      setAttachmentAction(null);
-    }
-  };
-
-  const handleAttachmentsSave = async (order: WorkOrder) => {
-    const files = attachments[order.id] ?? [];
-    if (files.length === 0) {
-      toast.error('Choose at least one attachment first');
-      return;
-    }
-    const invalid = files.find((file) => validateAttachment(file));
-    if (invalid) {
-      toast.error(`${invalid.name}: ${validateAttachment(invalid)}`);
-      return;
-    }
-    setProcessingAttachmentId(order.id);
-    setAttachmentAction('save');
-    let saved = 0;
-    try {
-      const savedAttachments = parseWorkOrderAttachments(order.attachments);
-      for (const file of files) {
-        const uploaded = await uploadWorkOrderAttachment(file);
-        const nextAttachments = [...savedAttachments, uploaded];
-        const result = await updateNode(PROJECTS.workOrders, order.id, {
-          '/attributes/@woatt': JSON.stringify(nextAttachments),
-        });
-        if (result.ignoredKeys.length > 0) {
-          throw new Error('The file uploaded, but its link was not accepted by the Work Order.');
-        }
-        savedAttachments.push(uploaded);
-        saved += 1;
-        removeSelectedAttachment(order.id, file);
-        setOrders((current) => current.map((item) => item.id === order.id
-          ? { ...item, attachments: JSON.stringify(savedAttachments) }
-          : item));
-      }
-      toast.success(`${saved} file${saved === 1 ? '' : 's'} saved to this Work Order`);
-    } catch (err) {
-      const detail = err instanceof Error ? err.message : 'try again';
-      toast.error(`${saved} saved; attachment saving stopped: ${detail}`);
-    } finally {
-      setProcessingAttachmentId(null);
-      setAttachmentAction(null);
-    }
-  };
+  const isMediaReferencedElsewhere = (url: string, currentWorkOrderId: string): boolean =>
+    orders.some((item) => {
+      if (item.id === currentWorkOrderId) return false;
+      const list = safeParseWorkOrderAttachments(item.attachments);
+      return Boolean(list?.some((att) => att.url === url));
+    });
 
   const handleTitleSave = async (orderId: string) => {
     const trimmed = editTitleValue.trim();
@@ -1732,49 +1422,6 @@ export default function WorkOrders() {
     } catch (err) {
       toast.error(`Failed: ${(err as Error).message || 'unknown'}`);
     }
-  };
-
-  const handleEmailWorkOrderAnalysis = async (order: WorkOrder, kind: 'partsList' | 'serviceInstructions') => {
-    const loadingKey = `${order.id}::${kind}`;
-    if (analysisInFlightRef.current.has(loadingKey)) return;
-    analysisInFlightRef.current.add(loadingKey);
-    setAnalysisLoading(loadingKey);
-    const attempt = (analysisAttemptRef.current[loadingKey] ?? 0) + 1;
-    analysisAttemptRef.current[loadingKey] = attempt;
-    const basePrompt = kind === 'partsList'
-      ? appSettings?.partsListPrompt ?? ''
-      : appSettings?.serviceInstructionsPrompt ?? '';
-    const emailBody = buildWorkOrderPrompt(basePrompt, order, vehicleInfoMap[order.vehicle]);
-    try {
-      await runFlow(FLOWS.emailWorkOrderAnalysis, { emailBody }, {
-        idempotencyKey: `work-order-analysis-${order.id}-${kind}-${attempt}`,
-      });
-      toast.success(kind === 'partsList' ? 'Parts list analysis request finished. Email delivery is not confirmed.' : 'Service instructions request finished. Email delivery is not confirmed.');
-    } catch (err) {
-      const detail = err instanceof Error ? err.message : 'Please try again.';
-      toast.error(`Could not email the analysis: ${detail}`);
-    } finally {
-      analysisInFlightRef.current.delete(loadingKey);
-      setAnalysisLoading(null);
-    }
-  };
-
-  const handleImportResponse = async (order: WorkOrder, target: 'parts' | 'procedures', text: string, append: boolean) => {
-    const updates: Record<string, string> = {};
-    if (target === 'parts') {
-      const incoming = parsePastedParts(text);
-      const parts = append ? [...parseParts(order.parts), ...incoming] : incoming;
-      updates['/attributes/@woparts'] = JSON.stringify(parts);
-    } else {
-      const procedure = formatPastedResponse(text);
-      updates['/attributes/@woproc'] = append && order.procedure.trim()
-        ? `${order.procedure.trim()}\n\n${procedure}`
-        : procedure;
-    }
-    const result = await updateNode(PROJECTS.workOrders, order.id, updates);
-    if (result.ignoredKeys.length) throw new Error(`Work Order did not accept: ${result.ignoredKeys.join(', ')}`);
-    await fetchData();
-    toast.success(target === 'parts' ? 'Parts added to the Work Order' : 'Service procedures saved to the Work Order');
   };
 
   const sortValue = (o: WorkOrder, col: string): string | number => {
@@ -2062,13 +1709,8 @@ export default function WorkOrders() {
                   const displayVin = o.vin || vehicleInfoMap[o.vehicle]?.vin;
                   const displayPhone = custInfo?.phone;
                   const displayTitle = o.title || o.vehicle || '—';
-                  const savedAttachments = (() => {
-                    try {
-                      return parseWorkOrderAttachments(o.attachments);
-                    } catch {
-                      return null;
-                    }
-                  })();
+                  const savedAttachments = safeParseWorkOrderAttachments(o.attachments);
+                  const attachmentCount = savedAttachments?.length ?? 0;
                   return (
                     <>
                       <tr
@@ -2185,6 +1827,24 @@ export default function WorkOrders() {
                               <span>{copiedVinId === o.id ? 'Copied' : 'Copy VIN'}</span>
                             </button>
                             <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setFilesDialogOrderId(o.id);
+                              }}
+                              className={cn(
+                                'inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[11px] transition-colors',
+                                attachmentCount > 0
+                                  ? 'bg-primary/10 text-primary hover:bg-primary/20'
+                                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                              )}
+                              aria-label={`Manage files for ${o.title}`}
+                              title={attachmentCount > 0 ? `${attachmentCount} file${attachmentCount === 1 ? '' : 's'} attached` : 'Upload or manage files'}
+                            >
+                              <Paperclip className="h-3.5 w-3.5" />
+                              {attachmentCount > 0 && <span className="tabular-nums font-medium">{attachmentCount}</span>}
+                            </button>
+                            <button
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleGenerateQuote(o).catch((err) => {
@@ -2230,23 +1890,9 @@ export default function WorkOrders() {
                                   </DropdownMenuItem>
                                 ))}
                                 <Separator />
-                                <DropdownMenuItem
-                                  disabled={analysisLoading === `${o.id}::partsList`}
-                                  onClick={(e) => { e.stopPropagation(); handleEmailWorkOrderAnalysis(o, 'partsList'); }}
-                                >
-                                  {analysisLoading === `${o.id}::partsList` ? <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" /> : <PackageSearch className="mr-2 h-3.5 w-3.5" />}
-                                  Email parts list prompt
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  disabled={analysisLoading === `${o.id}::serviceInstructions`}
-                                  onClick={(e) => { e.stopPropagation(); handleEmailWorkOrderAnalysis(o, 'serviceInstructions'); }}
-                                >
-                                  {analysisLoading === `${o.id}::serviceInstructions` ? <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" /> : <Sparkles className="mr-2 h-3.5 w-3.5" />}
-                                  Email service instructions prompt
-                                </DropdownMenuItem>
-                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setImportOrder(o); setImportDialogOpen(true); }}>
-                                  <FileUp className="mr-2 h-3.5 w-3.5" />
-                                  Import pasted response
+                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setFilesDialogOrderId(o.id); }}>
+                                  <Paperclip className="mr-2 h-3.5 w-3.5" />
+                                  Manage files
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleDuplicate(o); }}>
                                   <Copy className="mr-2 h-3.5 w-3.5" />
@@ -2278,90 +1924,13 @@ export default function WorkOrders() {
                                   <span className="font-medium text-foreground">Description:</span> {o.description}
                                 </p>
                               )}
-                              <div className="rounded-lg border border-border bg-card p-3">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2">
-                                    <Paperclip className="h-4 w-4 text-primary" />
-                                    <span className="font-medium text-foreground">Attachments</span>
-                                  </div>
-                                  {o.procedure && <span className="text-muted-foreground">{o.procedure}</span>}
-                                </div>
-                                <div className="mt-2 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center">
-                                  <label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-md border border-dashed border-border px-3 text-muted-foreground hover:bg-muted/50">
-                                    <FileUp className="h-4 w-4 shrink-0" />
-                                    <span className="truncate">{(attachments[o.id] ?? []).length > 0 ? `${(attachments[o.id] ?? []).length} file${(attachments[o.id] ?? []).length === 1 ? '' : 's'} selected` : 'Choose files'}</span>
-                                    <input
-                                      type="file"
-                                      multiple
-                                      accept="image/png,image/jpeg,image/gif,image/webp,image/avif,image/heic,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation,.png,.jpg,.jpeg,.gif,.webp,.avif,.heic,.pdf,.docx,.xlsx,.pptx"
-                                      className="sr-only"
-                                      onChange={(event) => {
-                                        const accepted: File[] = [];
-                                        Array.from(event.target.files ?? []).forEach((file) => {
-                                          const problem = validateAttachment(file);
-                                          if (problem) toast.error(`${file.name}: ${problem}`);
-                                          else accepted.push(file);
-                                        });
-                                        setAttachments((previous) => ({ ...previous, [o.id]: accepted }));
-                                        event.target.value = '';
-                                      }}
-                                    />
-                                  </label>
-                                  <Button
-                                    size="sm"
-                                    className="min-h-11"
-                                    onClick={() => handleAttachmentsProcess(o)}
-                                    disabled={(attachments[o.id] ?? []).length === 0 || processingAttachmentId === o.id}
-                                  >
-                                    {processingAttachmentId === o.id && attachmentAction === 'process' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                                    {processingAttachmentId === o.id && attachmentAction === 'process' ? 'Submitting...' : 'Process & Save'}
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="min-h-11"
-                                    onClick={() => handleAttachmentsSave(o)}
-                                    disabled={(attachments[o.id] ?? []).length === 0 || processingAttachmentId === o.id}
-                                  >
-                                    {processingAttachmentId === o.id && attachmentAction === 'save' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Paperclip className="mr-2 h-4 w-4" />}
-                                    {processingAttachmentId === o.id && attachmentAction === 'save' ? 'Saving...' : 'Save Only'}
-                                  </Button>
-                                </div>
-                                <p className="mt-1 text-[11px] text-muted-foreground">Process &amp; Save runs procedure and parts review; Save Only stores the file link without AI processing. Images, PDF, DOCX, XLSX, or PPTX, up to 10 MB each.</p>
-                                {savedAttachments === null ? (
-                                  <p className="mt-2 text-[11px] text-destructive">Saved attachment links could not be read. New files are not added to avoid overwriting them.</p>
-                                ) : savedAttachments.length > 0 ? (
-                                  <ul className="mt-2 space-y-1">
-                                    {savedAttachments.map((attachment, index) => (
-                                      <li key={`${attachment.url}-${index}`}>
-                                        {attachment.url.startsWith('/api/media/') || attachment.url.startsWith('https://') ? (
-                                          <a href={attachment.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-md px-2 text-primary hover:bg-muted hover:underline">
-                                            <Paperclip className="h-3.5 w-3.5 shrink-0" />
-                                            <span className="truncate">{attachment.name}</span>
-                                          </a>
-                                        ) : (
-                                          <span className="text-muted-foreground">{attachment.name} (link unavailable)</span>
-                                        )}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                ) : null}
-                                {(attachments[o.id] ?? []).length > 0 && (
-                                  <div className="mt-2 flex flex-wrap gap-1.5">
-                                    {(attachments[o.id] ?? []).map((file) => (
-                                      <span key={`${file.name}-${file.lastModified}`} className="inline-flex max-w-full items-center gap-1 rounded-md bg-muted px-2 py-1 text-[11px] text-muted-foreground">
-                                        <Paperclip className="h-3 w-3 shrink-0" />
-                                        <span className="truncate">{file.name}</span>
-                                      </span>
-                                    ))}
-                                  </div>
-                                )}
-                                {o.aiPartsReview && (
-                                  <p className="mt-2 text-[11px] text-muted-foreground">
-                                    <span className="font-medium text-foreground">Latest AI review:</span> Technician review required before ordering.
-                                  </p>
-                                )}
-                              </div>
+                              <WorkOrderFileManager
+                                workOrderId={o.id}
+                                workOrderLabel={[o.title, o.customer, o.vehicle].filter(Boolean).join(' · ')}
+                                attachmentsRaw={o.attachments}
+                                onAttachmentsUpdated={(nextRaw) => handleAttachmentsUpdated(o.id, nextRaw)}
+                                isMediaReferencedElsewhere={isMediaReferencedElsewhere}
+                              />
                               {(o.laborRate !== null || o.partMarkup !== null) && (
                                 <div className="flex flex-wrap gap-2 text-xs">
                                   {o.laborRate !== null && (
@@ -2512,12 +2081,36 @@ export default function WorkOrders() {
           </table>
         </div>
       </div>
-      <ImportResponseDialog
-        order={importOrder}
-        open={importDialogOpen}
-        onOpenChange={setImportDialogOpen}
-        onImport={handleImportResponse}
-      />
+      {(() => {
+        const activeFilesOrder = filesDialogOrderId
+          ? orders.find((item) => item.id === filesDialogOrderId) ?? null
+          : null;
+        return (
+          <Dialog
+            open={Boolean(activeFilesOrder)}
+            onOpenChange={(open) => {
+              if (!open) setFilesDialogOrderId(null);
+            }}
+          >
+            <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>
+                  Work Order Files — {activeFilesOrder?.title || activeFilesOrder?.vehicle || 'Work Order'}
+                </DialogTitle>
+              </DialogHeader>
+              {activeFilesOrder && (
+                <WorkOrderFileManager
+                  workOrderId={activeFilesOrder.id}
+                  workOrderLabel={[activeFilesOrder.title, activeFilesOrder.customer, activeFilesOrder.vehicle].filter(Boolean).join(' · ')}
+                  attachmentsRaw={activeFilesOrder.attachments}
+                  onAttachmentsUpdated={(nextRaw) => handleAttachmentsUpdated(activeFilesOrder.id, nextRaw)}
+                  isMediaReferencedElsewhere={isMediaReferencedElsewhere}
+                />
+              )}
+            </DialogContent>
+          </Dialog>
+        );
+      })()}
     </div>
   );
 }
