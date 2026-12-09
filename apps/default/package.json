@@ -1,6 +1,6 @@
 {
   "name": "@taskade/parade-base-template-v2",
-  "version": "2.5.44",
+  "version": "2.5.46",
   "private": true,
   "files": [
     "dist",

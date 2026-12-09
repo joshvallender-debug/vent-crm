@@ -1577,7 +1577,7 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "awaiting_payment"
+                "optionId": "cancelled"
               },
               "@wostar": {
                 "type": "Select",
@@ -3196,18 +3196,11 @@
               },
               "@wostar": {
                 "type": "Select",
-                "optionId": "unstarred"
+                "optionId": "starred"
               },
               "@wocust": "Jason",
               "@paymt": "",
               "@woadj": "",
-              "@tgtdt": {
-                "type": "DateTime",
-                "dateTime": {
-                  "date": "2026-11-30",
-                  "time": "00:00:00"
-                }
-              },
               "@wolabor": "[{\"desc\":\"Labor\",\"hours\":5}]"
             },
             "children": []
@@ -3329,7 +3322,7 @@
                 "type": "DateTime",
                 "dateTime": {
                   "date": "2026-10-12",
-                  "time": "01:51:00",
+                  "time": "05:51:00",
                   "timezone": "Etc/UTC"
                 }
               },
@@ -3337,7 +3330,7 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "diagnose"
+                "optionId": "waiting_cust"
               },
               "@wostar": {
                 "type": "Select",
@@ -3346,14 +3339,7 @@
               "@wocust": "Mustafa ((313) 645-4182)",
               "@paymt": "",
               "@woadj": "",
-              "@tgtdt": {
-                "type": "DateTime",
-                "dateTime": {
-                  "date": "2026-11-29",
-                  "time": "00:00:00"
-                }
-              },
-              "@wolabor": "[{\"desc\":\"Initial Work\",\"hours\":1},{\"desc\":\"Setup 3-phase\",\"hours\":1}]"
+              "@wolabor": "[{\"desc\":\"Initial Work\",\"hours\":1},{\"desc\":\"Setup 3-phase\",\"hours\":1},{\"desc\":\"Screw with it, get it running\",\"hours\":1},{\"desc\":\"12/5\",\"hours\":2}]"
             },
             "children": []
           },
@@ -3470,7 +3456,7 @@
                 "type": "DateTime",
                 "dateTime": {
                   "date": "2026-10-16",
-                  "time": "11:50:00",
+                  "time": "19:50:00",
                   "timezone": "Etc/UTC"
                 }
               },
@@ -3478,7 +3464,7 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "ready"
+                "optionId": "awaiting_payment"
               },
               "@wostar": {
                 "type": "Select",
@@ -3487,7 +3473,7 @@
               "@wocust": "Mustafa",
               "@paymt": "",
               "@woadj": "",
-              "@wolabor": "",
+              "@wolabor": "[{\"desc\":\"11/29 Josh\",\"hours\":2},{\"desc\":\"11/29 sai\",\"hours\":2},{\"desc\":\"11/30 Josh\",\"hours\":2.5},{\"desc\":\"11/30 Sai\",\"hours\":2}]",
               "@wolr": 70
             },
             "children": []
@@ -3860,6 +3846,10 @@
                 "type": "Select",
                 "optionId": "ready"
               },
+              "@wostar": {
+                "type": "Select",
+                "optionId": "starred"
+              },
               "@wocust": "Sai (9473360535)",
               "@paymt": "",
               "@woadj": "",
@@ -3905,7 +3895,7 @@
               },
               "@wostar": {
                 "type": "Select",
-                "optionId": "unstarred"
+                "optionId": "starred"
               },
               "@wocust": "Sai (9473360535)",
               "@paymt": "[{\"desc\":\"11/13\",\"amount\":300}]",
@@ -4026,7 +4016,7 @@
                 "type": "DateTime",
                 "dateTime": {
                   "date": "2026-11-14",
-                  "time": "14:58:00",
+                  "time": "19:58:00",
                   "timezone": "Etc/UTC"
                 }
               },
@@ -4041,8 +4031,8 @@
                 "optionId": "unstarred"
               },
               "@wocust": "Mustafa ((313) 645-4182)",
-              "@paymt": "",
-              "@woadj": "[{\"desc\":\"Labor\",\"cost\":175},{\"desc\":\"Shipping\",\"cost\":28},{\"desc\":\"Shipping\",\"cost\":28}]",
+              "@paymt": "[{\"desc\":\"Discount\",\"amount\":750}]",
+              "@woadj": "[{\"desc\":\"Labor\",\"cost\":175},{\"desc\":\"Shipping\",\"cost\":28},{\"desc\":\"Shipping\",\"cost\":28},{\"desc\":\"Roundup\",\"cost\":42}]",
               "@wopm": 6,
               "@wolabor": ""
             },
@@ -4124,13 +4114,13 @@
               "@wocrea": {
                 "type": "DateTime",
                 "dateTime": {
-                  "date": "2026-11-05",
-                  "time": "10:32:00",
+                  "date": "2026-11-06",
+                  "time": "06:32:00",
                   "timezone": "Etc/UTC"
                 }
               },
               "@wovin": "1GNKVGKD6HJ289157",
-              "@woparts": "[{\"desc\":\"Coolant  Dex\",\"pn\":\"\",\"cost\":30},{\"desc\":\"3.6 Timing Kit (140)\",\"pn\":\"12700437\",\"cost\":260},{\"desc\":\"Oil Filter\",\"pn\":\"\",\"cost\":30},{\"desc\":\"PS Fluid\",\"pn\":\"\",\"cost\":10},{\"desc\":\"Gaskets\",\"pn\":\"\",\"cost\":50},{\"desc\":\"Key\",\"pn\":\"\",\"cost\":40}]",
+              "@woparts": "[{\"desc\":\"Coolant  Dex\",\"pn\":\"\",\"cost\":30},{\"desc\":\"3.6 Timing Kit (140)\",\"pn\":\"12700437\",\"cost\":260},{\"desc\":\"Oil Filter\",\"pn\":\"\",\"cost\":30},{\"desc\":\"PS Fluid\",\"pn\":\"\",\"cost\":10},{\"desc\":\"Gaskets\",\"pn\":\"\",\"cost\":50},{\"desc\":\"Key\",\"pn\":\"\",\"cost\":40},{\"desc\":\"PCV Hose\",\"pn\":\"\",\"cost\":27},{\"desc\":\"PS Hose\",\"pn\":\"\",\"cost\":30},{\"desc\":\"Phasers\",\"pn\":\"\",\"cost\":180}]",
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
@@ -4146,11 +4136,12 @@
               "@tgtdt": {
                 "type": "DateTime",
                 "dateTime": {
-                  "date": "2026-11-28",
-                  "time": "00:00:00"
+                  "date": "2026-12-06",
+                  "time": "15:00:00",
+                  "timezone": "Etc/UTC"
                 }
               },
-              "@wolabor": "[{\"desc\":\"Labor\",\"hours\":13.5},{\"desc\":\"Key Program\",\"hours\":0.5}]"
+              "@wolabor": "[{\"desc\":\"Labor\",\"hours\":13.5},{\"desc\":\"Key Program\",\"hours\":0.5},{\"desc\":\"Mirror\",\"hours\":0.1},{\"desc\":\"PS Hose\",\"hours\":0.1}]"
             },
             "children": []
           },
@@ -4259,7 +4250,7 @@
             "text": {
               "ops": [
                 {
-                  "insert": "Hose Reels"
+                  "insert": "Hose On Ceiling"
                 },
                 {
                   "insert": "\n",
@@ -4277,8 +4268,8 @@
               "@wocrea": {
                 "type": "DateTime",
                 "dateTime": {
-                  "date": "2026-11-06",
-                  "time": "10:04:00",
+                  "date": "2026-11-29",
+                  "time": "15:04:00",
                   "timezone": "Etc/UTC"
                 }
               },
@@ -4286,11 +4277,11 @@
               "@wodesc": "https://www.northerntool.com/products/avagard-retractable-hose-reel-includes-5-8in-x-50ft-hot-cold-water-hose-model-avgwr5850-2-103081?cm_mmc=Google-pla&utm_source=Google_PLA&utm_medium=Lawn%20%2B%20Garden%20%3E%20Garden%20Hoses%20%26%20Reels%20%2B%20Lawn%20Sprinklers%20%3E%20Garden%20Hose%20Reels%20%2B%20Carts&utm_campaign=Avagard&utm_content=103081&ogmap=SHP|PLA|GOOG|STND|c|SITEWIDE|OOT|Outdoors|{adgroup}||168840836|8722152116&gclsrc=aw.ds&gad_source=1&gad_campaignid=168840836&gbraid=0AAAAADpPfbPJqYgjcNlnxcbYIy-6S-hds&gclid=Cj0KCQiA77DXBhCHARIsAHf2MNqFmJbFa8bRG2X-Ov9hbGYIrDnHJLulT8VFtj1jB-2gjQd4GXvhYpIaAmk9EALw_wcB",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "ready"
+                "optionId": "quote_requested"
               },
               "@wostar": {
                 "type": "Select",
-                "optionId": "starred"
+                "optionId": "unstarred"
               },
               "@wocust": "Mustafa ((313) 645-4182)",
               "@paymt": "",
@@ -4374,11 +4365,11 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "waiting_parts"
+                "optionId": "completed"
               },
               "@wostar": {
                 "type": "Select",
-                "optionId": "starred"
+                "optionId": "unstarred"
               },
               "@wocust": "Mustafa ((313) 645-4182)",
               "@paymt": "[{\"desc\":\"Full Payment 11/14\",\"amount\":132}]",
@@ -4471,7 +4462,7 @@
                 "type": "DateTime",
                 "dateTime": {
                   "date": "2026-11-13",
-                  "time": "11:18:00",
+                  "time": "16:18:00",
                   "timezone": "Etc/UTC"
                 }
               },
@@ -4488,14 +4479,7 @@
               },
               "@wocust": "Gagana (‪(248) 910-9597‬)",
               "@paymt": "[{\"desc\":\"11/15\",\"amount\":300}]",
-              "@woadj": "[{\"desc\":\"Total\",\"cost\":1200},{\"desc\":\"Adder for Knuckle\",\"cost\":150}]",
-              "@tgtdt": {
-                "type": "DateTime",
-                "dateTime": {
-                  "date": "2026-11-30",
-                  "time": "00:00:00"
-                }
-              },
+              "@woadj": "[{\"desc\":\"Total\",\"cost\":1200},{\"desc\":\"Adder for Knuckle\",\"cost\":150},{\"desc\":\"Adder for Hose\",\"cost\":60}]",
               "@wolabor": ""
             },
             "children": []
@@ -4959,7 +4943,7 @@
               },
               "@wostatus": {
                 "type": "Select",
-                "optionId": "ready"
+                "optionId": "diagnose"
               },
               "@wodesc": "",
               "@wolabor": "",
@@ -5173,16 +5157,16 @@
                 "type": "DateTime",
                 "dateTime": {
                   "date": "2026-11-26",
-                  "time": "08:42:00",
+                  "time": "13:42:00",
                   "timezone": "Etc/UTC"
                 }
               },
               "@wovin": "2HKRM4H33GH638905",
-              "@woparts": "[{\"desc\":\"Kit\",\"pn\":\"\",\"cost\":165}]",
+              "@woparts": "[{\"desc\":\"Top-Tier Coated Brake Rotors and Platinum Grade Ceramic Pads\",\"pn\":\"\",\"cost\":165}]",
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "awaiting_payment"
+                "optionId": "completed"
               },
               "@wocust": "Sudarshan (‪(667) 445-7232‬)",
               "@paymt": "",
@@ -5191,10 +5175,11 @@
                 "type": "DateTime",
                 "dateTime": {
                   "date": "2026-11-28",
-                  "time": "00:00:00"
+                  "time": "10:00:00",
+                  "timezone": "Etc/UTC"
                 }
               },
-              "@wolabor": "[{\"desc\":\"Brakes\",\"hours\":1}]"
+              "@wolabor": "[{\"desc\":\"Brake Rotor Replacement with Pads, 1 Axle\",\"hours\":1}]"
             },
             "children": []
           },
@@ -5222,21 +5207,24 @@
               "@wocrea": {
                 "type": "DateTime",
                 "dateTime": {
-                  "date": "2026-11-25",
-                  "time": "22:47:04",
+                  "date": "2026-11-26",
+                  "time": "13:47:00",
                   "timezone": "Etc/UTC"
                 }
               },
               "@wovin": "1GCUDJELXRZ280999",
-              "@woparts": "",
+              "@woparts": "[{\"desc\":\"Mirrors\",\"pn\":\"\",\"cost\":210}]",
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
                 "optionId": "waiting_parts"
               },
               "@wocust": "Hadi Debaja (‪(313) 603-8800‬)",
-              "@paymt": "",
-              "@wolabor": ""
+              "@paymt": "[{\"desc\":\"Down\",\"amount\":210}]",
+              "@woadj": "[{\"desc\":\"Misc\",\"cost\":-2}]",
+              "@wopm": 20,
+              "@wolabor": "[{\"desc\":\".\",\"hours\":1}]",
+              "@wolr": 50
             },
             "children": []
           },
@@ -5274,7 +5262,7 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "quote_sent"
+                "optionId": "cancelled"
               },
               "@wocust": "Ibrahim ((313) 663-0533)",
               "@paymt": "",
@@ -5355,8 +5343,8 @@
               "@wocrea": {
                 "type": "DateTime",
                 "dateTime": {
-                  "date": "2026-11-27",
-                  "time": "22:48:00",
+                  "date": "2026-11-28",
+                  "time": "03:48:00",
                   "timezone": "Etc/UTC"
                 }
               },
@@ -5368,7 +5356,7 @@
                 "optionId": "awaiting_payment"
               },
               "@wocust": "Mustafa ((313) 645-4182)",
-              "@paymt": "",
+              "@paymt": "[{\"desc\":\"11/29 Cash\",\"amount\":220}]",
               "@woadj": "[{\"desc\":\"adj\",\"cost\":4.6}]",
               "@wolabor": "[{\"desc\":\"tot\",\"hours\":2.5}]"
             },
@@ -5450,7 +5438,7 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "quote_sent"
+                "optionId": "cancelled"
               },
               "@wocust": "Ibrahim ((313) 663-0533)",
               "@paymt": "",
@@ -5493,7 +5481,7 @@
               "@wodesc": "http://www.rockauto.com/xx/cart/?cartid=21741c1e1e2435ece9c125b933cb7dbf",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "quote_sent"
+                "optionId": "cancelled"
               },
               "@wocust": "Oleg (‪(313) 384-4427‬)",
               "@paymt": "",
@@ -5537,7 +5525,7 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "quote_sent"
+                "optionId": "cancelled"
               },
               "@wocust": "Viktor (‪(203) 747-2358‬)",
               "@paymt": "",
@@ -5579,13 +5567,413 @@
               "@wodesc": "",
               "@wostatus": {
                 "type": "Select",
-                "optionId": "ready"
+                "optionId": "awaiting_payment"
               },
               "@wocust": "Mustafa",
               "@paymt": "",
               "@woadj": "",
               "@wolabor": "",
               "@wolr": 70
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "6817ff96-2a70-4fd5-a654-c90ccf453cd4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "USB Camera Power"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "Building",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-30",
+                  "time": "03:28:00",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@woparts": "[{\"desc\":\"USBs\",\"pn\":\"\",\"cost\":15}]",
+              "@wodesc": "",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "awaiting_payment"
+              },
+              "@wocust": "Mustafa ((313) 645-4182)",
+              "@paymt": "",
+              "@woadj": "",
+              "@wolabor": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "f7b971f5-55b6-4ec3-8b4c-969433de92eb",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Small Spigot in the Animal Pen"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "Building",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-29",
+                  "time": "22:28:54",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@woparts": "",
+              "@wodesc": "",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "cancelled"
+              },
+              "@wocust": "Mustafa ((313) 645-4182)",
+              "@paymt": "",
+              "@tgtdt": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-30",
+                  "time": "00:00:00"
+                }
+              },
+              "@wolabor": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "6653dc93-40e0-4554-8c0b-15e3675bd57c",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Plumbing 11/30 (1\" Pipe, Barn Pipe, Insulation, Federal Faucet)"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "Building",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-30",
+                  "time": "23:29:00",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@woparts": "[{\"desc\":\"Plumbing Supplies\",\"pn\":\"\",\"cost\":250},{\"desc\":\"More Wrap and Extension Cord\",\"pn\":\"\",\"cost\":45}]",
+              "@wodesc": "",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "in_progress"
+              },
+              "@wocust": "Mustafa ((313) 645-4182)",
+              "@paymt": "",
+              "@woadj": "",
+              "@wolabor": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "f8ebbd0a-c926-4aa6-8ac1-a0797d731d2e",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Ladder"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@wocust": "Mustafa ((313) 645-4182)",
+              "@woveh": "Building",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-29",
+                  "time": "22:29:24",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "diagnose"
+              },
+              "@wodesc": "",
+              "@wolabor": "",
+              "@woparts": "",
+              "@paymt": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "6c97bf6b-8317-4000-a5ff-cdf96aaa885b",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Oil Change  & Inspect"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "Isuzu NPR 5.2L",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-30",
+                  "time": "03:34:00",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@wovin": "JALCDW160L7K01964",
+              "@woparts": "[{\"desc\":\"Oil Filter\",\"pn\":\"\",\"cost\":106}]",
+              "@wodesc": "",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "in_progress"
+              },
+              "@wocust": "Mustafa ((313) 645-4182)",
+              "@paymt": "",
+              "@woadj": "",
+              "@wolabor": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "4b4a5c8e-9753-4ce0-85be-d83f5a6f6cb2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Federal Faucet Repair"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "Building",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-30",
+                  "time": "01:03:27",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@woparts": "",
+              "@wodesc": "",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "cancelled"
+              },
+              "@wocust": "Mustafa ((313) 645-4182)",
+              "@paymt": "",
+              "@tgtdt": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-29",
+                  "time": "00:00:00"
+                }
+              },
+              "@wolabor": ""
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "38c732e0-7b68-4f75-97b1-a522684bbdc3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Door Handles"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "Building",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-01",
+                  "time": "03:08:00",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@woparts": "[{\"desc\":\"Door Handles\",\"pn\":\"\",\"cost\":235}]",
+              "@wodesc": "https://www.trudoor.com/products/cal-royal-sl00-entry-cylindrical-lever-lock?variant=43846056018076&gad_source=1&gad_campaignid=20931444413&gbraid=0AAAAADyLUgqqlHOmGwaKRuYTnON43lbmC&gclid=Cj0KCQiAz9nYBhDbARIsAHKZyosOjcG8g2k2Q5sDweqQx1r_v51hCy7QLmUM9A3kQBZ0SHHkXC9M380aAnuxEALw_wcB",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "quote_requested"
+              },
+              "@wocust": "Mustafa ((313) 645-4182)",
+              "@paymt": "",
+              "@woadj": "",
+              "@wolabor": "[{\"desc\":\"Install\",\"hours\":1}]"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "ab8fcade-1ae7-416e-ad68-3f051dd0a130",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Door Final Bolts"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "Isuzu NPR 5.2L",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-01",
+                  "time": "18:51:00",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@woparts": "[{\"desc\":\"5-10 1/4 in.-20 x 3-1/2 in. Zinc Plated Carriage Bolt\",\"pn\":\"\",\"cost\":5}]",
+              "@wodesc": "",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "in_progress"
+              },
+              "@wocust": "Mustafa",
+              "@paymt": "",
+              "@woadj": "",
+              "@wolabor": "",
+              "@wolr": 70
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "5c06ce56-fe4d-46b5-9544-da8e4866dc69",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Thermostat and Such"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@woveh": "2016 ENCORE FWD",
+              "@wocrea": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-04",
+                  "time": "09:02:00",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@wovin": "KL4CJASB1GB664640",
+              "@woparts": "[{\"desc\":\"Parts\",\"pn\":\"\",\"cost\":30}]",
+              "@wodesc": "",
+              "@wostatus": {
+                "type": "Select",
+                "optionId": "completed"
+              },
+              "@wocust": "Ibrahim ((313) 663-0533)",
+              "@paymt": "",
+              "@woadj": "",
+              "@tgtdt": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-04",
+                  "time": "15:00:00",
+                  "timezone": "Etc/UTC"
+                }
+              },
+              "@wolabor": "[{\"desc\":\"Thermostat housing\",\"hours\":0.54}]"
             },
             "children": []
           }

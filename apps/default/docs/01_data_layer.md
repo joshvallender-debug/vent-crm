@@ -93,11 +93,19 @@ keys of your form state: `fields.Result` for a state key `result` reads
 ## Automations: `@/lib/genesis-flows`
 
 ```ts
-import { submitForm, runFlow, getFlowRuns, FlowRunFailedError } from '@/lib/genesis-flows';
+import {
+  submitForm,
+  runFlow,
+  getFlowRuns,
+  getFlowApprovals,
+  FlowRequestError,
+  FlowRunFailedError,
+} from '@/lib/genesis-flows';
 
 await submitForm(FLOW_ID, { file, title: file.name }); // form-trigger flow
 const { output } = await runFlow(FLOW_ID, { orderId: '789' }, { idempotencyKey: 'charge-789' });
 const { runs, nextCursor } = await getFlowRuns(FLOW_ID, { limit: 5 }); // newest first
+const { approvals } = await getFlowApprovals(FLOW_ID); // read only, listed approver
 ```
 
 - `submitForm` returns `{ flowRunId?, ignoredKeys: string[] }`. A key in
@@ -108,9 +116,26 @@ const { runs, nextCursor } = await getFlowRuns(FLOW_ID, { limit: 5 }); // newest
   response" step, every value as text (`Number(output.total)`). With no such
   step, `output` is `undefined`.
 - `getFlowRuns` returns `{ runs, nextCursor }`. A run has `id`, `status`
-  (`completed | failed | running | filtered`), `createdAt` and `updatedAt`
-  only. Step detail and error bodies are not readable from an app. Pass
-  `nextCursor` back as `cursor`.
+  (`completed | failed | running | filtered | waiting`), `createdAt` and
+  `updatedAt` only. Step detail and error bodies are not readable from an app.
+  Pass `nextCursor` back as `cursor`. `waiting` means the run waits for a
+  person at a "Wait for approval" step: show it as "Waiting for approval".
+  After an approval the run goes on. After a rejection it ends as `filtered`
+  and no later step runs: show it as "Not approved". Inside a `Loop`, a reject
+  ends only that iteration, and the run goes on and can end `completed`. A
+  button that starts a flow with an approval step: `docs/06_decide_and_act.md`.
+- `getFlowApprovals(FLOW_ID)` returns `{ approvals }`, the runs that wait for
+  the signed-in user. It is read only: the person approves or rejects on the
+  Review link that Taskade sends, or in the Runs tab in Taskade. Each entry
+  has `flowRunId`, `title`, `details` and `expiresAt`. Render `title` and
+  `details` as text, never as HTML: they can hold what a visitor typed into a
+  form.
+- Who gets entries: only a listed approver whose app account is linked to
+  their Taskade account. The Taskade editor preview sign-in makes that link,
+  and it is not on in Taskade yet, so today every caller gets an empty list or
+  an error. An empty list means that nothing waits for this person. A refusal
+  throws `FlowRequestError`: show its `message`, and read `status` (401: not
+  signed in, 403: the app account is not linked to an approver).
 - A failed run throws `FlowRunFailedError`, whose `message` ("The automation
   failed: ...") is ready to show. Rethrow any other error.
 - Run flows on a click, never on a timer. Recurring work is a Schedule flow

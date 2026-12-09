@@ -25,7 +25,7 @@
  */
 import { gatewayRequest, isEmptyString } from '../genesis-gateway';
 import type { ClientOptions, GatewayResponse } from '../genesis-gateway';
-import { FlowRunFailedError } from './errors';
+import { FlowRequestError, FlowRunFailedError } from './errors';
 
 /**
  * Options for `runFlow` and `submitForm`.
@@ -396,7 +396,14 @@ export async function runFlow(
   return { flowRunId: envelope.payload?.flowRunId, output: envelope.payload?.output };
 }
 
-export type FlowRunStatus = 'completed' | 'failed' | 'running' | 'filtered';
+/**
+ * `waiting`: the run is paused on a "Wait for approval" step until a person decides,
+ * or until the step's time limit ends. After an approval it goes on. After a
+ * rejection it ends as `filtered` and no later step runs: show "Not approved". Inside
+ * a `Loop`, a reject ends only that iteration, and the run goes on and can end
+ * `completed`.
+ */
+export type FlowRunStatus = 'completed' | 'failed' | 'running' | 'filtered' | 'waiting';
 
 export interface FlowRunSummary {
   id: string;
@@ -449,4 +456,91 @@ export async function getFlowRuns(
     options,
   );
   return { runs: data.payload?.runs ?? [], nextCursor: data.payload?.nextCursor ?? null };
+}
+
+/**
+ * One run that waits for the signed-in user to approve or reject it. `title` and
+ * `details` can hold text that a visitor typed into a form: render them as text
+ * (`{approval.title}` in JSX), never as HTML.
+ */
+export interface FlowApproval {
+  /** The run that waits. Its `getFlowRuns` status is `waiting`. */
+  flowRunId: string;
+  /** What the approver sees: the step title, or the step name when it has none. */
+  title: string;
+  /** The step details, as plain text. Can be empty. */
+  details: string;
+  /** ISO 8601. After it, the step's own "If no one answers" setting decides. */
+  expiresAt: string;
+}
+
+const GATEWAY_FAILURE_RE = /^Taskade gateway request failed: (\d{3}) ([\s\S]*)$/;
+
+/**
+ * The gateway error of `getFlowApprovals` as a `FlowRequestError` whose `message` is
+ * the gateway's own sentence, or the error as it was when it holds no status.
+ */
+function toFlowRequestError(err: unknown): unknown {
+  const match = err instanceof Error ? GATEWAY_FAILURE_RE.exec(err.message) : null;
+  if (match == null) {
+    return err;
+  }
+  let message: unknown;
+  try {
+    message = (JSON.parse(match[2] ?? '') as { message?: unknown } | null)?.message;
+  } catch {
+    message = undefined;
+  }
+  return new FlowRequestError(
+    typeof message === 'string' && message !== '' ? message : 'The request to Taskade failed.',
+    Number(match[1]),
+    { cause: err },
+  );
+}
+
+/**
+ * Reads the runs of a flow that wait for the signed-in user at a "Wait for approval"
+ * step, newest first (at most 50). Read only: the person approves or rejects on the
+ * Review link that Taskade sends them, or in the Runs tab in Taskade.
+ *
+ * Only a listed approver whose app account is linked to their Taskade account gets
+ * entries. The Taskade editor preview sign-in makes that link, and it is not on in
+ * Taskade yet, so today every caller gets an empty list or an error. An empty list means
+ * that nothing waits for this person. A refusal throws `FlowRequestError`: `status`
+ * is 401 with no signed-in user and 403 for an app account that is not linked, and
+ * `message` is a sentence a person can read. Show this list only on a page for the
+ * team, and show `getFlowRuns` status `waiting` ("Waiting for approval") to everyone
+ * else.
+ *
+ * @example
+ * ```typescript
+ * try {
+ *   const { approvals } = await getFlowApprovals(refundFlowId);
+ *   setApprovals(approvals);
+ * } catch (err) {
+ *   if (err instanceof FlowRequestError) {
+ *     setNotice(err.message);
+ *     return;
+ *   }
+ *   throw err;
+ * }
+ * ```
+ */
+export async function getFlowApprovals(
+  flowId: string,
+  options?: ClientOptions,
+): Promise<{ approvals: FlowApproval[] }> {
+  if (isEmptyString(flowId)) {
+    throw new Error('Flow ID cannot be empty');
+  }
+  try {
+    const data = await gatewayRequest<GatewayResponse<{ approvals: FlowApproval[] }>>(
+      `/flows/${encodeURIComponent(flowId)}/approvals`,
+      { method: 'GET' },
+      options,
+    );
+    return { approvals: data.payload?.approvals ?? [] };
+  } catch (err) {
+    throw toFlowRequestError(err);
+  }
 }

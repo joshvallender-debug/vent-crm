@@ -62,7 +62,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       >
         <div className="flex h-14 items-center gap-3 border-b border-border px-4">
           <Wrench className="h-6 w-6 text-primary" />
-          <span className="text-lg font-bold tracking-tight">AutoCare CRM</span>
+          <span className="text-lg font-bold tracking-tight">vEnt Auto</span>
         </div>
 
         <nav className="flex-1 space-y-1 p-3">
@@ -108,7 +108,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="font-semibold">AutoCare CRM</span>
+          <span className="font-semibold">vEnt Auto</span>
         </header>
 
         <div className="flex-1 overflow-y-auto p-4 md:p-6">{children}</div>

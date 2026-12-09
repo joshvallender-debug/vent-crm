@@ -33,3 +33,18 @@ export class FlowRunFailedError extends Error {
     this.flowRunId = flowRunId;
   }
 }
+
+/**
+ * Thrown by `getFlowApprovals` when the gateway refuses the request. `message` is
+ * the gateway's sentence, ready to show. `status` is the HTTP status (401: no
+ * signed-in app user, 403: the app account is not linked to an approver).
+ */
+export class FlowRequestError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number, options?: { cause?: unknown }) {
+    super(message, options);
+    this.name = 'FlowRequestError';
+    this.status = status;
+  }
+}

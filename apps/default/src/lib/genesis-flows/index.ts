@@ -27,11 +27,17 @@
  * // Read recent runs (id, status, timestamps) for a status widget. Always through
  * // this typed helper, never a hand-built gateway URL.
  * const { runs } = await getFlowRuns(syncFlowId, { limit: 1 });
+ *
+ * // A run with status `waiting` waits for a person at a "Wait for approval" step. A
+ * // listed approver whose app account is linked to their Taskade account sees it here
+ * // (read only). They decide on the Review link that Taskade sends them.
+ * const { approvals } = await getFlowApprovals(refundFlowId);
  * ```
  */
-export { submitForm, runFlow, getFlowRuns } from './client';
-export { FlowRunFailedError } from './errors';
+export { submitForm, runFlow, getFlowRuns, getFlowApprovals } from './client';
+export { FlowRequestError, FlowRunFailedError } from './errors';
 export type {
+  FlowApproval,
   FlowOutput,
   FlowRunOptions,
   FlowRunStatus,

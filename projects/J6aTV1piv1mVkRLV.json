@@ -2706,6 +2706,51 @@
               }
             },
             "children": []
+          },
+          {
+            "type": "text",
+            "id": "56cd918b-3056-45bc-ac0e-947ca739d3f1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Rear Brakes"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": null,
+            "collapsed": false,
+            "completed": false,
+            "attributes": {
+              "@qstatus": {
+                "type": "Select",
+                "optionId": "draft"
+              },
+              "@total": 290,
+              "@qwo": "193a6303-6059-48f4-b88b-c7fc94dc6acf",
+              "@vehicle": "2016 CR-V",
+              "@qlhrs": 1,
+              "@qpm": 25,
+              "@qparts": 206.25,
+              "@qitems": "{\"labor\":[{\"desc\":\"Brakes\",\"hours\":1}],\"parts\":[{\"desc\":\"Kit\",\"pn\":\"\",\"cost\":165}],\"adjustments\":[{\"desc\":\"Misc\",\"cost\":3.75}]}",
+              "@cust": "Sudarshan (‪(667) 445-7232‬)",
+              "@qlrate": 80,
+              "@qlabor": 80,
+              "@qdate": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-06",
+                  "time": "01:29:08",
+                  "timezone": "Etc/UTC"
+                }
+              }
+            },
+            "children": []
           }
         ]
       }

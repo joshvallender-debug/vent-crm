@@ -20,7 +20,7 @@ function Section({ name, children }: { name: string; children: React.ReactNode }
 
 const App: React.FC = () => {
   useEffect(() => {
-    document.title = 'AutoCare CRM';
+    document.title = 'vEnt Auto';
   }, []);
 
   return (
