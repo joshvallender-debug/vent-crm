@@ -1,6 +1,6 @@
 # vEnt CRM — n8n Workflows
 
-Sanitized, portable Git backups of all **9** live `[Vent-CRM]` workflows deployed (inactive) to your self-hosted Docker n8n instance and tagged `vent-crm`.
+Sanitized, portable Git backups of all **11** live `[Vent-CRM]` workflows deployed to your self-hosted Docker n8n instance and tagged `vent-crm`.
 
 > **Note:** Screenshot OCR (`read-client-message` / `01M6MFNETPY65K935BAG2NRBTK`) is handled natively inside Cloudflare Pages Functions (`functions/lib/flows.ts`) via Open WebUI Vision and is intentionally not duplicated in n8n.
 
@@ -19,6 +19,8 @@ Sanitized, portable Git backups of all **9** live `[Vent-CRM]` workflows deploye
 | 7 | `rPk1Q2PjAbdHmmgI` | `[Vent-CRM] Email Work Order Analysis` | `POST /webhook/email-wo-analysis` | `07-email-wo-analysis.json` | **Pre-linked:** `Gmail account` (`gmailOAuth2`) | `{ "emailBody": "...", "subject?": "Analysis" }` |
 | 8 | `4LzaTrEKxR9tWC54` | `[Vent-CRM] Process Service Procedure PDF` | `POST /webhook/process-service-procedure` | `08-process-service-procedure.json` | **Env vars only** (`VENT_CRM_*` + `OPENWEBUI_*`) | `multipart/form-data`: `workOrderId`, `vehicle`, `procedureName`, `procedureFile` (PDF) |
 | 9 | `Yvwo3hQSKtVPCE1d` | `[Vent-CRM] Route XTooltech Diagnostic Attachments` | Gmail Trigger (`from:noreply@service.xtooltech.com has:attachment`, unread, every 5 min) | `09-route-xtooltech-attachments.json` | **Pre-linked:** `Gmail account` (`gmailOAuth2`) + `VENT_CRM_*` env vars | Polled Gmail message with PDF attachment |
+| 10 | `I8FHVV2xkaCtyF95` | `[Vent-CRM] Sync Work Order Target Date to Google Tasks` | `POST /webhook/sync-wo-target-task` | `10-sync-wo-target-task.json` | **Pre-linked:** `Google Tasks account` (`googleTasksOAuth2Api`) | `{ "action": "upsert\|clear", "workOrderId": "...", "woTitle": "...", "customer": "...", "vehicle": "...", "status": "...", "targetDate": "YYYY-MM-DD" }` |
+| 11 | `g7Ir3fJIQDnfIqPG` | `[Vent-CRM] Pull Target Date Updates from Google Tasks` | Schedule Trigger (every 2 min) | `11-pull-wo-target-tasks.json` | **Pre-linked:** `Google Tasks account` (`googleTasksOAuth2Api`) + `VENT_CRM_*` env vars | Polls Google Tasks (`vEnt — <WO> — target`) and PATCHes CRM with `X-Sync-Source: google-tasks` |
 
 ---
 

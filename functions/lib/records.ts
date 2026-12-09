@@ -217,6 +217,58 @@ async function computeTableEtag(rows: DbRow[]): Promise<string> {
   return `"${hex}"`;
 }
 
+function normalizeDatePrefix(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  const match = value.trim().match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : '';
+}
+
+function buildWorkOrderDisplayTitle(row: DbRow): string {
+  const title = typeof row.title === 'string' ? row.title.trim() : '';
+  if (title) return title;
+  const vehicle = typeof row.vehicle === 'string' ? row.vehicle.trim() : '';
+  const customer = typeof row.customer === 'string' ? row.customer.trim() : '';
+  return [vehicle, customer].filter(Boolean).join(' - ') || 'Work Order';
+}
+
+async function dispatchTargetTaskSync(
+  env: Env,
+  row: DbRow,
+  action: 'upsert' | 'clear',
+): Promise<void> {
+  const baseUrl = env.N8N_BASE_URL?.trim().replace(/\/+$/, '');
+  if (!baseUrl) return;
+
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...buildTunnelHeaders(env),
+  };
+  if (env.N8N_WEBHOOK_SECRET?.trim()) {
+    headers['X-Webhook-Secret'] = env.N8N_WEBHOOK_SECRET.trim();
+  }
+
+  try {
+    await fetch(`${baseUrl}/webhook/sync-wo-target-task`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        action,
+        workOrderId: row.id,
+        woTitle: buildWorkOrderDisplayTitle(row),
+        title: row.title ?? '',
+        customer: row.customer ?? '',
+        vehicle: row.vehicle ?? '',
+        vin: row.vin ?? '',
+        status: row.status ?? '',
+        targetDate: action === 'clear' ? '' : normalizeDatePrefix(row.target_date),
+        description: row.description ?? '',
+      }),
+    });
+  } catch (err) {
+    console.error('[target-task-sync] Failed to notify n8n:', err);
+  }
+}
+
 async function dispatchCalendarSync(env: Env, row: DbRow): Promise<void> {
   const baseUrl = env.N8N_BASE_URL?.trim().replace(/\/+$/, '');
   if (!baseUrl) return;
@@ -380,12 +432,14 @@ export async function createRecordHandler(c: Context<AppBindings>) {
     return c.json({ ok: false, error: 'Failed to read created record' }, 500);
   }
 
-  if (
-    schema.table === 'work_orders' &&
-    typeof createdRow.start_date === 'string' &&
-    createdRow.start_date.trim().length > 0
-  ) {
-    scheduleBackground(c, dispatchCalendarSync(c.env, createdRow));
+  if (schema.table === 'work_orders') {
+    if (typeof createdRow.start_date === 'string' && createdRow.start_date.trim().length > 0) {
+      scheduleBackground(c, dispatchCalendarSync(c.env, createdRow));
+    }
+    const syncSource = (c.req.header('X-Sync-Source') ?? '').trim().toLowerCase();
+    if (syncSource !== 'google-tasks' && normalizeDatePrefix(createdRow.target_date).length > 0) {
+      scheduleBackground(c, dispatchTargetTaskSync(c.env, createdRow, 'upsert'));
+    }
   }
 
   const record = rowToSerializedRecord(schema, createdRow);
@@ -468,12 +522,28 @@ export async function updateRecordHandler(c: Context<AppBindings>) {
     return c.json({ ok: false, error: 'Failed to read updated record' }, 500);
   }
 
-  // Calendar Sync Hook: trigger when @start (start_date) changes to a non-empty value
+  // Calendar & Google Tasks Target Date Sync Hooks
   if (schema.table === 'work_orders') {
     const prevStart = typeof existingRow.start_date === 'string' ? existingRow.start_date.trim() : '';
     const nextStart = typeof updatedRow.start_date === 'string' ? updatedRow.start_date.trim() : '';
     if (nextStart.length > 0 && nextStart !== prevStart) {
       scheduleBackground(c, dispatchCalendarSync(c.env, updatedRow));
+    }
+
+    const syncSource = (c.req.header('X-Sync-Source') ?? '').trim().toLowerCase();
+    if (syncSource !== 'google-tasks') {
+      const prevTarget = normalizeDatePrefix(existingRow.target_date);
+      const nextTarget = normalizeDatePrefix(updatedRow.target_date);
+      const prevTitle = buildWorkOrderDisplayTitle(existingRow);
+      const nextTitle = buildWorkOrderDisplayTitle(updatedRow);
+      const prevStatus = typeof existingRow.status === 'string' ? existingRow.status.trim() : '';
+      const nextStatus = typeof updatedRow.status === 'string' ? updatedRow.status.trim() : '';
+
+      if (nextTarget.length > 0 && (nextTarget !== prevTarget || nextTitle !== prevTitle || nextStatus !== prevStatus)) {
+        scheduleBackground(c, dispatchTargetTaskSync(c.env, updatedRow, 'upsert'));
+      } else if (prevTarget.length > 0 && nextTarget.length === 0) {
+        scheduleBackground(c, dispatchTargetTaskSync(c.env, updatedRow, 'clear'));
+      }
     }
   }
 
@@ -498,13 +568,21 @@ export async function deleteRecordHandler(c: Context<AppBindings>) {
     return c.json({ ok: false, error: `Unknown table or project: ${param}` }, 404);
   }
 
-  const existing = await c.env.DB.prepare(`SELECT id FROM ${schema.table} WHERE id = ?`)
+  const existing = await c.env.DB.prepare(`SELECT * FROM ${schema.table} WHERE id = ?`)
     .bind(id)
-    .first<{ id: string }>();
+    .first<DbRow>();
   if (!existing) {
     return c.json({ ok: false, error: 'Record not found' }, 404);
   }
 
   await c.env.DB.prepare(`DELETE FROM ${schema.table} WHERE id = ?`).bind(id).run();
+
+  if (
+    schema.table === 'work_orders' &&
+    normalizeDatePrefix(existing.target_date).length > 0
+  ) {
+    scheduleBackground(c, dispatchTargetTaskSync(c.env, existing, 'clear'));
+  }
+
   return c.json({ ok: true, deleted: true, id });
 }

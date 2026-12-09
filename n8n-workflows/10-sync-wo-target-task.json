@@ -1,0 +1,525 @@
+{
+  "name": "[Vent-CRM] Sync Work Order Target Date to Google Tasks",
+  "description": "Upserts or deletes a vEnt — <WO> — target Google Task whenever a vEnt CRM work order Target Date changes.",
+  "active": false,
+  "tags": [
+    {
+      "name": "vent-crm"
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "86edb20a-dbd4-405e-9ea5-9e27a618a160",
+      "name": "Sync Target Task Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        192
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sync-wo-target-task",
+        "authentication": "none",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "968123ab-84fa-478a-b784-c03c11d3ad4b",
+      "name": "Verify Webhook Secret",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        192
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "secret-check",
+              "leftValue": "={{ $json.headers?.[\"x-webhook-secret\"] ?? $json.headers?.[\"X-Webhook-Secret\"] ?? \"\" }}",
+              "rightValue": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"__UNCONFIGURED_SECRET__\" }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "7131f93f-0189-46a4-89e0-936f44e71f08",
+      "name": "Normalize Target Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        224
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst body = input.body ?? input;\nconst workOrderId = String(body.workOrderId || \"\").trim();\nconst customer = String(body.customer || \"\").trim();\nconst vehicle = String(body.vehicle || \"\").trim();\nconst status = String(body.status || \"\").trim();\nconst rawTitle = String(body.woTitle || body.title || \"\").trim();\nconst displayTitle = rawTitle || [vehicle, customer].filter(Boolean).join(\" - \") || \"Work Order\";\nconst taskTitle = \"vEnt — \" + displayTitle + \" — target\";\nconst dateMatch = String(body.targetDate || \"\").trim().match(/^(\\d{4}-\\d{2}-\\d{2})/);\nconst targetYmd = dateMatch ? dateMatch[1] : \"\";\nconst dueDateIso = targetYmd ? (targetYmd + \"T00:00:00.000Z\") : \"\";\nconst action = (body.action === \"clear\" || !targetYmd) ? \"clear\" : \"upsert\";\nconst lowerStatus = status.toLowerCase();\nconst taskStatus = (lowerStatus === \"completed\" || lowerStatus === \"cancelled\") ? \"completed\" : \"needsAction\";\nconst notes = [\n  workOrderId ? (\"Work Order ID: \" + workOrderId) : \"\",\n  customer ? (\"Customer: \" + customer) : \"\",\n  vehicle ? (\"Vehicle: \" + vehicle) : \"\",\n  status ? (\"Status: \" + status) : \"\",\n].filter(Boolean).join(\"\\n\");\nreturn [{ json: { workOrderId, displayTitle, taskTitle, targetYmd, dueDateIso, action, taskStatus, notes } }];"
+      }
+    },
+    {
+      "id": "418642f9-f933-4296-af6a-62e9f6ebd7fb",
+      "name": "List Google Tasks",
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [
+        720,
+        224
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "getAll",
+        "task": "={{ $env.VENT_CRM_GOOGLE_TASKLIST_ID || \"MDczNzE4OTE0MDAyNjAwNzY0Njk6MDow\" }}",
+        "returnAll": true,
+        "additionalFields": {
+          "showCompleted": true,
+          "showHidden": true
+        }
+      },
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "id": "f80b3945-e134-467d-988e-0a3e5f1e2b0d",
+      "name": "Match Target Task",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        224
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const payload = $(\"Normalize Target Payload\").first().json;\nconst items = $input.all().map((i) => i.json).filter((t) => t && t.id);\nconst targetTitleLower = String(payload.taskTitle || \"\").trim().toLowerCase();\nconst isTargetTitle = (t) => /[—–-]\\s*target$/i.test(String(t.title || \"\").trim());\nlet match = null;\nif (payload.workOrderId) {\n  match = items.find((t) => String(t.notes || \"\").includes(\"Work Order ID: \" + payload.workOrderId) && isTargetTitle(t)) || null;\n}\nif (!match && targetTitleLower) {\n  match = items.find((t) => String(t.title || \"\").trim().toLowerCase() === targetTitleLower) || null;\n}\nreturn [{ json: { ...payload, found: Boolean(match?.id), taskId: match?.id || \"\" } }];"
+      }
+    },
+    {
+      "id": "03319c7b-fc94-4582-b2ba-d841214d6e16",
+      "name": "Clear Target Date?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "is-clear",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "clear",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "a146867f-abf3-4cff-bb78-745c23b87622",
+      "name": "Task Exists to Delete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "found-delete",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "2a159cc5-b36a-4c1b-9174-1b56e5a08f89",
+      "name": "Delete Target Task",
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        128
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "delete",
+        "task": "={{ $env.VENT_CRM_GOOGLE_TASKLIST_ID || \"MDczNzE4OTE0MDAyNjAwNzY0Njk6MDow\" }}",
+        "taskId": "={{ $json.taskId }}"
+      },
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "id": "4688e32d-723d-410a-a02d-fc7881b8a99b",
+      "name": "Respond Target Deleted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1696,
+        128
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"deleted\", taskId: $(\"Match Target Task\").first().json.taskId }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "850556cc-604b-4c91-b401-260a89618855",
+      "name": "Respond Target Noop",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1472,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": true, \"action\": \"noop\" }",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "f2f736ab-0f87-46cd-be68-27e490b9d298",
+      "name": "Task Exists to Update?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        416
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "found-upsert",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "aae5ac7a-d36d-4c53-ae80-9c6e0d64da93",
+      "name": "Update Target Task",
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        320
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "update",
+        "task": "={{ $env.VENT_CRM_GOOGLE_TASKLIST_ID || \"MDczNzE4OTE0MDAyNjAwNzY0Njk6MDow\" }}",
+        "taskId": "={{ $json.taskId }}",
+        "updateFields": {
+          "title": "={{ $json.taskTitle }}",
+          "dueDate": "={{ $json.dueDateIso }}",
+          "notes": "={{ $json.notes }}",
+          "status": "={{ $json.taskStatus }}"
+        }
+      },
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "id": "abb18a1a-994e-4fa8-8198-de8976feb4be",
+      "name": "Respond Target Updated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1696,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"updated\", taskId: $json.id || \"\", title: $json.title || \"\", due: $json.due || \"\" }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "dea754f5-dc21-4870-ac99-d41e11abe07c",
+      "name": "Create Target Task",
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        512
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "task": "={{ $env.VENT_CRM_GOOGLE_TASKLIST_ID || \"MDczNzE4OTE0MDAyNjAwNzY0Njk6MDow\" }}",
+        "title": "={{ $json.taskTitle }}",
+        "additionalFields": {
+          "dueDate": "={{ $json.dueDateIso }}",
+          "notes": "={{ $json.notes }}",
+          "status": "={{ $json.taskStatus }}"
+        }
+      },
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "id": "2319a43d-e503-429a-ab66-02c9b90e86f5",
+      "name": "Respond Target Created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1696,
+        512
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"created\", taskId: $json.id || \"\", title: $json.title || \"\", due: $json.due || \"\" }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "2a3b25d4-70cb-463b-85ad-250a9e16fb96",
+      "name": "Respond 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        608,
+        288
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Unauthorized\" }",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Sync Target Task Webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify Webhook Secret",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Webhook Secret": {
+      "main": [
+        [
+          {
+            "node": "Normalize Target Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 401 Unauthorized",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Target Payload": {
+      "main": [
+        [
+          {
+            "node": "List Google Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Google Tasks": {
+      "main": [
+        [
+          {
+            "node": "Match Target Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match Target Task": {
+      "main": [
+        [
+          {
+            "node": "Clear Target Date?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Target Date?": {
+      "main": [
+        [
+          {
+            "node": "Task Exists to Delete?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Task Exists to Update?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task Exists to Delete?": {
+      "main": [
+        [
+          {
+            "node": "Delete Target Task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Target Noop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Target Task": {
+      "main": [
+        [
+          {
+            "node": "Respond Target Deleted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task Exists to Update?": {
+      "main": [
+        [
+          {
+            "node": "Update Target Task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Target Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Target Task": {
+      "main": [
+        [
+          {
+            "node": "Respond Target Updated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Target Task": {
+      "main": [
+        [
+          {
+            "node": "Respond Target Created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

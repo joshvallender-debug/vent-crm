@@ -13,7 +13,11 @@ const LEGACY_FLOW_ID_TO_SLUG: Record<string, string> = {
   '01M6MFNETPY65K935BAG2NRBTK': 'read-client-message',
 };
 
-const KNOWN_SLUGS = new Set(Object.values(LEGACY_FLOW_ID_TO_SLUG));
+const KNOWN_SLUGS = new Set([
+  ...Object.values(LEGACY_FLOW_ID_TO_SLUG),
+  'sync-wo-calendar',
+  'sync-wo-target-task',
+]);
 
 const CLIENT_MESSAGE_KEYS = [
   'customer_name',

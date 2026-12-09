@@ -1,0 +1,211 @@
+{
+  "name": "[Vent-CRM] Pull Target Date Updates from Google Tasks",
+  "description": "Polls Google Tasks every 2 minutes for vEnt — <WO> — target due date edits and syncs newer changes back to vEnt CRM without echo loops.",
+  "active": false,
+  "tags": [
+    {
+      "name": "vent-crm"
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "f758872f-439a-4ee8-b0e4-f777328ffdee",
+      "name": "Poll Google Tasks Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "730c885e-4df0-4af3-9690-6c3ed7568130",
+      "name": "Fetch Google Tasks",
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [
+        272,
+        128
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "getAll",
+        "task": "={{ $env.VENT_CRM_GOOGLE_TASKLIST_ID || \"MDczNzE4OTE0MDAyNjAwNzY0Njk6MDow\" }}",
+        "returnAll": true,
+        "additionalFields": {
+          "showCompleted": true,
+          "showHidden": false
+        }
+      },
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "name": "Google Tasks account"
+        }
+      }
+    },
+    {
+      "id": "2b85c6e1-ae8a-43a5-a754-9126e092c20c",
+      "name": "Fetch CRM Work Orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        128
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/records/work_orders\" }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Webhook-Secret",
+              "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}"
+            },
+            {
+              "name": "CF-Access-Client-Id",
+              "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}"
+            },
+            {
+              "name": "CF-Access-Client-Secret",
+              "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "86e972e5-ddef-4a76-a410-ade20218c323",
+      "name": "Compute Target Date Updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        128
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const tasks = $(\"Fetch Google Tasks\").all().map((i) => i.json).filter((t) => t && t.id);\nconst woRecords = $(\"Fetch CRM Work Orders\").first().json.records || [];\n\nconst woById = new Map();\nconst titleCounts = new Map();\nconst woByTitle = new Map();\n\nfor (const wo of woRecords) {\n  if (!wo || !wo.id) continue;\n  woById.set(String(wo.id), wo);\n  const title = String(wo.title || \"\").trim().toLowerCase();\n  const veh = String(wo.fieldValues?.[\"/attributes/@woveh\"] || \"\").trim();\n  const cust = String(wo.fieldValues?.[\"/attributes/@wocust\"] || \"\").trim();\n  const fallback = [veh, cust].filter(Boolean).join(\" - \").toLowerCase();\n  for (const key of [title, fallback].filter(Boolean)) {\n    titleCounts.set(key, (titleCounts.get(key) || 0) + 1);\n    woByTitle.set(key, wo);\n  }\n}\n\nconst updates = [];\nfor (const task of tasks) {\n  const title = String(task.title || \"\").trim();\n  const titleMatch = title.match(/^vEnt\\s*[—–-]\\s*(.+?)\\s*[—–-]\\s*target$/i);\n  if (!titleMatch) continue;\n\n  const notes = String(task.notes || \"\");\n  const idMatch = notes.match(/Work Order ID:\\s*([^\\r\\n]+)/i);\n  let wo = idMatch ? (woById.get(idMatch[1].trim()) || null) : null;\n\n  if (!wo) {\n    const mid = titleMatch[1].trim().toLowerCase();\n    if (titleCounts.get(mid) === 1) {\n      wo = woByTitle.get(mid) || null;\n    }\n  }\n  if (!wo) continue;\n\n  const taskDueMatch = String(task.due || \"\").trim().match(/^(\\d{4}-\\d{2}-\\d{2})/);\n  const taskDueYmd = taskDueMatch ? taskDueMatch[1] : \"\";\n  const crmTargetMatch = String(wo.fieldValues?.[\"/attributes/@tgtdt\"] || \"\").trim().match(/^(\\d{4}-\\d{2}-\\d{2})/);\n  const crmTargetYmd = crmTargetMatch ? crmTargetMatch[1] : \"\";\n\n  if (taskDueYmd === crmTargetYmd) continue;\n\n  const taskUpdatedMs = Date.parse(String(task.updated || \"\"));\n  const woUpdatedMs = Date.parse(String(wo.updatedAt || \"\"));\n  if (!Number.isFinite(taskUpdatedMs)) continue;\n  if (Number.isFinite(woUpdatedMs) && taskUpdatedMs <= woUpdatedMs) continue;\n\n  updates.push({\n    json: {\n      workOrderId: String(wo.id),\n      woTitle: String(wo.title || \"\"),\n      taskId: String(task.id),\n      prevTargetYmd: crmTargetYmd,\n      nextTargetYmd: taskDueYmd,\n      patchBody: {\n        \"/attributes/@tgtdt\": taskDueYmd ? (taskDueYmd + \"T00:00:00.000Z\") : \"\",\n      },\n    },\n  });\n}\n\nreturn updates;"
+      }
+    },
+    {
+      "id": "6e152a72-36d5-4050-9b2a-e863bc23358a",
+      "name": "Patch Work Order Target Date",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        944,
+        128
+      ],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/records/work_orders/\" + encodeURIComponent($json.workOrderId) }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Webhook-Secret",
+              "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}"
+            },
+            {
+              "name": "X-Sync-Source",
+              "value": "google-tasks"
+            },
+            {
+              "name": "CF-Access-Client-Id",
+              "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}"
+            },
+            {
+              "name": "CF-Access-Client-Secret",
+              "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.patchBody) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Poll Google Tasks Schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch Google Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Google Tasks": {
+      "main": [
+        [
+          {
+            "node": "Fetch CRM Work Orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch CRM Work Orders": {
+      "main": [
+        [
+          {
+            "node": "Compute Target Date Updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Target Date Updates": {
+      "main": [
+        [
+          {
+            "node": "Patch Work Order Target Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
