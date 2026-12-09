@@ -1,0 +1,209 @@
+{
+  "name": "[Vent-CRM] Process Service Procedure PDF",
+  "description": "Extracts service procedure PDFs, runs Open WebUI parts/torque analysis, uploads to R2, and updates the CRM work order.",
+  "active": false,
+  "tags": [{ "name": "vent-crm" }],
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "a9be077f-049c-4af8-b60b-c2af88957511",
+      "name": "Process Procedure Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 96],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "process-service-procedure",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": { "binaryPropertyName": "procedureFile" }
+      }
+    },
+    {
+      "id": "f283f699-ad4e-41cc-a2d2-fbe651aa4dcf",
+      "name": "Verify Webhook Secret",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [224, 96],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "secret-check",
+              "leftValue": "={{ $json.headers?.[\"x-webhook-secret\"] ?? $json.headers?.[\"X-Webhook-Secret\"] ?? \"\" }}",
+              "rightValue": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"__UNCONFIGURED_SECRET__\" }}",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "ffe87a93-2dcf-4708-8547-74c84ae28239",
+      "name": "Extract PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [496, 128],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "procedureFile",
+        "options": { "keepSource": "both", "joinPages": true }
+      }
+    },
+    {
+      "id": "793ef87c-2219-4c6f-9d9e-e0b2ceb24ee9",
+      "name": "Upload PDF to CRM Media",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [720, 128],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/media\" }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Webhook-Secret", "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}" },
+            { "name": "X-Filename", "value": "={{ $(\"Process Procedure Webhook\").first().json.body?.procedureName || \"procedure.pdf\" }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "procedureFile",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "e8fd5e07-3105-4715-bc82-5b2a6c271c1d",
+      "name": "Fetch Work Order",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1024, 128],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/records/work_orders/\" + encodeURIComponent($(\"Process Procedure Webhook\").first().json.body?.workOrderId || \"\") }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Webhook-Secret", "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "f6fd510b-cbec-450c-bba6-cad89a5c3118",
+      "name": "Analyze Procedure via Open WebUI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1248, 128],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.OPENWEBUI_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/chat/completions\" }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "={{ \"Bearer \" + ($env.OPENWEBUI_API_KEY || \"\") }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.OPENWEBUI_MODEL || \"gpt-4o\", temperature: 0, messages: [{ role: \"system\", content: \"You are an expert automotive service parts analyst. Review the uploaded service procedure for the exact vehicle. Return ONLY a valid JSON object with keys: parts (array of {desc, pn, cost} for the primary part plus every required gasket, seal, O-ring, fluid, lubricant, one-time-use fastener, clip, filter, and shop supply; do not invent part numbers or prices — use empty string and 0 when unknown), torque_specs (array of strings), and labor_notes (string). No markdown.\" }, { role: \"user\", content: \"Vehicle: \" + ($(\"Process Procedure Webhook\").first().json.body?.vehicle || \"\") + \"\\nProcedure Name: \" + ($(\"Process Procedure Webhook\").first().json.body?.procedureName || \"\") + \"\\n\\nProcedure Text:\\n\" + String($(\"Extract PDF Text\").first().json.text || \"\").slice(0, 24000) }] }) }}",
+        "options": { "timeout": 90000, "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "53a38ece-5de7-4bab-ab66-a8255fd4fcf5",
+      "name": "Build Work Order Patch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1472, 128],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const wh = $(\"Process Procedure Webhook\").first().json.body || {};\nconst extracted = $(\"Extract PDF Text\").first().json || {};\nconst media = $(\"Upload PDF to CRM Media\").first().json || {};\nconst woResp = $(\"Fetch Work Order\").first().json || {};\nconst llmResp = $(\"Analyze Procedure via Open WebUI\").first().json || {};\n\nconst rawText = String(llmResp.choices?.[0]?.message?.content || \"{}\").trim();\nconst cleaned = rawText.replace(/^\\`\\`\\`(?:json)?\\s*/i, \"\").replace(/\\`\\`\\`$/i, \"\").trim();\nlet parsed = { parts: [], torque_specs: [], labor_notes: \"\" };\ntry {\n  const obj = JSON.parse(cleaned);\n  if (Array.isArray(obj)) {\n    parsed.parts = obj;\n  } else if (obj && typeof obj === \"object\") {\n    parsed = {\n      parts: Array.isArray(obj.parts) ? obj.parts : [],\n      torque_specs: Array.isArray(obj.torque_specs) ? obj.torque_specs : [],\n      labor_notes: typeof obj.labor_notes === \"string\" ? obj.labor_notes : \"\",\n    };\n  }\n} catch {}\n\nconst normalizedParts = parsed.parts\n  .filter((p) => p && typeof p.desc === \"string\" && p.desc.trim())\n  .map((p) => ({\n    desc: String(p.desc).trim(),\n    pn: typeof p.pn === \"string\" ? p.pn.trim() : \"\",\n    cost: Number.isFinite(Number(p.cost)) ? Number(p.cost) : 0,\n  }));\n\nconst fv = woResp.record?.fieldValues || {};\nlet existingAtt = [];\ntry { existingAtt = JSON.parse(fv[\"/attributes/@woatt\"] || \"[]\"); } catch { existingAtt = []; }\nif (!Array.isArray(existingAtt)) existingAtt = [];\n\nif (media.url && !existingAtt.some((a) => a && a.url === media.url)) {\n  existingAtt.push({\n    name: media.filename || wh.procedureName || \"procedure.pdf\",\n    url: media.url,\n    mimeType: media.contentType || \"application/pdf\",\n    size: Number(media.size || 0),\n  });\n}\n\nlet existingParts = [];\ntry { existingParts = JSON.parse(fv[\"/attributes/@woparts\"] || \"[]\"); } catch { existingParts = []; }\nif (!Array.isArray(existingParts)) existingParts = [];\n\nconst mergedParts = [...existingParts];\nfor (const np of normalizedParts) {\n  if (!mergedParts.some((ep) => String(ep.desc || \"\").toLowerCase() === np.desc.toLowerCase())) {\n    mergedParts.push(np);\n  }\n}\n\nconst existingProc = String(fv[\"/attributes/@woproc\"] || \"\").trim();\nconst procSummary = [\n  \"Procedure: \" + (wh.procedureName || \"Uploaded PDF\"),\n  parsed.torque_specs.length ? (\"Torque Specs:\\n- \" + parsed.torque_specs.join(\"\\n- \")) : \"\",\n  parsed.labor_notes ? (\"Labor Notes: \" + parsed.labor_notes) : \"\",\n].filter(Boolean).join(\"\\n\");\nconst nextProc = existingProc ? (existingProc + \"\\n\\n\" + procSummary) : procSummary;\n\nreturn [{\n  json: {\n    workOrderId: String(wh.workOrderId || \"\"),\n    mediaUrl: String(media.url || \"\"),\n    partsCount: normalizedParts.length,\n    patchBody: {\n      \"/attributes/@woatt\": JSON.stringify(existingAtt),\n      \"/attributes/@woai\": JSON.stringify(normalizedParts),\n      \"/attributes/@woparts\": JSON.stringify(mergedParts),\n      \"/attributes/@woext\": String(extracted.text || \"\").slice(0, 50000),\n      \"/attributes/@woproc\": nextProc,\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "f48d7b79-857c-421f-976d-839d6f7d9e8c",
+      "name": "Patch Work Order in CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1696, 128],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/records/work_orders/\" + encodeURIComponent($json.workOrderId) }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Webhook-Secret", "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.patchBody) }}",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "9abf0a80-2cbb-4d5c-a278-b34468ebc2d7",
+      "name": "Respond Procedure Processed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1920, 128],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, workOrderId: $(\"Build Work Order Patch\").first().json.workOrderId, mediaUrl: $(\"Build Work Order Patch\").first().json.mediaUrl, partsCount: $(\"Build Work Order Patch\").first().json.partsCount }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "431a64a9-7ea8-4fbb-b29a-ef3082ebd037",
+      "name": "Respond 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [608, 192],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Unauthorized\" }",
+        "options": { "responseCode": 401 }
+      }
+    }
+  ],
+  "connections": {
+    "Process Procedure Webhook": { "main": [[{ "node": "Verify Webhook Secret", "type": "main", "index": 0 }]] },
+    "Verify Webhook Secret": {
+      "main": [
+        [{ "node": "Extract PDF Text", "type": "main", "index": 0 }],
+        [{ "node": "Respond 401 Unauthorized", "type": "main", "index": 0 }]
+      ]
+    },
+    "Extract PDF Text": { "main": [[{ "node": "Upload PDF to CRM Media", "type": "main", "index": 0 }]] },
+    "Upload PDF to CRM Media": { "main": [[{ "node": "Fetch Work Order", "type": "main", "index": 0 }]] },
+    "Fetch Work Order": { "main": [[{ "node": "Analyze Procedure via Open WebUI", "type": "main", "index": 0 }]] },
+    "Analyze Procedure via Open WebUI": { "main": [[{ "node": "Build Work Order Patch", "type": "main", "index": 0 }]] },
+    "Build Work Order Patch": { "main": [[{ "node": "Patch Work Order in CRM", "type": "main", "index": 0 }]] },
+    "Patch Work Order in CRM": { "main": [[{ "node": "Respond Procedure Processed", "type": "main", "index": 0 }]] }
+  }
+}

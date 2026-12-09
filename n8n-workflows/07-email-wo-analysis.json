@@ -1,0 +1,114 @@
+{
+  "name": "[Vent-CRM] Email Work Order Analysis",
+  "description": "Sends formatted vEnt CRM work order analysis prompts and summaries via native Gmail OAuth2.",
+  "active": false,
+  "tags": [{ "name": "vent-crm" }],
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "2c188ce7-264b-4305-935e-540bc2e3daff",
+      "name": "Email Analysis Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 96],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "email-wo-analysis",
+        "authentication": "none",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "dbe38e94-9151-4a8b-8990-4cc16b2ba74c",
+      "name": "Verify Webhook Secret",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [224, 96],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "secret-check",
+              "leftValue": "={{ $json.headers?.[\"x-webhook-secret\"] ?? $json.headers?.[\"X-Webhook-Secret\"] ?? \"\" }}",
+              "rightValue": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"__UNCONFIGURED_SECRET__\" }}",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "945c65a4-59ed-4141-915d-91506d1018cc",
+      "name": "Prepare Analysis Email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [448, 0],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            { "id": "recipient", "name": "recipient", "value": "={{ $env.VENT_CRM_ALERT_EMAIL || \"josh.vallender@gmail.com\" }}", "type": "string" },
+            { "id": "subject", "name": "subject", "value": "={{ ($json.body?.subject ?? $json.subject ?? \"\").trim() || \"Analysis\" }}", "type": "string" },
+            { "id": "emailBody", "name": "emailBody", "value": "={{ $json.body?.emailBody ?? $json.emailBody ?? \"\" }}", "type": "string" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ebcc41ff-46a1-4941-bce0-d1d8831e778f",
+      "name": "Send Analysis via Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [672, 0],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "authentication": "oAuth2",
+        "sendTo": "={{ $json.recipient }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.emailBody }}",
+        "options": { "appendAttribution": false }
+      },
+      "credentials": { "gmailOAuth2": { "name": "Gmail account" } }
+    },
+    {
+      "id": "94dfffe2-64a3-41ca-aa0b-e5dead50b179",
+      "name": "Respond Email Sent",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [896, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, messageId: $json.id || \"\", recipient: $(\"Prepare Analysis Email\").first().json.recipient }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "26e04a46-fdf2-485c-859a-d4cdee3fc957",
+      "name": "Respond 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [448, 192],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Unauthorized\" }",
+        "options": { "responseCode": 401 }
+      }
+    }
+  ],
+  "connections": {
+    "Email Analysis Webhook": { "main": [[{ "node": "Verify Webhook Secret", "type": "main", "index": 0 }]] },
+    "Verify Webhook Secret": {
+      "main": [
+        [{ "node": "Prepare Analysis Email", "type": "main", "index": 0 }],
+        [{ "node": "Respond 401 Unauthorized", "type": "main", "index": 0 }]
+      ]
+    },
+    "Prepare Analysis Email": { "main": [[{ "node": "Send Analysis via Gmail", "type": "main", "index": 0 }]] },
+    "Send Analysis via Gmail": { "main": [[{ "node": "Respond Email Sent", "type": "main", "index": 0 }]] }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "[Vent-CRM] Create Google Task from Work Order",
+  "description": "Creates a Google Task from a vEnt CRM work order action via native Google Tasks OAuth2.",
+  "active": false,
+  "tags": [{ "name": "vent-crm" }],
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "122fd61c-74a0-4308-bc6d-29bc70388635",
+      "name": "Create Google Task Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 96],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "create-wo-google-task",
+        "authentication": "none",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "b93765fc-0217-4ee7-8119-d1142ebfbf56",
+      "name": "Verify Webhook Secret",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [224, 96],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "secret-check",
+              "leftValue": "={{ $json.headers?.[\"x-webhook-secret\"] ?? $json.headers?.[\"X-Webhook-Secret\"] ?? \"\" }}",
+              "rightValue": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"__UNCONFIGURED_SECRET__\" }}",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "f29ca751-98b8-41d1-a293-f6303f5b4969",
+      "name": "Format Task Details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [448, 0],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "taskTitle",
+              "name": "taskTitle",
+              "value": "={{ \"vEnt — \" + ($json.body?.woTitle ?? $json.woTitle ?? \"Work Order\") + (($json.body?.taskType ?? $json.taskType) ? (\" — \" + ($json.body?.taskType ?? $json.taskType)) : \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "notes",
+              "name": "notes",
+              "value": "={{ [($json.body?.customer ?? $json.customer) ? (\"Customer: \" + ($json.body?.customer ?? $json.customer)) : \"\", ($json.body?.vehicle ?? $json.vehicle) ? (\"Vehicle: \" + ($json.body?.vehicle ?? $json.vehicle)) : \"\", ($json.body?.notes ?? $json.notes ?? \"\")].filter(Boolean).join(\"\\n\") }}",
+              "type": "string"
+            },
+            {
+              "id": "dueDate",
+              "name": "dueDate",
+              "value": "={{ $json.body?.dueDate ?? $json.dueDate ?? \"\" }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "27808cc2-15e3-46e4-a373-e0c9b192225e",
+      "name": "Create Google Task",
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [672, 0],
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "task": "={{ $env.VENT_CRM_GOOGLE_TASKLIST_ID || \"@default\" }}",
+        "title": "={{ $json.taskTitle }}",
+        "additionalFields": {
+          "notes": "={{ $json.notes }}",
+          "dueDate": "={{ $json.dueDate }}"
+        }
+      },
+      "credentials": { "googleTasksOAuth2Api": { "name": "Google Tasks account" } }
+    },
+    {
+      "id": "62ac6d04-fe08-4c9f-846d-a2efa063ebe6",
+      "name": "Respond Task Created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [896, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, taskId: $json.id || \"\", title: $json.title || \"\" }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "682bacdd-5d0c-40d3-9439-d92644e4858d",
+      "name": "Respond 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [448, 192],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Unauthorized\" }",
+        "options": { "responseCode": 401 }
+      }
+    }
+  ],
+  "connections": {
+    "Create Google Task Webhook": { "main": [[{ "node": "Verify Webhook Secret", "type": "main", "index": 0 }]] },
+    "Verify Webhook Secret": {
+      "main": [
+        [{ "node": "Format Task Details", "type": "main", "index": 0 }],
+        [{ "node": "Respond 401 Unauthorized", "type": "main", "index": 0 }]
+      ]
+    },
+    "Format Task Details": { "main": [[{ "node": "Create Google Task", "type": "main", "index": 0 }]] },
+    "Create Google Task": { "main": [[{ "node": "Respond Task Created", "type": "main", "index": 0 }]] }
+  }
+}

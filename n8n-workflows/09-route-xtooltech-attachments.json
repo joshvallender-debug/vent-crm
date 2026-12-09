@@ -1,0 +1,207 @@
+{
+  "name": "[Vent-CRM] Route XTooltech Diagnostic Attachments",
+  "description": "Monitors Gmail for XTooltech diagnostic PDFs, matches open CRM work orders by VIN/vehicle, uploads to R2, and attaches to @woatt.",
+  "active": false,
+  "tags": [{ "name": "vent-crm" }],
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "cefe77b2-3ded-4412-bba5-4ae2b5332a76",
+      "name": "XTooltech Diagnostic Email Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0],
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyX", "value": 5, "unit": "minutes" }] },
+        "authentication": "oAuth2",
+        "event": "messageReceived",
+        "simple": false,
+        "maxResults": 10,
+        "filters": { "q": "from:noreply@service.xtooltech.com has:attachment", "readStatus": "unread" },
+        "options": { "downloadAttachments": true, "dataPropertyAttachmentsPrefixName": "attachment_" }
+      },
+      "credentials": { "gmailOAuth2": { "name": "Gmail account" } }
+    },
+    {
+      "id": "4c8392ab-3894-4f9b-9419-ccaf87ce32a4",
+      "name": "Extract Diagnostic PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [272, 128],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "attachment_0",
+        "options": { "keepSource": "both", "joinPages": true }
+      }
+    },
+    {
+      "id": "866d6c42-3cc7-4488-ade2-15ebc659040b",
+      "name": "Fetch CRM Work Orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [496, 128],
+      "executeOnce": true,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/records/work_orders\" }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Webhook-Secret", "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "b0989493-e6a6-4cde-bfcd-574f853bbb57",
+      "name": "Fetch CRM Vehicles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [720, 128],
+      "executeOnce": true,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/records/vehicles\" }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Webhook-Secret", "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "7fb5930c-3a1d-40bb-8f3c-0e8c90f4b001",
+      "name": "Match Open Work Order",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [944, 128],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const emailItems = $(\"Extract Diagnostic PDF Text\").all();\nconst woRecords = $(\"Fetch CRM Work Orders\").first().json.records || [];\nconst vehRecords = $(\"Fetch CRM Vehicles\").first().json.records || [];\nconst closedStatuses = new Set([\"completed\", \"cancelled\"]);\n\nconst openWos = woRecords\n  .filter((w) => !closedStatuses.has(String(w.fieldValues?.[\"/attributes/@wostatus\"] || \"\").toLowerCase()))\n  .sort((a, b) => String(b.updatedAt || \"\").localeCompare(String(a.updatedAt || \"\")));\n\nconst results = [];\nfor (let idx = 0; idx < emailItems.length; idx++) {\n  const emailItem = emailItems[idx];\n  const triggerItem = $(\"XTooltech Diagnostic Email Trigger\").all()[idx] || emailItem;\n  const pdfText = String(emailItem.json?.text || \"\");\n  const subject = String(triggerItem.json?.subject || \"\");\n  const combined = (subject + \"\\n\" + pdfText).toUpperCase();\n\n  const vinMatches = combined.match(/\\b[A-HJ-NPR-Z0-9]{17}\\b/g) || [];\n  let matchedWo = null;\n  let matchedVin = \"\";\n\n  for (const vin of vinMatches) {\n    const direct = openWos.find((w) => String(w.fieldValues?.[\"/attributes/@wovin\"] || \"\").toUpperCase() === vin);\n    if (direct) { matchedWo = direct; matchedVin = vin; break; }\n    const veh = vehRecords.find((v) => String(v.fieldValues?.[\"/attributes/@vin\"] || \"\").toUpperCase() === vin);\n    if (veh) {\n      const byVeh = openWos.find((w) => String(w.fieldValues?.[\"/attributes/@woveh\"] || \"\").toUpperCase() === String(veh.title || \"\").toUpperCase());\n      if (byVeh) { matchedWo = byVeh; matchedVin = vin; break; }\n    }\n  }\n\n  if (!matchedWo) {\n    matchedWo = openWos.find((w) => {\n      const vehTitle = String(w.fieldValues?.[\"/attributes/@woveh\"] || \"\").trim().toUpperCase();\n      return vehTitle.length >= 6 && combined.includes(vehTitle);\n    }) || null;\n  }\n\n  const binaryObj = emailItem.binary || triggerItem.binary || {};\n  const attachmentKey = Object.keys(binaryObj).find((k) => k.startsWith(\"attachment_\")) || \"attachment_0\";\n  const fileMeta = binaryObj[attachmentKey];\n\n  results.push({\n    json: {\n      matched: Boolean(matchedWo && fileMeta),\n      emailId: String(triggerItem.json?.id || \"\"),\n      workOrderId: matchedWo ? String(matchedWo.id) : \"\",\n      matchedVin,\n      existingAttachments: matchedWo ? String(matchedWo.fieldValues?.[\"/attributes/@woatt\"] || \"[]\") : \"[]\",\n      attachmentKey,\n      filename: fileMeta?.fileName || \"xtooltech-diagnostic.pdf\",\n      mimeType: fileMeta?.mimeType || \"application/pdf\",\n    },\n    binary: fileMeta ? { attachment_0: fileMeta } : undefined,\n  });\n}\nreturn results;"
+      }
+    },
+    {
+      "id": "5c95ae2f-be08-42f7-a439-770d11545f00",
+      "name": "Open Work Order Matched?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [752, 0],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "matched-check",
+              "leftValue": "={{ $json.matched }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "2fd69e33-cb14-4372-9ce3-ee17e08733c2",
+      "name": "Upload Diagnostic PDF to CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1024, 128],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/media\" }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Webhook-Secret", "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}" },
+            { "name": "X-Filename", "value": "={{ $json.filename }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "attachment_0",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "2decc919-5b81-446c-b1da-a1b757f50919",
+      "name": "Append Attachment JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1248, 128],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const uploads = $input.all();\nconst matchedItems = $(\"Open Work Order Matched?\").all();\nreturn uploads.map((u, idx) => {\n  const m = matchedItems[idx]?.json || {};\n  const media = u.json || {};\n  let list = [];\n  try { list = JSON.parse(m.existingAttachments || \"[]\"); } catch { list = []; }\n  if (!Array.isArray(list)) list = [];\n  if (media.url && !list.some((a) => a && a.url === media.url)) {\n    list.push({\n      name: media.filename || m.filename || \"xtooltech-diagnostic.pdf\",\n      url: media.url,\n      mimeType: media.contentType || m.mimeType || \"application/pdf\",\n      size: Number(media.size || 0),\n    });\n  }\n  return {\n    json: {\n      emailId: m.emailId,\n      workOrderId: m.workOrderId,\n      patchBody: { \"/attributes/@woatt\": JSON.stringify(list) },\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "a17890b9-ae76-4937-b904-691f459d7ca9",
+      "name": "Attach Diagnostic to Work Order",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1472, 128],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ ($env.VENT_CRM_BASE_URL || \"\").replace(/\\/+$/, \"\") + \"/api/records/work_orders/\" + encodeURIComponent($json.workOrderId) }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Webhook-Secret", "value": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"\" }}" },
+            { "name": "CF-Access-Client-Id", "value": "={{ $env.CF_ACCESS_CLIENT_ID || \"\" }}" },
+            { "name": "CF-Access-Client-Secret", "value": "={{ $env.CF_ACCESS_CLIENT_SECRET || \"\" }}" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.patchBody) }}",
+        "options": { "response": { "response": { "responseFormat": "json" } } }
+      }
+    },
+    {
+      "id": "882f380c-4e0c-468a-a1e8-dffc7c503d85",
+      "name": "Mark XTooltech Email Read",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [1696, 128],
+      "parameters": {
+        "resource": "message",
+        "operation": "markAsRead",
+        "authentication": "oAuth2",
+        "messageId": "={{ $(\"Append Attachment JSON\").item.json.emailId }}"
+      },
+      "credentials": { "gmailOAuth2": { "name": "Gmail account" } }
+    }
+  ],
+  "connections": {
+    "XTooltech Diagnostic Email Trigger": { "main": [[{ "node": "Extract Diagnostic PDF Text", "type": "main", "index": 0 }]] },
+    "Extract Diagnostic PDF Text": { "main": [[{ "node": "Fetch CRM Work Orders", "type": "main", "index": 0 }]] },
+    "Fetch CRM Work Orders": { "main": [[{ "node": "Fetch CRM Vehicles", "type": "main", "index": 0 }]] },
+    "Fetch CRM Vehicles": { "main": [[{ "node": "Match Open Work Order", "type": "main", "index": 0 }]] },
+    "Match Open Work Order": { "main": [[{ "node": "Open Work Order Matched?", "type": "main", "index": 0 }]] },
+    "Open Work Order Matched?": { "main": [[{ "node": "Upload Diagnostic PDF to CRM", "type": "main", "index": 0 }]] },
+    "Upload Diagnostic PDF to CRM": { "main": [[{ "node": "Append Attachment JSON", "type": "main", "index": 0 }]] },
+    "Append Attachment JSON": { "main": [[{ "node": "Attach Diagnostic to Work Order", "type": "main", "index": 0 }]] },
+    "Attach Diagnostic to Work Order": { "main": [[{ "node": "Mark XTooltech Email Read", "type": "main", "index": 0 }]] }
+  }
+}

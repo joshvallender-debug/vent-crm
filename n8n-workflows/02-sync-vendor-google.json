@@ -1,0 +1,218 @@
+{
+  "name": "[Vent-CRM] Sync Vendor to Google Contacts",
+  "description": "Upserts a vEnt CRM vendor into Google Contacts via native OAuth2 with vendor role/type metadata.",
+  "active": false,
+  "tags": [{ "name": "vent-crm" }],
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "19649ac2-c87c-46b8-8d1e-e83c05802206",
+      "name": "Sync Vendor Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 192],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sync-vendor-google",
+        "authentication": "none",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "7ce4467b-f5f5-4984-b4ab-6755a08eb4a7",
+      "name": "Verify Webhook Secret",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [224, 192],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "secret-check",
+              "leftValue": "={{ $json.headers?.[\"x-webhook-secret\"] ?? $json.headers?.[\"X-Webhook-Secret\"] ?? \"\" }}",
+              "rightValue": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"__UNCONFIGURED_SECRET__\" }}",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "d8dc5f6d-9dec-423a-b0fd-d93cd1a66d3d",
+      "name": "Normalize Vendor Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [448, 96],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            { "id": "name", "name": "name", "value": "={{ ($json.body?.name ?? $json.name ?? \"\").trim() }}", "type": "string" },
+            { "id": "givenName", "name": "givenName", "value": "={{ (($json.body?.name ?? $json.name ?? \"\").trim().split(/\\s+/)[0]) || \"Vendor\" }}", "type": "string" },
+            { "id": "familyName", "name": "familyName", "value": "={{ ($json.body?.name ?? $json.name ?? \"\").trim().split(/\\s+/).slice(1).join(\" \") }}", "type": "string" },
+            { "id": "phone", "name": "phone", "value": "={{ ($json.body?.phone ?? $json.phone ?? \"\").trim() }}", "type": "string" },
+            { "id": "email", "name": "email", "value": "={{ ($json.body?.email ?? $json.email ?? \"\").trim() }}", "type": "string" },
+            { "id": "address", "name": "address", "value": "={{ ($json.body?.address ?? $json.address ?? \"\").trim() }}", "type": "string" },
+            { "id": "vendorType", "name": "vendorType", "value": "={{ ($json.body?.type ?? $json.body?.vtype ?? $json.type ?? \"vendor\").trim() }}", "type": "string" },
+            { "id": "searchQuery", "name": "searchQuery", "value": "={{ ($json.body?.email ?? $json.email ?? \"\").trim() || ($json.body?.phone ?? $json.phone ?? \"\").trim() || ($json.body?.name ?? $json.name ?? \"\").trim() }}", "type": "string" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1e768d95-9cf9-468f-9f7b-2f42e463fc18",
+      "name": "Search Google Contacts",
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [672, 96],
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "contact",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 20,
+        "fields": ["*"],
+        "useQuery": true,
+        "query": "={{ $json.searchQuery }}"
+      },
+      "credentials": { "googleContactsOAuth2Api": { "name": "Google Contacts account" } }
+    },
+    {
+      "id": "f538fc3b-c3af-4dd4-9640-f6f677a8d3da",
+      "name": "Match Existing Vendor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [896, 96],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const payload = $(\"Normalize Vendor Payload\").first().json;\nconst items = $input.all().map((i) => i.json).filter((c) => c && (c.contactId || c.resourceName));\nconst digits = (v) => String(v || \"\").replace(/\\D/g, \"\");\nconst targetEmail = (payload.email || \"\").toLowerCase();\nconst targetPhone = digits(payload.phone);\nconst targetName = (payload.name || \"\").toLowerCase();\nlet match = null;\nfor (const c of items) {\n  const raw = JSON.stringify(c).toLowerCase();\n  if (targetEmail && raw.includes(targetEmail)) { match = c; break; }\n  if (targetPhone && targetPhone.length >= 7 && digits(raw).includes(targetPhone)) { match = c; break; }\n  const dn = (c.names?.displayName || (Array.isArray(c.names) ? c.names[0]?.displayName : \"\") || \"\").toLowerCase();\n  if (targetName && dn === targetName) { match = c; break; }\n}\nconst contactId = match ? (match.contactId || String(match.resourceName || \"\").replace(/^people\\//, \"\")) : \"\";\nreturn [{ json: { ...payload, found: Boolean(contactId), contactId, etag: match?.etag || \"\" } }];"
+      }
+    },
+    {
+      "id": "54ee6e93-d36e-4b64-8ce6-7e412bd8e186",
+      "name": "Vendor Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [1120, 96],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "found-check",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "f5a9e8d4-2411-478f-8635-2020cca4291f",
+      "name": "Update Vendor Contact",
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [1344, 0],
+      "parameters": {
+        "resource": "contact",
+        "operation": "update",
+        "contactId": "={{ $json.contactId }}",
+        "fields": ["*"],
+        "updateFields": {
+          "etag": "={{ $json.etag }}",
+          "givenName": "={{ $json.givenName }}",
+          "familyName": "={{ $json.familyName }}",
+          "biographies": "=vEnt CRM Vendor ({{ $json.vendorType }})",
+          "companyUi": { "companyValues": [{ "name": "={{ $json.name }}", "title": "=Vendor - {{ $json.vendorType }}", "current": true }] },
+          "phoneUi": { "phoneValues": [{ "type": "work", "value": "={{ $json.phone }}" }] },
+          "emailsUi": { "emailsValues": [{ "type": "work", "value": "={{ $json.email }}" }] },
+          "addressesUi": { "addressesValues": { "type": "work", "streetAddress": "={{ $json.address }}" } }
+        }
+      },
+      "credentials": { "googleContactsOAuth2Api": { "name": "Google Contacts account" } }
+    },
+    {
+      "id": "dcbd122b-ebbe-47da-9878-339786ac25f2",
+      "name": "Respond Vendor Updated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1568, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"updated\", contactId: $json.contactId || $json.resourceName || \"\" }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "4631e562-bfa1-425f-b15d-7afb804f0542",
+      "name": "Create Vendor Contact",
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [1344, 192],
+      "parameters": {
+        "resource": "contact",
+        "operation": "create",
+        "givenName": "={{ $json.givenName }}",
+        "familyName": "={{ $json.familyName }}",
+        "additionalFields": {
+          "biographies": "=vEnt CRM Vendor ({{ $json.vendorType }})",
+          "companyUi": { "companyValues": [{ "name": "={{ $json.name }}", "title": "=Vendor - {{ $json.vendorType }}", "current": true }] },
+          "phoneUi": { "phoneValues": [{ "type": "work", "value": "={{ $json.phone }}" }] },
+          "emailsUi": { "emailsValues": [{ "type": "work", "value": "={{ $json.email }}" }] },
+          "addressesUi": { "addressesValues": { "type": "work", "streetAddress": "={{ $json.address }}" } }
+        }
+      },
+      "credentials": { "googleContactsOAuth2Api": { "name": "Google Contacts account" } }
+    },
+    {
+      "id": "a41296b7-dffc-432f-aa9b-5a6469557f48",
+      "name": "Respond Vendor Created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1568, 192],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"created\", contactId: $json.contactId || $json.resourceName || \"\" }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "6030f4f5-7a95-4758-8806-7886e3ca1741",
+      "name": "Respond 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [448, 288],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Unauthorized\" }",
+        "options": { "responseCode": 401 }
+      }
+    }
+  ],
+  "connections": {
+    "Sync Vendor Webhook": { "main": [[{ "node": "Verify Webhook Secret", "type": "main", "index": 0 }]] },
+    "Verify Webhook Secret": {
+      "main": [
+        [{ "node": "Normalize Vendor Payload", "type": "main", "index": 0 }],
+        [{ "node": "Respond 401 Unauthorized", "type": "main", "index": 0 }]
+      ]
+    },
+    "Normalize Vendor Payload": { "main": [[{ "node": "Search Google Contacts", "type": "main", "index": 0 }]] },
+    "Search Google Contacts": { "main": [[{ "node": "Match Existing Vendor", "type": "main", "index": 0 }]] },
+    "Match Existing Vendor": { "main": [[{ "node": "Vendor Exists?", "type": "main", "index": 0 }]] },
+    "Vendor Exists?": {
+      "main": [
+        [{ "node": "Update Vendor Contact", "type": "main", "index": 0 }],
+        [{ "node": "Create Vendor Contact", "type": "main", "index": 0 }]
+      ]
+    },
+    "Update Vendor Contact": { "main": [[{ "node": "Respond Vendor Updated", "type": "main", "index": 0 }]] },
+    "Create Vendor Contact": { "main": [[{ "node": "Respond Vendor Created", "type": "main", "index": 0 }]] }
+  }
+}

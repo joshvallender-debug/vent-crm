@@ -1,0 +1,14 @@
+name = "vent-crm"
+compatibility_date = "2025-02-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vent-crm-db"
+# Replace with the real Cloudflare D1 UUID once created via `wrangler d1 create vent-crm-db`
+database_id = "f11618b0-e789-4741-8ca1-46415bd87623"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "vent-crm-media"

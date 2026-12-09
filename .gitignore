@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+.wrangler/
+
+# Local secrets & environment
+.dev.vars
+.env
+.env.local
+.env.*.local
+
+# Migration source data & generated SQL seeds (contains customer PII / raw exports)
+_migration_source/
+seed*.sql
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log

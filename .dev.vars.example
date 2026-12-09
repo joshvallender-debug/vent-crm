@@ -1,0 +1,27 @@
+# Local Wrangler / Cloudflare Pages Functions environment variables
+# Copy to .dev.vars and fill in real values (never commit .dev.vars).
+
+# Runtime environment ("development" enables local dev auth fallback)
+ENVIRONMENT=development
+
+# Local development bypass identity when Cloudflare Access header is absent
+DEV_AUTH_EMAIL=staff@example.com
+
+# Cloudflare Access JWT validation (optional locally; recommended in production)
+# CF_ACCESS_TEAM_DOMAIN=https://your-team.cloudflareaccess.com
+# CF_ACCESS_AUD=your-access-application-aud-tag
+
+# Cloudflare Access Service Token for calling self-hosted tunnels (optional)
+# CF_ACCESS_CLIENT_ID=your-service-token-client-id.access
+# CF_ACCESS_CLIENT_SECRET=your-service-token-client-secret
+
+# Self-hosted n8n reachable via Cloudflare Tunnel (HTTPS, no trailing slash)
+N8N_BASE_URL=https://n8n.example.com
+N8N_WEBHOOK_SECRET=replace-with-shared-webhook-secret
+
+# Self-hosted Open WebUI reachable via Cloudflare Tunnel (HTTPS, no trailing slash)
+OPENWEBUI_BASE_URL=https://chat.example.com
+OPENWEBUI_API_KEY=replace-with-openwebui-api-key
+OPENWEBUI_MODEL=replace-with-model-id
+# Optional vision-capable model override for screenshot extraction (defaults to OPENWEBUI_MODEL)
+# OPENWEBUI_VISION_MODEL=replace-with-vision-model-id

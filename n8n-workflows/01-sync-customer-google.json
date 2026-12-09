@@ -1,0 +1,215 @@
+{
+  "name": "[Vent-CRM] Sync Customer to Google Contacts",
+  "description": "Upserts a vEnt CRM customer into Google Contacts via native OAuth2 when called by Cloudflare Pages Functions.",
+  "active": false,
+  "tags": [{ "name": "vent-crm" }],
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "b6661003-f7cc-473e-aa16-66e83f9f1809",
+      "name": "Sync Customer Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 192],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sync-customer-google",
+        "authentication": "none",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "b389954a-264d-4b6c-8ef4-6e437ecf2596",
+      "name": "Verify Webhook Secret",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [224, 192],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "secret-check",
+              "leftValue": "={{ $json.headers?.[\"x-webhook-secret\"] ?? $json.headers?.[\"X-Webhook-Secret\"] ?? \"\" }}",
+              "rightValue": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"__UNCONFIGURED_SECRET__\" }}",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "d2c61f89-0e85-432b-b756-4fde86f28b01",
+      "name": "Normalize Customer Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [448, 96],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            { "id": "name", "name": "name", "value": "={{ ($json.body?.name ?? $json.name ?? \"\").trim() }}", "type": "string" },
+            { "id": "givenName", "name": "givenName", "value": "={{ (($json.body?.name ?? $json.name ?? \"\").trim().split(/\\s+/)[0]) || \"Customer\" }}", "type": "string" },
+            { "id": "familyName", "name": "familyName", "value": "={{ ($json.body?.name ?? $json.name ?? \"\").trim().split(/\\s+/).slice(1).join(\" \") }}", "type": "string" },
+            { "id": "phone", "name": "phone", "value": "={{ ($json.body?.phone ?? $json.phone ?? \"\").trim() }}", "type": "string" },
+            { "id": "email", "name": "email", "value": "={{ ($json.body?.email ?? $json.email ?? \"\").trim() }}", "type": "string" },
+            { "id": "address", "name": "address", "value": "={{ ($json.body?.address ?? $json.address ?? \"\").trim() }}", "type": "string" },
+            { "id": "searchQuery", "name": "searchQuery", "value": "={{ ($json.body?.email ?? $json.email ?? \"\").trim() || ($json.body?.phone ?? $json.phone ?? \"\").trim() || ($json.body?.name ?? $json.name ?? \"\").trim() }}", "type": "string" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1dc8ea38-a011-41df-a3d4-c1e59fdc6730",
+      "name": "Search Google Contacts",
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [672, 96],
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "contact",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 20,
+        "fields": ["*"],
+        "useQuery": true,
+        "query": "={{ $json.searchQuery }}"
+      },
+      "credentials": { "googleContactsOAuth2Api": { "name": "Google Contacts account" } }
+    },
+    {
+      "id": "6605a73e-1dc6-4c61-9af0-123af3885780",
+      "name": "Match Existing Contact",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [896, 96],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const payload = $(\"Normalize Customer Payload\").first().json;\nconst items = $input.all().map((i) => i.json).filter((c) => c && (c.contactId || c.resourceName));\nconst digits = (v) => String(v || \"\").replace(/\\D/g, \"\");\nconst targetEmail = (payload.email || \"\").toLowerCase();\nconst targetPhone = digits(payload.phone);\nconst targetName = (payload.name || \"\").toLowerCase();\nlet match = null;\nfor (const c of items) {\n  const raw = JSON.stringify(c).toLowerCase();\n  if (targetEmail && raw.includes(targetEmail)) { match = c; break; }\n  if (targetPhone && targetPhone.length >= 7 && digits(raw).includes(targetPhone)) { match = c; break; }\n  const dn = (c.names?.displayName || (Array.isArray(c.names) ? c.names[0]?.displayName : \"\") || \"\").toLowerCase();\n  if (targetName && dn === targetName) { match = c; break; }\n}\nconst contactId = match ? (match.contactId || String(match.resourceName || \"\").replace(/^people\\//, \"\")) : \"\";\nreturn [{ json: { ...payload, found: Boolean(contactId), contactId, etag: match?.etag || \"\" } }];"
+      }
+    },
+    {
+      "id": "7a43a539-5a8d-4b2c-a9c5-a3c799644c6c",
+      "name": "Contact Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [1120, 96],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "found-check",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "c0c6ac79-2ff7-4ac2-a351-d5e48e44e0a6",
+      "name": "Update Customer Contact",
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [1344, 0],
+      "parameters": {
+        "resource": "contact",
+        "operation": "update",
+        "contactId": "={{ $json.contactId }}",
+        "fields": ["*"],
+        "updateFields": {
+          "etag": "={{ $json.etag }}",
+          "givenName": "={{ $json.givenName }}",
+          "familyName": "={{ $json.familyName }}",
+          "biographies": "vEnt CRM Customer",
+          "phoneUi": { "phoneValues": [{ "type": "mobile", "value": "={{ $json.phone }}" }] },
+          "emailsUi": { "emailsValues": [{ "type": "home", "value": "={{ $json.email }}" }] },
+          "addressesUi": { "addressesValues": { "type": "home", "streetAddress": "={{ $json.address }}" } }
+        }
+      },
+      "credentials": { "googleContactsOAuth2Api": { "name": "Google Contacts account" } }
+    },
+    {
+      "id": "be2e08dd-aad8-4171-9b8e-9e7b85a8b0c3",
+      "name": "Respond Customer Updated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1568, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"updated\", contactId: $json.contactId || $json.resourceName || \"\" }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "86cff989-d9ee-4c8a-9d59-59e8e39a5cd7",
+      "name": "Create Customer Contact",
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [1344, 192],
+      "parameters": {
+        "resource": "contact",
+        "operation": "create",
+        "givenName": "={{ $json.givenName }}",
+        "familyName": "={{ $json.familyName }}",
+        "additionalFields": {
+          "biographies": "vEnt CRM Customer",
+          "phoneUi": { "phoneValues": [{ "type": "mobile", "value": "={{ $json.phone }}" }] },
+          "emailsUi": { "emailsValues": [{ "type": "home", "value": "={{ $json.email }}" }] },
+          "addressesUi": { "addressesValues": { "type": "home", "streetAddress": "={{ $json.address }}" } }
+        }
+      },
+      "credentials": { "googleContactsOAuth2Api": { "name": "Google Contacts account" } }
+    },
+    {
+      "id": "6f6824d5-d6ad-4c96-b212-5f319e18b119",
+      "name": "Respond Customer Created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1568, 192],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"created\", contactId: $json.contactId || $json.resourceName || \"\" }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "b709c272-0728-46b2-aaa8-33f9ba7d460c",
+      "name": "Respond 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [448, 288],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Unauthorized\" }",
+        "options": { "responseCode": 401 }
+      }
+    }
+  ],
+  "connections": {
+    "Sync Customer Webhook": { "main": [[{ "node": "Verify Webhook Secret", "type": "main", "index": 0 }]] },
+    "Verify Webhook Secret": {
+      "main": [
+        [{ "node": "Normalize Customer Payload", "type": "main", "index": 0 }],
+        [{ "node": "Respond 401 Unauthorized", "type": "main", "index": 0 }]
+      ]
+    },
+    "Normalize Customer Payload": { "main": [[{ "node": "Search Google Contacts", "type": "main", "index": 0 }]] },
+    "Search Google Contacts": { "main": [[{ "node": "Match Existing Contact", "type": "main", "index": 0 }]] },
+    "Match Existing Contact": { "main": [[{ "node": "Contact Exists?", "type": "main", "index": 0 }]] },
+    "Contact Exists?": {
+      "main": [
+        [{ "node": "Update Customer Contact", "type": "main", "index": 0 }],
+        [{ "node": "Create Customer Contact", "type": "main", "index": 0 }]
+      ]
+    },
+    "Update Customer Contact": { "main": [[{ "node": "Respond Customer Updated", "type": "main", "index": 0 }]] },
+    "Create Customer Contact": { "main": [[{ "node": "Respond Customer Created", "type": "main", "index": 0 }]] }
+  }
+}

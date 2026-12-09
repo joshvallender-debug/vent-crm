@@ -1,0 +1,206 @@
+{
+  "name": "[Vent-CRM] Sync Work Order Planned Date to Google Calendar",
+  "description": "Upserts a Google Calendar event when a vEnt CRM work order planned start date changes.",
+  "active": false,
+  "tags": [{ "name": "vent-crm" }],
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "id": "0e189608-a88e-43da-958e-b3addeff273c",
+      "name": "Sync Calendar Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 192],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sync-wo-calendar",
+        "authentication": "none",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "cb26b919-d599-4752-b77d-dadbd415853e",
+      "name": "Verify Webhook Secret",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [224, 192],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "secret-check",
+              "leftValue": "={{ $json.headers?.[\"x-webhook-secret\"] ?? $json.headers?.[\"X-Webhook-Secret\"] ?? \"\" }}",
+              "rightValue": "={{ $env.VENT_CRM_WEBHOOK_SECRET || \"__UNCONFIGURED_SECRET__\" }}",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "5c4cbec7-d2ec-4083-94bd-7d42513e78a6",
+      "name": "Normalize Calendar Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [496, 224],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst body = input.body ?? input;\nconst workOrderId = String(body.workOrderId || \"\").trim();\nconst title = String(body.title || \"Work Order\").trim();\nconst customer = String(body.customer || \"\").trim();\nconst vehicle = String(body.vehicle || \"\").trim();\nconst vin = String(body.vin || \"\").trim();\nconst status = String(body.status || \"\").trim();\nconst descriptionText = String(body.description || \"\").trim();\n\nconst parseDate = (val) => {\n  if (!val) return null;\n  const d = new Date(val);\n  return Number.isNaN(d.getTime()) ? null : d;\n};\n\nconst startObj = parseDate(body.startDate) || new Date();\nlet endObj = parseDate(body.dueDate);\nif (!endObj || endObj.getTime() <= startObj.getTime()) {\n  endObj = new Date(startObj.getTime() + 60 * 60 * 1000);\n}\n\nconst summary = vehicle ? (\"vEnt: \" + title + \" (\" + vehicle + \")\") : (\"vEnt: \" + title);\nconst descLines = [\n  \"Work Order ID: \" + workOrderId,\n  customer ? (\"Customer: \" + customer) : \"\",\n  vehicle ? (\"Vehicle: \" + vehicle) : \"\",\n  vin ? (\"VIN: \" + vin) : \"\",\n  status ? (\"Status: \" + status) : \"\",\n  descriptionText ? (\"\\nNotes:\\n\" + descriptionText) : \"\",\n].filter(Boolean).join(\"\\n\");\n\nreturn [{\n  json: {\n    workOrderId,\n    summary,\n    description: descLines,\n    startIso: startObj.toISOString(),\n    endIso: endObj.toISOString(),\n  },\n}];"
+      }
+    },
+    {
+      "id": "716fbc41-dde7-48fb-a151-4b7dd77fda55",
+      "name": "Search Existing Calendar Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [720, 224],
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "event",
+        "operation": "getAll",
+        "calendar": { "__rl": true, "mode": "id", "value": "primary" },
+        "returnAll": false,
+        "limit": 10,
+        "timeMin": "2025-01-01T00:00:00.000Z",
+        "timeMax": "2035-01-01T00:00:00.000Z",
+        "options": { "query": "={{ $json.workOrderId }}" }
+      },
+      "credentials": { "googleCalendarOAuth2Api": { "name": "Google Calendar account" } }
+    },
+    {
+      "id": "0c58429a-6b44-43a0-87b2-601b15066e05",
+      "name": "Match Calendar Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [944, 224],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const ev = $(\"Normalize Calendar Event\").first().json;\nconst items = $input.all().map((i) => i.json).filter((e) => e && e.id);\nconst match = items.find((e) => String(e.description || \"\").includes(ev.workOrderId)) || items[0] || null;\nreturn [{ json: { ...ev, found: Boolean(match?.id), eventId: match?.id || \"\" } }];"
+      }
+    },
+    {
+      "id": "796a027c-ad48-454e-a968-70680ae71966",
+      "name": "Event Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [976, 96],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "evt-exists",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "b1c29c25-48dd-4091-ad92-0d653e267bde",
+      "name": "Update Calendar Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [1248, 128],
+      "parameters": {
+        "resource": "event",
+        "operation": "update",
+        "calendar": { "__rl": true, "mode": "id", "value": "primary" },
+        "eventId": "={{ $json.eventId }}",
+        "useDefaultReminders": true,
+        "updateFields": {
+          "summary": "={{ $json.summary }}",
+          "description": "={{ $json.description }}",
+          "start": "={{ $json.startIso }}",
+          "end": "={{ $json.endIso }}",
+          "sendUpdates": "none"
+        }
+      },
+      "credentials": { "googleCalendarOAuth2Api": { "name": "Google Calendar account" } }
+    },
+    {
+      "id": "b2908497-b1cc-480f-991b-303880f5defe",
+      "name": "Respond Event Updated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1472, 128],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"updated\", eventId: $json.id || \"\", htmlLink: $json.htmlLink || \"\" }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "636f7dff-b693-4763-a9d3-36942d087264",
+      "name": "Create Calendar Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [1248, 320],
+      "parameters": {
+        "resource": "event",
+        "operation": "create",
+        "calendar": { "__rl": true, "mode": "id", "value": "primary" },
+        "start": "={{ $json.startIso }}",
+        "end": "={{ $json.endIso }}",
+        "useDefaultReminders": true,
+        "additionalFields": {
+          "summary": "={{ $json.summary }}",
+          "description": "={{ $json.description }}",
+          "sendUpdates": "none"
+        }
+      },
+      "credentials": { "googleCalendarOAuth2Api": { "name": "Google Calendar account" } }
+    },
+    {
+      "id": "00e4aed6-248b-4eb2-8425-f5b53d569429",
+      "name": "Respond Event Created",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1472, 320],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, action: \"created\", eventId: $json.id || \"\", htmlLink: $json.htmlLink || \"\" }) }}",
+        "options": { "responseCode": 200 }
+      }
+    },
+    {
+      "id": "a0e9827a-8d2b-49b1-814f-c563346e74d9",
+      "name": "Respond 401 Unauthorized",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [608, 288],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Unauthorized\" }",
+        "options": { "responseCode": 401 }
+      }
+    }
+  ],
+  "connections": {
+    "Sync Calendar Webhook": { "main": [[{ "node": "Verify Webhook Secret", "type": "main", "index": 0 }]] },
+    "Verify Webhook Secret": {
+      "main": [
+        [{ "node": "Normalize Calendar Event", "type": "main", "index": 0 }],
+        [{ "node": "Respond 401 Unauthorized", "type": "main", "index": 0 }]
+      ]
+    },
+    "Normalize Calendar Event": { "main": [[{ "node": "Search Existing Calendar Event", "type": "main", "index": 0 }]] },
+    "Search Existing Calendar Event": { "main": [[{ "node": "Match Calendar Event", "type": "main", "index": 0 }]] },
+    "Match Calendar Event": { "main": [[{ "node": "Event Exists?", "type": "main", "index": 0 }]] },
+    "Event Exists?": {
+      "main": [
+        [{ "node": "Update Calendar Event", "type": "main", "index": 0 }],
+        [{ "node": "Create Calendar Event", "type": "main", "index": 0 }]
+      ]
+    },
+    "Update Calendar Event": { "main": [[{ "node": "Respond Event Updated", "type": "main", "index": 0 }]] },
+    "Create Calendar Event": { "main": [[{ "node": "Respond Event Created", "type": "main", "index": 0 }]] }
+  }
+}
