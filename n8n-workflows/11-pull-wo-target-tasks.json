@@ -1,6 +1,6 @@
 {
   "name": "[Vent-CRM] Pull Target Date Updates from Google Tasks",
-  "description": "Polls Google Tasks every 2 minutes for vEnt — <WO> — target due date edits and syncs newer changes back to vEnt CRM without echo loops.",
+  "description": "Polls Google Tasks every 2 minutes for vEnt — <WO> — Target due date edits and syncs newer changes back to vEnt CRM without echo loops.",
   "active": false,
   "tags": [
     {
