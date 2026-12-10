@@ -3,14 +3,23 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   Plus, Search, DollarSign, ChevronDown, ChevronUp, Pencil,
   ArrowUpDown, ArrowUp, ArrowDown, X, ListChecks, Loader2, Copy, FileText,
-  ExternalLink, Paperclip, PackageSearch, Star, RotateCcw,
+  ExternalLink, Paperclip, PackageSearch, Star, RotateCcw, ClipboardCheck,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { getNodes, getFieldValue, getFieldNumber, createNode, updateNode } from '@/lib/genesis-data';
 import { runFlow } from '@/lib/genesis-flows';
 import { PROJECTS, FLOWS } from '@/config';
 import { safeParseWorkOrderAttachments } from '@/lib/work-order-files';
+import {
+  getWorkOrderInspectionOverview,
+  parseWorkOrderInspections,
+  type InspectionStage,
+} from '@/lib/work-order-inspections';
 import { WorkOrderFileManager } from '@/components/files/WorkOrderFileManager';
+import {
+  WorkOrderInspectionDialog,
+  WorkOrderInspectionStrip,
+} from '@/components/inspections/WorkOrderInspectionDialog';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -277,6 +286,7 @@ interface WorkOrder {
   targetDate: string;
   procedure: string;
   attachments: string;
+  inspections: string;
   starred: boolean;
 }
 
@@ -1075,6 +1085,7 @@ export default function WorkOrders() {
   const [editing, setEditing] = useState<WorkOrder | null>(null);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [filesDialogOrderId, setFilesDialogOrderId] = useState<string | null>(null);
+  const [inspectionDialog, setInspectionDialog] = useState<{ orderId: string; stage: InspectionStage } | null>(null);
   const [vehicleList, setVehicleList] = useState<string[]>([]);
   const [vehicleInfoMap, setVehicleInfoMap] = useState<Record<string, VehicleInfo>>({});
   const [editingTitleId, setEditingTitleId] = useState<string | null>(null);
@@ -1217,6 +1228,7 @@ export default function WorkOrders() {
             targetDate: getFieldValue(r, 'Target Date') ?? '',
             procedure: getFieldValue(r, 'Service Procedures') ?? '',
             attachments: getFieldValue(r, 'Attachments') ?? '',
+            inspections: getFieldValue(r, '/attributes/@woinsp') ?? getFieldValue(r, 'Inspections') ?? '',
           };
         }),
       );
@@ -1245,12 +1257,39 @@ export default function WorkOrders() {
   };
 
   const handleStatusChange = async (orderId: string, newStatus: string) => {
+    const existingOrder = orders.find((item) => item.id === orderId);
     try {
       await updateNode(PROJECTS.workOrders, orderId, { Status: newStatus });
       await fetchData();
+      if (existingOrder) {
+        const overview = getWorkOrderInspectionOverview(parseWorkOrderInspections(existingOrder.inspections));
+        if (newStatus === 'in_progress' && !overview.startDone) {
+          toast.info('Start inspection not signed off yet', {
+            description: existingOrder.title || existingOrder.vehicle || 'Complete the pre-work check before wrenching.',
+            action: {
+              label: 'Start Inspection',
+              onClick: () => setInspectionDialog({ orderId, stage: 'start' }),
+            },
+          });
+        } else if ((newStatus === 'completed' || newStatus === 'awaiting_payment') && !overview.endDone) {
+          toast.info('End inspection not signed off yet', {
+            description: existingOrder.title || existingOrder.vehicle || 'Run the post-work quality check before release.',
+            action: {
+              label: 'End Inspection',
+              onClick: () => setInspectionDialog({ orderId, stage: 'end' }),
+            },
+          });
+        }
+      }
     } catch {
       // ignore
     }
+  };
+
+  const handleInspectionsUpdated = (orderId: string, nextRaw: string) => {
+    setOrders((current) =>
+      current.map((item) => (item.id === orderId ? { ...item, inspections: nextRaw } : item)),
+    );
   };
 
   const handleStarToggle = async (order: WorkOrder) => {
@@ -1722,6 +1761,10 @@ export default function WorkOrders() {
                   const displayTitle = o.title || o.vehicle || '—';
                   const savedAttachments = safeParseWorkOrderAttachments(o.attachments);
                   const attachmentCount = savedAttachments?.length ?? 0;
+                  const inspectionOverview = getWorkOrderInspectionOverview(parseWorkOrderInspections(o.inspections));
+                  const completedInspections = (inspectionOverview.startDone ? 1 : 0) + (inspectionOverview.endDone ? 1 : 0);
+                  const nextInspectionStage: InspectionStage =
+                    inspectionOverview.startDone && !inspectionOverview.endDone ? 'end' : 'start';
                   return (
                     <>
                       <tr
@@ -1841,6 +1884,36 @@ export default function WorkOrders() {
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                setInspectionDialog({ orderId: o.id, stage: nextInspectionStage });
+                              }}
+                              className={cn(
+                                'inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[11px] transition-colors',
+                                inspectionOverview.totalFails > 0
+                                  ? 'bg-rose-500/15 text-rose-700 hover:bg-rose-500/25 dark:text-rose-300'
+                                  : completedInspections === 2
+                                    ? 'bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300'
+                                    : completedInspections === 1 || inspectionOverview.startStarted || inspectionOverview.endStarted
+                                      ? 'bg-amber-500/15 text-amber-700 hover:bg-amber-500/25 dark:text-amber-300'
+                                      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                              )}
+                              aria-label={`Start and end inspections for ${o.title}`}
+                              title={
+                                completedInspections === 2
+                                  ? 'Start & End inspections signed off'
+                                  : inspectionOverview.startDone
+                                    ? 'Start signed off · End inspection pending'
+                                    : inspectionOverview.endDone
+                                      ? 'End signed off · Start inspection pending'
+                                      : 'Open Start / End inspection forms'
+                              }
+                            >
+                              <ClipboardCheck className="h-3.5 w-3.5" />
+                              <span className="tabular-nums font-medium">{completedInspections}/2</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
                                 setFilesDialogOrderId(o.id);
                               }}
                               className={cn(
@@ -1905,6 +1978,10 @@ export default function WorkOrders() {
                                   <FileText className="mr-2 h-3.5 w-3.5" />
                                   Create invoice
                                 </DropdownMenuItem>
+                                <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setInspectionDialog({ orderId: o.id, stage: nextInspectionStage }); }}>
+                                  <ClipboardCheck className="mr-2 h-3.5 w-3.5" />
+                                  Start / End Inspections
+                                </DropdownMenuItem>
                                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); setFilesDialogOrderId(o.id); }}>
                                   <Paperclip className="mr-2 h-3.5 w-3.5" />
                                   Manage files
@@ -1939,6 +2016,18 @@ export default function WorkOrders() {
                                   <span className="font-medium text-foreground">Description:</span> {o.description}
                                 </p>
                               )}
+                              <WorkOrderInspectionStrip
+                                order={{
+                                  id: o.id,
+                                  title: o.title,
+                                  customer: o.customer,
+                                  vehicle: o.vehicle,
+                                  vin: displayVin ?? '',
+                                  inspectionsRaw: o.inspections,
+                                  attachmentsRaw: o.attachments,
+                                }}
+                                onOpenStage={(stage) => setInspectionDialog({ orderId: o.id, stage })}
+                              />
                               <WorkOrderFileManager
                                 workOrderId={o.id}
                                 workOrderLabel={[o.title, o.customer, o.vehicle].filter(Boolean).join(' · ')}
@@ -2096,6 +2185,35 @@ export default function WorkOrders() {
           </table>
         </div>
       </div>
+      {(() => {
+        const activeInspectionOrder = inspectionDialog
+          ? orders.find((item) => item.id === inspectionDialog.orderId) ?? null
+          : null;
+        return (
+          <WorkOrderInspectionDialog
+            order={
+              activeInspectionOrder
+                ? {
+                    id: activeInspectionOrder.id,
+                    title: activeInspectionOrder.title,
+                    customer: activeInspectionOrder.customer,
+                    vehicle: activeInspectionOrder.vehicle,
+                    vin: activeInspectionOrder.vin || vehicleInfoMap[activeInspectionOrder.vehicle]?.vin || '',
+                    inspectionsRaw: activeInspectionOrder.inspections,
+                    attachmentsRaw: activeInspectionOrder.attachments,
+                  }
+                : null
+            }
+            initialStage={inspectionDialog?.stage ?? 'start'}
+            open={Boolean(activeInspectionOrder)}
+            onOpenChange={(open) => {
+              if (!open) setInspectionDialog(null);
+            }}
+            onInspectionsSaved={handleInspectionsUpdated}
+            onAttachmentsSaved={handleAttachmentsUpdated}
+          />
+        );
+      })()}
       {(() => {
         const activeFilesOrder = filesDialogOrderId
           ? orders.find((item) => item.id === filesDialogOrderId) ?? null

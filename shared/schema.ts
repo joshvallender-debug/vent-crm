@@ -46,7 +46,7 @@ export interface FieldMapping {
   /** Select options when type === 'select' */
   readonly options?: readonly SelectOption[];
   /** Default valid JSON string when type === 'json' */
-  readonly jsonDefault?: '[]' | '{"labor":[],"parts":[]}';
+  readonly jsonDefault?: '[]' | '{}' | '{"labor":[],"parts":[]}';
 }
 
 export interface TableSchema {
@@ -171,6 +171,7 @@ export const CRM_SCHEMAS: readonly TableSchema[] = [
       { taskadeKey: '@woproc', taskadePath: '/attributes/@woproc', column: 'service_procedures', displayName: 'Service Procedures', type: 'text' },
       { taskadeKey: '@woext', taskadePath: '/attributes/@woext', column: 'procedure_extract', displayName: 'Procedure Extract', type: 'text' },
       { taskadeKey: '@woai', taskadePath: '/attributes/@woai', column: 'ai_parts_review', displayName: 'AI Parts Review', type: 'text' },
+      { taskadeKey: '@woinsp', taskadePath: '/attributes/@woinsp', column: 'inspections', displayName: 'Inspections', type: 'json', jsonDefault: '{}' },
       { taskadeKey: 'note', taskadePath: '/attributes/note', column: 'note', displayName: 'Note', type: 'text' },
     ],
   },
