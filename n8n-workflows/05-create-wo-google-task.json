@@ -53,7 +53,7 @@
             {
               "id": "taskTitle",
               "name": "taskTitle",
-              "value": "={{ \"vEnt — \" + ($json.body?.woTitle ?? $json.woTitle ?? \"Work Order\") + (($json.body?.taskType ?? $json.taskType) ? (\" — \" + ($json.body?.taskType ?? $json.taskType)) : \"\") }}",
+              "value": "={{ (() => { const b = $json.body ?? $json; const c = String(b.customer ?? \"\").replace(/[\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]/g, \"\").replace(/\\s*\\(\\s*\\(?[\\d\\s().+-]{7,}\\)?\\s*\\)\\s*$/g, \"\").replace(/\\s+/g, \" \").trim(); const v = String(b.vehicle ?? \"\").trim(); const t = String(b.woTitle ?? b.title ?? \"\").trim(); const tl = t.toLowerCase(); const mid = [c && !tl.includes(c.toLowerCase()) ? c : \"\", v && !tl.includes(v.toLowerCase()) ? v : \"\", t].filter(Boolean).join(\" · \") || \"Work Order\"; const tt = String(b.taskType ?? \"\").trim(); return \"vEnt — \" + mid + (tt ? (\" — \" + tt) : \"\"); })() }}",
               "type": "string"
             },
             {

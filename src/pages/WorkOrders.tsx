@@ -1324,12 +1324,23 @@ export default function WorkOrders() {
     const taskKey = `${order.id}::${taskType}`;
     setTaskLoading(taskKey);
     try {
-      const displayTitle = order.title || `${order.vehicle} - ${order.customer}`;
+      const cleanCustomer = normalizeCustomerName(order.customer);
+      const vehicle = order.vehicle.trim();
+      const rawTitle = order.title.trim();
+      const summaryParts = [
+        cleanCustomer && !rawTitle.toLowerCase().includes(cleanCustomer.toLowerCase()) ? cleanCustomer : '',
+        vehicle && !rawTitle.toLowerCase().includes(vehicle.toLowerCase()) ? vehicle : '',
+        rawTitle,
+      ].filter(Boolean);
+      const label = summaryParts.join(' · ') || 'Work Order';
       await runFlow(FLOWS.createGoogleTask, {
-        woTitle: displayTitle,
+        workOrderId: order.id,
+        woTitle: rawTitle || label,
+        customer: cleanCustomer,
+        vehicle,
         taskType,
       });
-      toast.success(`Task created: ${taskType} — ${displayTitle}`);
+      toast.success(`Task created: ${taskType} — ${label}`);
     } catch {
       toast.error('Failed to create Google Task. Check your connection.');
     } finally {

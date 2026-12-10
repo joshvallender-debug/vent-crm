@@ -223,12 +223,26 @@ function normalizeDatePrefix(value: unknown): string {
   return match ? match[1] : '';
 }
 
+function cleanCustomerForTask(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .replace(/\s*\(\s*\(?[\d\s().+-]{7,}\)?\s*\)\s*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function buildWorkOrderDisplayTitle(row: DbRow): string {
   const title = typeof row.title === 'string' ? row.title.trim() : '';
-  if (title) return title;
   const vehicle = typeof row.vehicle === 'string' ? row.vehicle.trim() : '';
-  const customer = typeof row.customer === 'string' ? row.customer.trim() : '';
-  return [vehicle, customer].filter(Boolean).join(' - ') || 'Work Order';
+  const customer = cleanCustomerForTask(row.customer);
+  const titleLower = title.toLowerCase();
+  const parts = [
+    customer && !titleLower.includes(customer.toLowerCase()) ? customer : '',
+    vehicle && !titleLower.includes(vehicle.toLowerCase()) ? vehicle : '',
+    title,
+  ].filter(Boolean);
+  return parts.join(' · ') || 'Work Order';
 }
 
 async function dispatchTargetTaskSync(
