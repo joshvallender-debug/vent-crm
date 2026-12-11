@@ -1092,7 +1092,7 @@ export default function WorkOrders() {
   const [editTitleValue, setEditTitleValue] = useState('');
   const [showStarredOnly, setShowStarredOnly] = useState(false);
 
-  const { sortColumn, sortDirection, setSort } = useWorkOrdersTable();
+  const { sortColumn, sortDirection, setSort, resetSort } = useWorkOrdersTable();
   const { settings: appSettings, fetch: fetchSettings } = useSettingsStore();
 
   const statusDefs = appSettings?.statuses?.length ? appSettings.statuses : DEFAULT_STATUSES;
@@ -1122,10 +1122,12 @@ export default function WorkOrders() {
     (k) => k !== 'completed' && k !== 'cancelled' && k !== 'awaiting_payment',
   );
   const activeFilters = statusFilter.length + (customerFilter !== 'all' ? 1 : 0);
+  const isDefaultSort = !sortColumn || (sortColumn === 'target' && sortDirection === 'asc');
   const isDefaultFilters =
     search.trim() === '' &&
     customerFilter === 'all' &&
     !showStarredOnly &&
+    isDefaultSort &&
     statusFilter.length === defaultStatusFilter.length &&
     defaultStatusFilter.every((k) => statusFilter.includes(k));
 
@@ -1143,6 +1145,7 @@ export default function WorkOrders() {
     setCustomerFilter('all');
     setShowStarredOnly(false);
     setStatusFilter(defaultStatusFilter);
+    resetSort();
   };
 
   useEffect(() => { fetchSettings(); }, [fetchSettings]);
@@ -1215,7 +1218,7 @@ export default function WorkOrders() {
             customer: getFieldValue(r, 'Customer') ?? '',
             vehicle: getFieldValue(r, 'Vehicle') ?? '',
             vin: getFieldValue(r, 'VIN') ?? '',
-            starred: (getFieldValue(r, 'Starred') ?? '').toLowerCase() === 'starred',
+            starred: (getFieldValue(r, '/attributes/@wostar', 'Starred') ?? '').trim().toLowerCase() === 'starred',
             status: linkedQuoteAccepted ? 'quote_accepted' : status,
             description: getFieldValue(r, 'Description') ?? '',
             labor: getFieldValue(r, 'Labor') ?? '',
@@ -1224,8 +1227,8 @@ export default function WorkOrders() {
             payments: getFieldValue(r, 'Payments') ?? '',
             laborRate: getFieldNumber(r, 'Labor Rate'),
             partMarkup: getFieldNumber(r, 'Part Markup'),
-            dateCreated: getFieldValue(r, 'Date Created') ?? '',
-            targetDate: getFieldValue(r, 'Target Date') ?? '',
+            dateCreated: (getFieldValue(r, 'Date Created', '/attributes/@wocrea') || r.createdAt || '').trim(),
+            targetDate: (getFieldValue(r, 'Target Date', '/attributes/@tgtdt') ?? '').trim(),
             procedure: getFieldValue(r, 'Service Procedures') ?? '',
             attachments: getFieldValue(r, 'Attachments') ?? '',
             inspections: getFieldValue(r, '/attributes/@woinsp') ?? getFieldValue(r, 'Inspections') ?? '',
@@ -1506,21 +1509,48 @@ export default function WorkOrders() {
     return 0;
   };
 
-  const compareTargetPriority = (a: WorkOrder, b: WorkOrder, direction: 'asc' | 'desc' = 'asc'): number => {
-    const hasTargetA = Boolean(a.targetDate);
-    const hasTargetB = Boolean(b.targetDate);
-    if (hasTargetA !== hasTargetB) return hasTargetA ? -1 : 1;
-    if (hasTargetA && hasTargetB) {
-      const targetA = new Date(a.targetDate).getTime();
-      const targetB = new Date(b.targetDate).getTime();
-      if (Number.isFinite(targetA) && Number.isFinite(targetB) && targetA !== targetB) {
-        return direction === 'asc' ? targetA - targetB : targetB - targetA;
-      }
+  const parseTargetTimestamp = (value: string): number | null => {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const match = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (match) {
+      const ts = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+      return Number.isFinite(ts) ? ts : null;
     }
+    const ts = new Date(trimmed).getTime();
+    return Number.isFinite(ts) ? ts : null;
+  };
+
+  const parseCreatedTimestamp = (value: string): number => {
+    const trimmed = value.trim();
+    if (!trimmed) return Number.MAX_SAFE_INTEGER;
+    const ts = new Date(trimmed).getTime();
+    return Number.isFinite(ts) ? ts : Number.MAX_SAFE_INTEGER;
+  };
+
+  const compareTargetPriority = (a: WorkOrder, b: WorkOrder, direction: 'asc' | 'desc' = 'asc'): number => {
+    const targetA = parseTargetTimestamp(a.targetDate);
+    const targetB = parseTargetTimestamp(b.targetDate);
+    const hasTargetA = targetA !== null;
+    const hasTargetB = targetB !== null;
+
+    // 1. Orders with a target date always come first, sorted by target date.
+    if (hasTargetA !== hasTargetB) return hasTargetA ? -1 : 1;
+    if (hasTargetA && hasTargetB && targetA !== targetB) {
+      return direction === 'asc' ? targetA - targetB : targetB - targetA;
+    }
+
+    // 2. Then starred orders before non-starred orders (also breaks same-day target ties).
     if (a.starred !== b.starred) return a.starred ? -1 : 1;
-    const ageA = a.dateCreated ? new Date(a.dateCreated).getTime() : Number.MAX_SAFE_INTEGER;
-    const ageB = b.dateCreated ? new Date(b.dateCreated).getTime() : Number.MAX_SAFE_INTEGER;
-    return direction === 'asc' ? ageA - ageB : ageB - ageA;
+
+    // 3. Within each group (stars, then non-stars), sort by creation date.
+    const createdA = parseCreatedTimestamp(a.dateCreated);
+    const createdB = parseCreatedTimestamp(b.dateCreated);
+    if (createdA !== createdB) {
+      return direction === 'asc' ? createdA - createdB : createdB - createdA;
+    }
+
+    return a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
   };
 
   const searchQuery = search.toLowerCase();
