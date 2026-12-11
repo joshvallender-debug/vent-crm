@@ -176,6 +176,9 @@ export async function apiRequest<T = unknown>(
     }
 
     const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('text/html') || responseText.trimStart().startsWith('<!DOCTYPE html')) {
+      throw new Error('Session expired — please refresh the page to sign in again.');
+    }
     if (contentType.includes('application/json')) {
       return JSON.parse(responseText) as T;
     }

@@ -97,11 +97,42 @@ function serialiseParts(rows: PartRowForm[]): string {
   return items.length > 0 ? JSON.stringify(items) : '';
 }
 
+function toDateTimeLocalValue(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const dateOnly = trimmed.match(/^(\d{4}-\d{2}-\d{2})$/);
+  if (dateOnly) return `${dateOnly[1]}T00:00`;
+  const d = new Date(trimmed);
+  if (!Number.isFinite(d.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function toDateInputValue(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const match = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (match) return match[1];
+  const d = new Date(trimmed);
+  return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : '';
+}
+
 function deserialiseParts(raw: string): PartRowForm[] {
   if (!raw.trim()) return emptyPartsForm();
   try {
-    const items: PartLine[] = JSON.parse(raw);
-    return items.map((item) => ({ desc: item.desc, pn: item.pn ?? '', cost: item.cost == null ? '' : String(item.cost) }));
+    const items: unknown = JSON.parse(raw);
+    if (Array.isArray(items)) {
+      if (items.length === 0) return emptyPartsForm();
+      return items.map((item) => {
+        const obj = (item && typeof item === 'object' ? item : {}) as Partial<PartLine>;
+        return {
+          desc: String(obj.desc ?? ''),
+          pn: String(obj.pn ?? ''),
+          cost: obj.cost == null ? '' : String(obj.cost),
+        };
+      });
+    }
+    return emptyPartsForm();
   } catch {
     const form = emptyPartsForm();
     const lines = raw.split('\n').filter((l) => l.trim());
@@ -162,8 +193,12 @@ function serialiseLabor(rows: LaborLineForm[]): string {
 function deserialiseLabor(raw: string): LaborLineForm[] {
   if (!raw.trim()) return emptyLaborForm();
   try {
-    const items: LaborLine[] = JSON.parse(raw);
-    return items.map((item) => ({ desc: item.desc, hours: String(item.hours) }));
+    const items: unknown = JSON.parse(raw);
+    if (!Array.isArray(items) || items.length === 0) return emptyLaborForm();
+    return items.map((item) => {
+      const obj = (item && typeof item === 'object' ? item : {}) as Partial<LaborLine>;
+      return { desc: String(obj.desc ?? ''), hours: obj.hours == null ? '' : String(obj.hours) };
+    });
   } catch {
     return emptyLaborForm();
   }
@@ -212,8 +247,12 @@ function serialisePayments(rows: PaymentRowForm[]): string {
 function deserialisePayments(raw: string): PaymentRowForm[] {
   if (!raw.trim()) return emptyPaymentsForm();
   try {
-    const items: PaymentLine[] = JSON.parse(raw);
-    return items.map((item) => ({ desc: item.desc, amount: String(item.amount) }));
+    const items: unknown = JSON.parse(raw);
+    if (!Array.isArray(items) || items.length === 0) return emptyPaymentsForm();
+    return items.map((item) => {
+      const obj = (item && typeof item === 'object' ? item : {}) as Partial<PaymentLine>;
+      return { desc: String(obj.desc ?? ''), amount: obj.amount == null ? '' : String(obj.amount) };
+    });
   } catch { return emptyPaymentsForm(); }
 }
 
@@ -252,8 +291,12 @@ function serialiseAdjustments(rows: AdjustmentLineForm[]): string {
 function deserialiseAdjustments(raw: string): AdjustmentLineForm[] {
   if (!raw.trim()) return emptyAdjustmentsForm();
   try {
-    const items: AdjustmentLine[] = JSON.parse(raw);
-    return items.map((item) => ({ desc: item.desc, cost: String(item.cost) }));
+    const items: unknown = JSON.parse(raw);
+    if (!Array.isArray(items) || items.length === 0) return emptyAdjustmentsForm();
+    return items.map((item) => {
+      const obj = (item && typeof item === 'object' ? item : {}) as Partial<AdjustmentLine>;
+      return { desc: String(obj.desc ?? ''), cost: obj.cost == null ? '' : String(obj.cost) };
+    });
   } catch {
     return emptyAdjustmentsForm();
   }
@@ -318,7 +361,6 @@ function ComboBox({ options, secondaryMap, value, onChange, placeholder }: { opt
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -328,7 +370,8 @@ function ComboBox({ options, secondaryMap, value, onChange, placeholder }: { opt
     return () => document.removeEventListener('mousedown', handleClick);
   }, [open]);
 
-  const filtered = options.filter((o) => {
+  const uniqueOptions = Array.from(new Set(options));
+  const filtered = uniqueOptions.filter((o) => {
     const label = `${o} ${secondaryMap?.[o] ?? ''}`.toLowerCase();
     return label.includes(q.toLowerCase());
   });
@@ -369,6 +412,7 @@ function ComboBox({ options, secondaryMap, value, onChange, placeholder }: { opt
                     'w-full rounded-sm px-2 py-1.5 text-left text-sm hover:bg-accent',
                     o === value && 'bg-accent font-medium',
                   )}
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => { onChange(o); setOpen(false); }}
                 >
                   <span>{o}</span>
@@ -691,17 +735,17 @@ function EditOrderDialog({ order, open, onOpenChange, vehicleList, vehicleCustom
   const [adjustments, setAdjustments] = useState<AdjustmentLineForm[]>(emptyAdjustmentsForm());
   const [payments, setPayments] = useState<PaymentRowForm[]>(emptyPaymentsForm());
   const [submitting, setSubmitting] = useState(false);
-  const initializedRef = useRef(false);
+  const initializedOrderIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (open && !initializedRef.current) {
+    if (open && initializedOrderIdRef.current !== order.id) {
       setForm({
         title: order.title || '',
         vehicle: order.vehicle,
         description: order.description,
         status: order.status,
-        dateCreated: order.dateCreated ? new Date(order.dateCreated).toISOString().slice(0, 16) : '',
-        targetDate: order.targetDate ? new Date(order.targetDate).toISOString().slice(0, 16) : '',
+        dateCreated: toDateTimeLocalValue(order.dateCreated),
+        targetDate: toDateInputValue(order.targetDate),
       });
       setCustomer(order.customer);
       setVin(order.vin);
@@ -711,9 +755,9 @@ function EditOrderDialog({ order, open, onOpenChange, vehicleList, vehicleCustom
       setLabor(deserialiseLabor(order.labor));
       setAdjustments(deserialiseAdjustments(order.adjustments));
       setPayments(deserialisePayments(order.payments));
-      initializedRef.current = true;
+      initializedOrderIdRef.current = order.id;
     }
-    if (!open) initializedRef.current = false;
+    if (!open) initializedOrderIdRef.current = null;
   }, [open, order]);
 
   const addLaborLine = () => {
@@ -739,29 +783,43 @@ function EditOrderDialog({ order, open, onOpenChange, vehicleList, vehicleCustom
   };
 
   const handleSave = async () => {
+    const vehicleValue = form.vehicle.trim();
+    if (!vehicleValue) {
+      toast.error('Please select a vehicle');
+      return;
+    }
     setSubmitting(true);
     try {
-      const displayTitle = form.title.trim() || `${form.vehicle.trim()} - ${customer}`;
-      const updates: Record<string, string | number> = {
+      const customerValue = customer.trim();
+      const displayTitle = form.title.trim() || `${vehicleValue} - ${customerValue}`;
+      const updates: Record<string, string | number | null> = {
         '/text': displayTitle,
-        Customer: customer,
-        Vehicle: form.vehicle.trim(),
+        Customer: customerValue,
+        Vehicle: vehicleValue,
+        VIN: vin.trim(),
         Status: form.status,
         Description: form.description.trim(),
         Labor: serialiseLabor(labor),
         Parts: serialiseParts(parts),
         Adjustments: serialiseAdjustments(adjustments),
         Payments: serialisePayments(payments),
+        'Labor Rate': laborRate,
+        'Part Markup': partMarkup,
+        'Target Date': form.targetDate.trim(),
       };
-      if (laborRate !== null) updates['Labor Rate'] = laborRate;
-      if (partMarkup !== null) updates['Part Markup'] = partMarkup;
-      if (form.dateCreated) updates['/attributes/@wocrea'] = new Date(form.dateCreated).toISOString();
-      if (form.targetDate) updates['Target Date'] = new Date(form.targetDate).toISOString();
+      if (form.dateCreated.trim()) {
+        const parsedCreated = new Date(form.dateCreated);
+        if (Number.isFinite(parsedCreated.getTime())) {
+          updates['/attributes/@wocrea'] = parsedCreated.toISOString();
+        }
+      }
       await updateNode(PROJECTS.workOrders, order.id, updates);
+      toast.success('Work order updated');
       onOpenChange(false);
       onSaved();
-    } catch {
-      // ignore
+    } catch (err) {
+      console.error('Failed to save work order:', err);
+      toast.error(err instanceof Error ? `Failed to save: ${err.message}` : 'Failed to save work order');
     } finally {
       setSubmitting(false);
     }
@@ -809,11 +867,11 @@ function EditOrderDialog({ order, open, onOpenChange, vehicleList, vehicleCustom
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-medium">Customer</label>
-            <Input readOnly value={customer} className="bg-muted/50 text-muted-foreground" placeholder="Auto-filled from vehicle" />
+            <Input value={customer} onChange={(e) => setCustomer(e.target.value)} placeholder="Auto-filled from vehicle" />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-medium">VIN</label>
-            <Input readOnly value={vin} className="bg-muted/50 font-mono text-sm text-muted-foreground" placeholder="Auto-filled from vehicle" />
+            <Input value={vin} onChange={(e) => setVin(e.target.value)} className="font-mono text-sm" placeholder="Auto-filled from vehicle" />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-medium">Description</label>
@@ -858,7 +916,7 @@ function EditOrderDialog({ order, open, onOpenChange, vehicleList, vehicleCustom
             </div>
             <div className="space-y-1.5">
               <label className="text-sm font-medium">Target Date</label>
-              <Input type="datetime-local" value={form.targetDate} onChange={(e) => setForm((p) => ({ ...p, targetDate: e.target.value }))} />
+              <Input type="date" value={form.targetDate} onChange={(e) => setForm((p) => ({ ...p, targetDate: e.target.value }))} />
             </div>
           </div>
           <Separator />
@@ -937,7 +995,7 @@ function EditOrderDialog({ order, open, onOpenChange, vehicleList, vehicleCustom
               </SelectContent>
             </Select>
           </div>
-          <Button onClick={handleSave} disabled={!form.vehicle.trim() || submitting} className="w-full">
+          <Button type="button" onClick={handleSave} disabled={!form.vehicle.trim() || submitting} className="w-full">
             {submitting ? 'Saving...' : 'Save Changes'}
           </Button>
         </div>
@@ -998,8 +1056,9 @@ function NewOrderDialog({ open, onOpenChange, vehicleList, vehicleCustomerMap, v
       reset();
       onOpenChange(false);
       onSaved();
-    } catch {
-      // ignore
+    } catch (err) {
+      console.error('Failed to create work order:', err);
+      toast.error(err instanceof Error ? `Failed to create: ${err.message}` : 'Failed to create work order');
     } finally {
       setSubmitting(false);
     }
